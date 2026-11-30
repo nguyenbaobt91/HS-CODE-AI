@@ -21,8 +21,7 @@ diff.txt
 chuyen-nganh/*.pdf
 chuyen-nganh/*.doc*
 
-# Heavy local json / source chapters
-wco_chapters/
+# Heavy local json / source chapters (wco_chapters/ is tracked for 100% verbatim WCO 2022)
 official_chapter_titles.json
 tariff_8digit_details.json
 wco2022_official_notes.json

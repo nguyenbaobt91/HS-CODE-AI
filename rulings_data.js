@@ -111,29 +111,6 @@ window.CUSTOMS_RULINGS_DATABASE = [
     ]
   },
   {
-    "doc": "21550/CHQ-NVTHQ-2026",
-    "name": "Linh kiện hoàn chỉnh nhập khẩu để lắp ráp thiết bị năng lượng tái tạo",
-    "hs": "85",
-    "basis": "Quy tắc GRI 2a, Nghị định 26/2023/NĐ-CP",
-    "summary": "Hướng dẫn phân loại mã HS và áp dụng thuế suất MFN đối với linh kiện nhập khẩu đồng bộ lắp ráp thiết bị điện sạch.",
-    "keywords": [
-      "linh",
-      "kien",
-      "hoan",
-      "chinh",
-      "nhap",
-      "khau",
-      "lap",
-      "rap",
-      "thiet",
-      "bi",
-      "nang",
-      "luong",
-      "tai",
-      "tao"
-    ]
-  },
-  {
     "doc": "HQ-9105-00-00",
     "name": "Đồng hồ báo thức để bàn (gồm thân hộp, mặt số, bộ truyền động, chuông)",
     "hs": "91051100",
@@ -200,64 +177,6 @@ window.CUSTOMS_RULINGS_DATABASE = [
     ]
   },
   {
-    "doc": "18737/TB-CHQ-2026",
-    "name": "Cụm cầu trước ô tô (Front Axle Assembly)",
-    "hs": "87085090",
-    "basis": "Chú giải Nhóm 8708 (Cầu xe và các bộ phận của cầu xe)",
-    "summary": "Xác định trước mã số HS cho cụm cầu trước hoàn chỉnh lắp cho xe ô tô chở người.",
-    "keywords": [
-      "cum",
-      "cau",
-      "truoc",
-      "to",
-      "front",
-      "axle",
-      "assembly"
-    ]
-  },
-  {
-    "doc": "21064/CHQ-GSQL-2026",
-    "name": "Linh kiện, phụ tùng thay thế phục vụ dịch vụ sửa chữa thiết bị của DNCX",
-    "hs": "84859000",
-    "basis": "Luật Hải quan 2014, Luật Thuế XNK",
-    "summary": "Hướng dẫn thủ tục khai báo mã HS và quản lý thuế đối với linh phụ kiện thay thế của DNCX.",
-    "keywords": [
-      "linh",
-      "kien",
-      "phu",
-      "tung",
-      "thay",
-      "phuc",
-      "vu",
-      "dich",
-      "sua",
-      "chua",
-      "thiet",
-      "bi",
-      "dncx"
-    ]
-  },
-  {
-    "doc": "20227/TB-CHQ-2026",
-    "name": "19 nhóm hàng xuất khẩu & 43 nhóm hàng nhập khẩu thuộc diện kiểm tra chuyên ngành",
-    "hs": "2026",
-    "basis": "Luật Hải quan 2014, Thông tư 17/2021/TT-BTC",
-    "summary": "Rà soát kiểm tra doanh nghiệp và công bố danh mục 19 nhóm XK & 43 nhóm NK thuộc diện kiểm tra chuyên ngành và quản lý mã HS.",
-    "keywords": [
-      "19",
-      "nhom",
-      "xuat",
-      "khau",
-      "43",
-      "nhap",
-      "dien",
-      "kiem",
-      "tra",
-      "chuyen",
-      "nganh"
-    ]
-  },
-  {
     "doc": "20639/TB-CHQ-2026",
     "name": "Thiết bị theo dõi đa chức năng (TT-7000 tích hợp cảm biến & 5G/LTE của Luxshare-ICT)",
     "hs": "85269190",
@@ -295,41 +214,6 @@ window.CUSTOMS_RULINGS_DATABASE = [
     ]
   },
   {
-    "doc": "20726/CHQ-GSQL-2026",
-    "name": "Máy móc, thiết bị và hàng hóa đã qua sử dụng nhập khẩu",
-    "hs": "8485",
-    "basis": "Quyết định 18/2019/QĐ-TTg, Luật Hải quan 2014",
-    "summary": "Hướng dẫn chính sách quản lý, chứng nhận chất lượng và áp mã HS cho máy móc thiết bị cũ nhập khẩu.",
-    "keywords": [
-      "may",
-      "moc",
-      "thiet",
-      "bi",
-      "hoa",
-      "da",
-      "qua",
-      "su",
-      "nhap",
-      "khau"
-    ]
-  },
-  {
-    "doc": "20173/CHQ-NVTHQ-2026",
-    "name": "Gỗ và sản phẩm gỗ xuất khẩu (Nhóm 44.07, 44.09)",
-    "hs": "44074409",
-    "basis": "Chú giải Chương 44, Luật Hải quan 2014, Luật Thuế XNK",
-    "summary": "Hướng dẫn tiêu chí xác định mã HS gỗ xuất khẩu và phân loại chính sách thuế xuất khẩu theo tài liệu kỹ thuật.",
-    "keywords": [
-      "go",
-      "xuat",
-      "khau",
-      "nhom",
-      "44",
-      "07",
-      "09"
-    ]
-  },
-  {
     "doc": "HQ-2202-99-10",
     "name": "Thực phẩm bổ sung dạng lỏng (chứa vitamin và khoáng chất)",
     "hs": "22029910",
@@ -344,44 +228,6 @@ window.CUSTOMS_RULINGS_DATABASE = [
       "vitamin",
       "khoang",
       "chat"
-    ]
-  },
-  {
-    "doc": "HQ-9026-20-00",
-    "name": "Cảm biến áp suất kỹ thuật số (Digital Pressure Sensor)",
-    "hs": "90262000",
-    "basis": "Chú giải Chương 90, Nhóm 9026",
-    "summary": "Xác định trước mã số HS cho thiết bị cảm biến đo áp suất công nghiệp.",
-    "keywords": [
-      "cam",
-      "bien",
-      "ap",
-      "suat",
-      "ky",
-      "thuat",
-      "so",
-      "digital",
-      "pressure",
-      "sensor"
-    ]
-  },
-  {
-    "doc": "HQ-8481-80-85",
-    "name": "Van điều khiển hành trình bằng khí nén (Pneumatic Control Valve)",
-    "hs": "84818085",
-    "basis": "Chú giải Nhóm 8481",
-    "summary": "Phân loại van điều khiển tự động khí nén dùng trong dây chuyền sản xuất.",
-    "keywords": [
-      "van",
-      "dieu",
-      "khien",
-      "hanh",
-      "trinh",
-      "khi",
-      "nen",
-      "pneumatic",
-      "control",
-      "valve"
     ]
   },
   {
@@ -473,50 +319,6 @@ window.CUSTOMS_RULINGS_DATABASE = [
       "reader",
       "model",
       "sa569p"
-    ]
-  },
-  {
-    "doc": "NĐ-26-2023-NĐ-CP",
-    "name": "Biểu thuế XNK ưu đãi MFN & Mức thuế tuyệt đối, hỗn hợp toàn bộ các Chương 01-98",
-    "hs": "8",
-    "basis": "Luật Thuế xuất khẩu, thuế nhập khẩu 2016",
-    "summary": "Quy định chi tiết Biểu thuế xuất khẩu, Biểu thuế nhập khẩu ưu đãi (MFN).",
-    "keywords": [
-      "bieu",
-      "thue",
-      "xnk",
-      "uu",
-      "dai",
-      "mfn",
-      "tuyet",
-      "doi",
-      "hon",
-      "hop",
-      "toan",
-      "bo",
-      "cac",
-      "chuong",
-      "01"
-    ]
-  },
-  {
-    "doc": "TT-31-2022-TT-BTC",
-    "name": "Danh mục hàng hóa XNK Việt Nam cập nhật phiên bản HS 2022 của WCO",
-    "hs": "82022",
-    "basis": "Hiệp định Hải quan ASEAN (AHTN 2022)",
-    "summary": "Ban hành Danh mục chuẩn hóa phân loại hàng hóa XNK Việt Nam cấp độ 8 số.",
-    "keywords": [
-      "hoa",
-      "xnk",
-      "viet",
-      "nam",
-      "cap",
-      "nhat",
-      "phien",
-      "ban",
-      "hs",
-      "2022",
-      "wco"
     ]
   },
   {
@@ -693,78 +495,6 @@ window.CUSTOMS_RULINGS_DATABASE = [
     ]
   },
   {
-    "doc": "Tavily_15146_CHQ-NVTHQ-2026",
-    "name": "Tấm gá kim loại sử dụng cho cụm phát điện ô tô",
-    "hs": "17420251",
-    "basis": "Thông báo kết quả phân loại kiểm định của Tổng cục Hải quan",
-    "summary": "Phân loại mặt hàng 'Tấm gá kim loại sử dụng cho cụm phát điện ô tô' vào mã HS 17420251.",
-    "keywords": [
-      "tam",
-      "ga",
-      "kim",
-      "su",
-      "cum",
-      "phat",
-      "dien",
-      "to"
-    ]
-  },
-  {
-    "doc": "Tavily_67_TB-KĐHQ-2026",
-    "name": "Thức ăn bổ sung dạng hỗn hợp dùng cho gia súc, gia cầm",
-    "hs": "23230900",
-    "basis": "Thông báo kết quả phân loại kiểm định của Tổng cục Hải quan",
-    "summary": "Phân loại mặt hàng 'Thức ăn bổ sung dạng hỗn hợp dùng cho gia súc, gia cầm' vào mã HS 23230900.",
-    "keywords": [
-      "thuc",
-      "an",
-      "bo",
-      "sung",
-      "hon",
-      "hop",
-      "gia",
-      "suc",
-      "cam"
-    ]
-  },
-  {
-    "doc": "Tavily_117_QĐ-CHQ-2026",
-    "name": "Quy trình phân loại và xác định trước mã số HS toàn quốc",
-    "hs": "10202220",
-    "basis": "Thông báo kết quả phân loại kiểm định của Tổng cục Hải quan",
-    "summary": "Phân loại mặt hàng 'Quy trình phân loại và xác định trước mã số HS toàn quốc' vào mã HS 10202220.",
-    "keywords": [
-      "quy",
-      "trinh",
-      "phan",
-      "xac",
-      "dinh",
-      "truoc",
-      "ma",
-      "so",
-      "hs",
-      "toan",
-      "quoc"
-    ]
-  },
-  {
-    "doc": "Tavily_19564_CHQ-GSQL-2026",
-    "name": "Hàng hóa xuất khẩu / nhập khẩu có C/O khác biệt mã HS",
-    "hs": "16332023",
-    "basis": "Thông báo kết quả phân loại kiểm định của Tổng cục Hải quan",
-    "summary": "Phân loại mặt hàng 'Hàng hóa xuất khẩu / nhập khẩu có C/O khác biệt mã HS' vào mã HS 16332023.",
-    "keywords": [
-      "hoa",
-      "xuat",
-      "khau",
-      "nhap",
-      "khac",
-      "biet",
-      "ma",
-      "hs"
-    ]
-  },
-  {
     "doc": "Tavily_46173_TB-CHQ-2025",
     "name": "Cảm biến áp suất dầu động cơ",
     "hs": "90262090",
@@ -827,25 +557,6 @@ window.CUSTOMS_RULINGS_DATABASE = [
       "hieu",
       "86511",
       "k6504tc"
-    ]
-  },
-  {
-    "doc": "Tavily_23956_TB-CHQ-2025",
-    "name": "Xe chở hàng / xe máy chuyên dùng (sửa đổi Thông báo 4967/TB-TCHQ)",
-    "hs": "87048709",
-    "basis": "Thông báo kết quả phân loại kiểm định của Tổng cục Hải quan",
-    "summary": "Phân loại mặt hàng 'Xe chở hàng / xe máy chuyên dùng (sửa đổi Thông báo 4967/TB-TCHQ)' vào mã HS 87048709.",
-    "keywords": [
-      "xe",
-      "may",
-      "chuyen",
-      "sua",
-      "doi",
-      "thong",
-      "bao",
-      "4967",
-      "tb",
-      "tchq"
     ]
   },
   {
@@ -958,23 +669,6 @@ window.CUSTOMS_RULINGS_DATABASE = [
     ]
   },
   {
-    "doc": "Tavily_37689_TB-CHQ-2025",
-    "name": "Dây hàn Kester 275 Flux-Cored Wire (SAC305)",
-    "hs": "83113090",
-    "basis": "Thông báo kết quả phân loại kiểm định của Tổng cục Hải quan",
-    "summary": "Phân loại mặt hàng 'Dây hàn Kester 275 Flux-Cored Wire (SAC305)' vào mã HS 83113090.",
-    "keywords": [
-      "day",
-      "han",
-      "kester",
-      "275",
-      "flux",
-      "cored",
-      "wire",
-      "sac305"
-    ]
-  },
-  {
     "doc": "Tavily_7205_TB-CHQ-2025",
     "name": "Module màn hình tinh thể lỏng (LCD Display Module) điện thoại",
     "hs": "85241100",
@@ -1031,26 +725,6 @@ window.CUSTOMS_RULINGS_DATABASE = [
     ]
   },
   {
-    "doc": "Tavily_4778_TB-TCHQ-2024",
-    "name": "Dây thiếc hàn không có chất trợ dung (HSE-01 No Flux Wire)",
-    "hs": "80030000",
-    "basis": "Thông báo kết quả phân loại kiểm định của Tổng cục Hải quan",
-    "summary": "Phân loại mặt hàng 'Dây thiếc hàn không có chất trợ dung (HSE-01 No Flux Wire)' vào mã HS 80030000.",
-    "keywords": [
-      "day",
-      "thiec",
-      "han",
-      "khong",
-      "chat",
-      "tro",
-      "hse",
-      "01",
-      "no",
-      "flux",
-      "wire"
-    ]
-  },
-  {
     "doc": "Tavily_2389_TB-TCHQ-2024",
     "name": "Máy đọc sách màn hình màu e-ink (Boox Tab Ultra C Pro)",
     "hs": "84713090",
@@ -1084,21 +758,6 @@ window.CUSTOMS_RULINGS_DATABASE = [
       "khong",
       "halogen",
       "innoflex"
-    ]
-  },
-  {
-    "doc": "Tavily_3994_TB-TCHQ-2015",
-    "name": "Polyisocyanate (Hợp chất hữu cơ dạng nguyên sinh)",
-    "hs": "39119090",
-    "basis": "Thông báo kết quả phân loại kiểm định của Tổng cục Hải quan",
-    "summary": "Phân loại mặt hàng 'Polyisocyanate (Hợp chất hữu cơ dạng nguyên sinh)' vào mã HS 39119090.",
-    "keywords": [
-      "polyisocyanate",
-      "hop",
-      "chat",
-      "huu",
-      "nguyen",
-      "sinh"
     ]
   },
   {
@@ -1258,23 +917,6 @@ window.CUSTOMS_RULINGS_DATABASE = [
       "semi",
       "finished",
       "pcb"
-    ]
-  },
-  {
-    "doc": "Tavily_814_TB-TCHQ-2018",
-    "name": "Bê tông chịu lửa dạng cuộn CC8 Batch roll",
-    "hs": "38160000",
-    "basis": "Thông báo kết quả phân loại kiểm định của Tổng cục Hải quan",
-    "summary": "Phân loại mặt hàng 'Bê tông chịu lửa dạng cuộn CC8 Batch roll' vào mã HS 38160000.",
-    "keywords": [
-      "be",
-      "tong",
-      "chiu",
-      "lua",
-      "cuon",
-      "cc8",
-      "batch",
-      "roll"
     ]
   },
   {
@@ -1439,22 +1081,6 @@ window.CUSTOMS_RULINGS_DATABASE = [
     ]
   },
   {
-    "doc": "Tavily_201_2026_NĐ-CP",
-    "name": "Khoáng sản xuất khẩu thuộc Biểu thuế xuất khẩu ưu đãi",
-    "hs": "25266800",
-    "basis": "Thông báo kết quả phân loại kiểm định của Tổng cục Hải quan",
-    "summary": "Phân loại mặt hàng 'Khoáng sản xuất khẩu thuộc Biểu thuế xuất khẩu ưu đãi' vào mã HS 25266800.",
-    "keywords": [
-      "khoang",
-      "xuat",
-      "khau",
-      "bieu",
-      "thue",
-      "uu",
-      "dai"
-    ]
-  },
-  {
     "doc": "Tavily_18180_TB-CHQ-2026",
     "name": "Cảm biến tiệm cận (Proximity Sensor) 12-24VDC",
     "hs": "85365099",
@@ -1589,30 +1215,6 @@ window.CUSTOMS_RULINGS_DATABASE = [
       "lieu",
       "nbr",
       "duong"
-    ]
-  },
-  {
-    "doc": "Hồ sơ Thẩm định Nghiệp vụ (44079100)",
-    "name": "GỖ SỒI (OAK) TỰ NHIÊN, ĐÃ XẺ DỌC, LẠNG HOẶC BÓC TÁCH, ĐÃ HOẶC CHƯA BÀO, CHÀ NHÁM HOẶC GHÉP NỐI ĐẦU, CÓ ĐỘ DÀY TRÊN 6 MM (QUY CÁCH: DÀY 25MM, RỘNG 150MM, DÀI 2000MM), HÀNG MỚI 100%",
-    "hs": "44079100",
-    "basis": "· GRI 1 (Tên Nhóm & Chú giải): Theo Quy tắc 1 (GRI 1), việc phân loại hàng hóa được xác định theo nội dung của các tiêu đề nhóm và bất kỳ Chú giải phần hoặc Chú giải chương nào có liên quan. Mặt hàng gỗ sồi xẻ sấy quy cách được mô tả và định danh tại nhóm 44.07 bao gồm gỗ đã xẻ dọc, lạng hoặc bóc tách, đã hoặc chưa bào, chà nhám hoặc ghép nối đầu, có độ dày trên 6 mm.",
-    "summary": "GỖ SỒI (OAK) TỰ NHIÊN, ĐÃ XẺ DỌC, LẠNG HOẶC BÓC TÁCH, ĐÃ HOẶC CHƯA BÀO, CHÀ NHÁM HOẶC GHÉP NỐI ĐẦU, CÓ ĐỘ DÀY TRÊN 6 MM (QUY CÁCH: DÀY 25MM, RỘNG 150MM, DÀI 2000MM), HÀNG MỚI 100%. . Thông số: 25mm.",
-    "keywords": [
-      "go",
-      "soi",
-      "oak",
-      "tu",
-      "nhien",
-      "da",
-      "xe",
-      "doc",
-      "lang",
-      "hoac",
-      "boc",
-      "tach",
-      "chua",
-      "bao",
-      "cha"
     ]
   },
   {
@@ -1853,30 +1455,6 @@ window.CUSTOMS_RULINGS_DATABASE = [
       "100",
       "chat",
       "lieu"
-    ]
-  },
-  {
-    "doc": "Hồ sơ Thẩm định Nghiệp vụ (73182900)",
-    "name": "VÚ BƠM MỠ BÒ BẰNG THÉP (PHỤ KIỆN ĐƯỜNG ỐNG / CHI TIẾT REN BẰNG SẮT THÉP DÙNG CHO MÁY MÓC), KÍCH THƯỚC 10X10MM, REN M6, HÀNG MỚI 100%",
-    "hs": "73182900",
-    "basis": "· GRI 1 (Tên Nhóm & Chú giải): Áp dụng GRI 1 để phân loại hàng hóa dựa theo nội dung của các tiêu đề nhóm và Chú giải Phần/Chương. Mặt hàng là vú bơm mỡ bò (núm bơm mỡ) bằng thép có ren M6, dùng để lắp vào các điểm chờ bôi trơn của máy móc nhằm bơm mỡ bò. Theo Chú giải 2(a) Phần XV và Chú giải 1(g) Phần XVI, các bộ phận công dụng chung (như bu lông, ốc vít, đai ốc, vòng đệm, phụ kiện đường ống...) bằng kim loại cơ bản không được phân loại là bộ phận của máy móc (Chương 84) mà thuộc Chương 73. Xét cấu tạo, vú bơm mỡ có phần ren M6 để vặn cố định vào chi tiết máy và có đầu côn giữ khớp nối súng bơm mỡ, bản chất kỹ thuật tương tự như các sản phẩm ốc vít ren hoặc phụ kiện đầu nối ren của ống dẫn, thuộc nhóm 73.18 hoặc 73.07. Tuy nhiên, sản phẩm có chức năng nhận đầu bơm mỡ và giữ áp lực mỡ, phân loại chính xác vào nhóm 73.18 (dạng ốc vít ren/chi tiết có ren) hoặc các nhóm phụ kiện tương đương.",
-    "summary": "VÚ BƠM MỠ BÒ BẰNG THÉP (PHỤ KIỆN ĐƯỜNG ỐNG / CHI TIẾT REN BẰNG SẮT THÉP DÙNG CHO MÁY MÓC), KÍCH THƯỚC 10X10MM, REN M6, HÀNG MỚI 100%. Có ren M6, kt : 10x10mm. Thông số:. dùng cấp mỡ bôi trơn cho máy móc, không nhãn hiệu có nhãn hàng hóa. Mới 100%",
-    "keywords": [
-      "vu",
-      "bom",
-      "mo",
-      "bo",
-      "thep",
-      "phu",
-      "kien",
-      "duong",
-      "ong",
-      "chi",
-      "tiet",
-      "ren",
-      "sat",
-      "may",
-      "moc"
     ]
   },
   {
