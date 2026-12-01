@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HSCoder AI — Tra Cứu & Đề Xuất Mã HS Code Chuẩn GRI 1–6</title>
+    <title>HSCoder AI v2 — Tra Cứu & Đề Xuất Mã HS Code Chuẩn GRI 1–6</title>
     <!-- Theme Initializer (Default: Dark Mode with Cyber Port Wallpaper) -->
     <script>
         if (localStorage.getItem('hscoder_theme') === 'light') {
@@ -18,7 +18,7 @@
             darkMode: 'class',
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'] }
+                    fontFamily: { sans: ['Segoe UI', 'system-ui', '-apple-system', 'sans-serif'] }
                 }
             }
         };
@@ -31,9 +31,14 @@
             scrollbar-gutter: stable;
         }
         body {
-            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: auto;
+            text-rendering: optimizeLegibility;
             transition: color 0.25s ease;
             position: relative;
+        }
+        main, main *, footer, footer * {
+            text-shadow: none !important;
         }
         /* 2 lớp ảnh nền cố định Cảng Biển Thông Minh (bg_cyber_port.jpg) — Kiểu Sương mù tâm điểm chống rối mắt */
         .bg-stage {
@@ -53,33 +58,46 @@
             pointer-events: none;
             transition: background 0.3s ease;
         }
-        /* Light Mode: Giữa êm mịn dễ đọc, 4 rìa xung quanh lộ rõ Cảng Biển, không cần khung hộp */
+        /* Light Mode: Sáng trong, dịu mắt, chữ sắc nét đúng chuẩn ảnh mẫu (không tối xám, không chói trắng gắt) */
         html:not(.dark) body {
-            background-color: #f1f5f9;
+            background-color: #e6ecf2;
             color: #0f172a;
         }
         html:not(.dark) .bg-stage {
-            filter: blur(1.5px) saturate(0.85);
+            filter: blur(1.5px) saturate(0.85) brightness(0.98);
             transform: scale(1.015);
         }
         html:not(.dark) .bg-veil {
-            background: radial-gradient(ellipse 68% 64% at 50% 44%, rgba(248, 250, 252, 0.90) 0%, rgba(244, 247, 251, 0.80) 52%, rgba(241, 245, 249, 0.36) 100%);
+            background: linear-gradient(90deg,
+                rgba(226, 232, 240, 0.48) 0%,
+                rgba(235, 240, 246, 0.86) 12%,
+                rgba(239, 243, 248, 0.90) 50%,
+                rgba(235, 240, 246, 0.86) 88%,
+                rgba(226, 232, 240, 0.48) 100%);
         }
-        /* Dark Mode: Sâu & nổi khối chuẩn skill /web */
+        /* Dark Mode: Trong trẻo, chữ rõ nét lì, không tối mù và không lóa */
         html.dark body {
-            background-color: #070d1e;
-            color: #f1f5f9;
+            background-color: #0f172a;
+            color: #d6e0ec;
         }
         html.dark .bg-stage {
-            filter: blur(1px);
+            filter: blur(1.5px) brightness(0.78);
             transform: scale(1.01);
         }
         html.dark .bg-veil {
-            background: radial-gradient(ellipse 72% 66% at 50% 42%, rgba(7, 13, 30, 0.84) 0%, rgba(5, 10, 24, 0.88) 60%, rgba(5, 10, 24, 0.74) 100%);
+            background: linear-gradient(90deg,
+                rgba(10, 16, 30, 0.78) 0%,
+                rgba(13, 20, 36, 0.90) 10%,
+                rgba(15, 23, 42, 0.91) 50%,
+                rgba(13, 20, 36, 0.90) 90%,
+                rgba(10, 16, 30, 0.78) 100%);
         }
         header.hs-header {
             background: linear-gradient(135deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0) 42%), linear-gradient(135deg, #0a4a5e 0%, #0891b2 100%) !important;
             border-color: rgba(103, 232, 249, 0.35) !important;
+        }
+        header.hs-header .tab-btn.active {
+            background-color: #f4f7fb !important;
         }
         /* Sub-tab chữ nổi không khung */
         .frameless-tab {
@@ -113,54 +131,200 @@
             background: rgba(14, 116, 144, 0.45);
             transform: scaleX(0.65);
         }
-        /* Ô nhập liệu nổi độc lập trên nền */
-        .float-input {
-            background: rgba(255, 255, 255, 0.93);
-            border: 1px solid rgba(100, 116, 139, 0.42);
-            box-shadow: 0 6px 20px -8px rgba(15, 23, 42, 0.14);
-            transition: all 0.18s ease;
+        /* ============================================================================
+           CHUẨN /web v1.2.1 — TRUE FRAMELESS + CHỐNG CHÓI + ISO 9241-303 & WCAG 2.1 AA
+           Áp dụng đồng bộ cho cả 5 Tab + Báo cáo AI + Footer (giữ nguyên Header cổng)
+           ============================================================================ */
+        .float-surface {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+        }
+        .float-input,
+        .panel-card {
+            background: rgba(241, 245, 249, 0.94);
+            border: 1px solid rgba(148, 163, 184, 0.42);
+            box-shadow: none !important;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
         }
         .float-input:focus {
-            background: #ffffff;
+            background: #f6f8fb;
             border-color: #0891b2;
-            box-shadow: 0 10px 26px -10px rgba(8, 145, 178, 0.28), 0 0 0 3px rgba(6, 182, 212, 0.18);
+            box-shadow: none !important;
+            outline: 2px solid rgba(8, 145, 178, 0.24);
+            outline-offset: 0;
         }
-        html.dark .float-input {
-            background: rgba(11, 19, 43, 0.74);
-            border: 1px solid rgba(103, 232, 249, 0.24);
-            box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.6);
+        /* Giữ thẻ con bg-white cùng tông giấy sáng dịu #f1f5f9, không đổ bóng */
+        html:not(.dark) main .bg-white {
+            background-color: rgba(241, 245, 249, 0.95) !important;
+            box-shadow: none !important;
+        }
+        html.dark .float-input,
+        html.dark .panel-card {
+            background: rgba(22, 31, 48, 0.92);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            box-shadow: none !important;
         }
         html.dark .float-input:focus {
-            background: rgba(11, 19, 43, 0.90);
-            border-color: #38bdf8;
-            box-shadow: 0 12px 30px -10px rgba(14, 165, 233, 0.35), 0 0 0 3px rgba(56, 189, 248, 0.18);
+            background: rgba(26, 36, 54, 0.96);
+            border-color: #7ea8c9;
+            box-shadow: none !important;
+            outline: 2px solid rgba(126, 168, 201, 0.26);
+            outline-offset: 0;
         }
-        /* Nút mẫu thử tối giản chữ đậm */
+        html.dark main .dark\:bg-slate-900,
+        html.dark main .dark\:bg-slate-900\/90,
+        html.dark main .dark\:bg-slate-950 {
+            background-color: rgba(22, 31, 48, 0.92) !important;
+            box-shadow: none !important;
+        }
+        /* Nút mẫu thử tối giản chữ rõ 13px */
         .sample-chip {
-            padding: 3px 8px;
+            padding: 3px 9px;
             border-radius: 999px;
+            font-size: 13px;
             color: #0f172a;
             font-weight: 700;
             transition: all 0.15s ease;
         }
         .sample-chip:hover {
-            background: rgba(8, 145, 178, 0.14);
-            color: #075985;
+            background: rgba(14, 116, 144, 0.12);
+            color: #155e75;
         }
-        html.dark .sample-chip { color: #e2e8f0; }
+        html.dark .sample-chip { color: #cbd5e1; }
         html.dark .sample-chip:hover {
-            background: rgba(56, 189, 248, 0.18);
-            color: #38bdf8;
+            background: rgba(126, 168, 201, 0.16);
+            color: #e2e8f0;
         }
-        /* High-opacity translucent card for report & sub-panels without heavy backdrop-filter */
-        .panel-card {
-            background: rgba(255, 255, 255, 0.92);
-            border: 1px solid rgba(203, 213, 225, 0.85);
+        /* Thang cỡ chữ chuẩn quốc tế ISO 9241-303 & WCAG 2.1 AA */
+        main p,
+        main li,
+        main td {
+            font-size: 14px;
+            line-height: 1.6;
         }
-        html.dark .panel-card {
-            background: rgba(11, 19, 43, 0.90);
-            border: 1px solid rgba(51, 65, 85, 0.78);
+        main h4 { font-size: 16px; line-height: 1.4; }
+        main input,
+        main textarea,
+        main select {
+            font-size: 13.5px;
         }
+        main th {
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+        /* Loại bỏ chữ đọc quá nhỏ 10px-11px trong vùng nội dung chính */
+        main .text-\[10px\],
+        main .text-\[11px\] {
+            font-size: 12px !important;
+        }
+        /* Nền tiêu đề bảng dịu mắt chuẩn v1.2.1 */
+        html:not(.dark) main thead {
+            background: rgba(226, 232, 240, 0.78) !important;
+        }
+        html.dark main thead {
+            background: rgba(30, 41, 59, 0.78) !important;
+        }
+        /* Light Mode toàn trang: Chữ sắc nét rõ ràng (không bóng, không lóa) */
+        html:not(.dark) main h1,
+        html:not(.dark) main h2,
+        html:not(.dark) main h3,
+        html:not(.dark) main h4,
+        html:not(.dark) main strong,
+        html:not(.dark) main th,
+        html:not(.dark) footer strong {
+            color: #111827;
+        }
+        html:not(.dark) main p,
+        html:not(.dark) main li,
+        html:not(.dark) main td,
+        html:not(.dark) main label,
+        html:not(.dark) main input,
+        html:not(.dark) main textarea,
+        html:not(.dark) main select,
+        html:not(.dark) footer p {
+            color: #1f2937;
+            font-weight: 500;
+        }
+        html:not(.dark) main .text-slate-400,
+        html:not(.dark) main .text-slate-500 {
+            color: #334155 !important;
+        }
+        html:not(.dark) main .text-cyan-950,
+        html:not(.dark) main .text-cyan-900,
+        html:not(.dark) main .text-cyan-800,
+        html:not(.dark) main .text-sky-700 {
+            color: #164e63;
+        }
+        /* Dark Mode toàn trang: chữ sắc nét, không tối mù, không bóng mờ, không chói gắt */
+        html.dark main h1,
+        html.dark main h2,
+        html.dark main h3,
+        html.dark main h4,
+        html.dark main strong,
+        html.dark main th,
+        html.dark footer strong {
+            color: #d6e0ec !important;
+        }
+        html.dark main p,
+        html.dark main li,
+        html.dark main td,
+        html.dark main label,
+        html.dark main input,
+        html.dark main textarea,
+        html.dark main select,
+        html.dark footer p {
+            color: #bcc8d8 !important;
+        }
+        html.dark main .text-slate-400,
+        html.dark main .text-slate-500 {
+            color: #7f8d9f !important;
+        }
+        html.dark main input::placeholder,
+        html.dark main textarea::placeholder {
+            color: #647387 !important;
+        }
+        html.dark main .frameless-tab { color: #93a1b2; }
+        html.dark main .frameless-tab.active { color: #759ab8 !important; }
+        html.dark main .frameless-tab.active::after { background: linear-gradient(90deg, #437594, #6b91b0); }
+        html.dark main .text-cyan-200,
+        html.dark main .text-cyan-300,
+        html.dark main .text-cyan-400,
+        html.dark main .text-sky-300,
+        html.dark main .text-sky-400,
+        html.dark footer .text-cyan-300,
+        html.dark footer .text-sky-400 { color: #759ab8 !important; }
+        html.dark main .text-emerald-300,
+        html.dark main .text-emerald-400,
+        html.dark footer .text-emerald-400 { color: #74a890 !important; }
+        html.dark main .text-amber-200,
+        html.dark main .text-amber-300,
+        html.dark main .text-amber-400 { color: #b8a070 !important; }
+        html.dark main .text-rose-300,
+        html.dark main .text-rose-400 { color: #b8828d !important; }
+        html.dark main .text-purple-300,
+        html.dark main .text-indigo-300,
+        html.dark main .text-indigo-400,
+        html.dark footer .text-purple-400 { color: #9698c4 !important; }
+        html.dark main .text-white,
+        html.dark footer .text-white { color: #b4bfcc !important; }
+        /* Giảm chói nút gradient trong vùng nội dung ở Dark Mode */
+        html.dark main .bg-gradient-to-r {
+            background: linear-gradient(90deg, #1b4d5f, #226075) !important;
+            color: #c2cdd9 !important;
+            box-shadow: none !important;
+        }
+        /* Chữ đọc thoải mái 14.5px cho nội dung pháp lý dài (Tab 6 Quy Tắc GRI & Chú Giải WCO) */
+        #tab-rules p,
+        #tab-notes p { font-size: 14.5px; line-height: 1.65; }
+        html:not(.dark) #tab-rules h2,
+        html:not(.dark) #tab-rules h3,
+        html:not(.dark) #tab-rules h4,
+        html:not(.dark) #tab-rules strong,
+        html.dark #tab-rules h2,
+        html.dark #tab-rules h3,
+        html.dark #tab-rules h4,
+        html.dark #tab-rules strong { font-weight: 700; }
         .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.45); border-radius: 999px; }
         @media print {
@@ -179,10 +343,10 @@
     <script defer src="hs_data.js"></script>
     <script defer src="wco_data.js"></script>
     <script defer src="rulings_data.js"></script>
-    <script defer src="hs_classifier_v2.js?v=20261130b"></script>
-    <script defer src="report_renderer_v2.js?v=20261130b"></script>
-    <script defer src="tabs_v2.js?v=20261130b"></script>
-    <script defer src="app_ui_v2.js?v=20261130b"></script>
+    <script defer src="hs_classifier_v2.js?v=20261130"></script>
+    <script defer src="report_renderer_v2.js?v=20261130"></script>
+    <script defer src="tabs_v2.js?v=20261130"></script>
+    <script defer src="app_ui_v2.js?v=20261130"></script>
 </head>
 <body class="has-portal-rail text-slate-900 dark:text-slate-100 min-h-screen" style="--portal-max:1280px">
     <!-- 2 lớp nền cố định (Cảng Biển Thông Minh + Sương mù tâm điểm) -->
@@ -191,14 +355,14 @@
     <!-- Thanh chuyển cổng dùng chung 4 web -->
     <nav class="portal-bar" style="--portal-max:1280px" aria-label="Chuyển cổng tra cứu">
         <div class="portal-inner">
-            <a class="portal-tab pt-hs" href="./" aria-current="page" title="Cổng Tra Cứu &amp; Đề Xuất Mã HS Code AI"><span class="pt-ico">🔍</span><span class="pt-full">HS Code AI</span><span class="pt-short">HS Code AI</span><span class="pt-now">ĐANG MỞ</span></a>
+            <a class="portal-tab pt-hs" href="./index.html" aria-current="page" title="Cổng Tra Cứu &amp; Đề Xuất Mã HS Code AI v2"><span class="pt-ico">🔍</span><span class="pt-full">HS Code AI v2</span><span class="pt-short">HS Code v2</span><span class="pt-now">ĐANG MỞ</span></a>
             <a class="portal-tab pt-hc" href="./hoa-chat/" title="Cổng Nghiệp Vụ Hóa Chất 2026 &amp; Quét MSDS"><span class="pt-ico">🧪</span><span class="pt-full">Hóa Chất &amp; MSDS</span><span class="pt-short">Hóa Chất</span><span class="pt-now">ĐANG MỞ</span></a>
-            <a class="portal-tab pt-kt" href="./chuyen-nganh/" title="Cổng Tra Cứu Kiểm Tra Chuyên Ngành 2026"><span class="pt-ico">⚖️</span><span class="pt-full">KTCN 4 Bộ 2026</span><span class="pt-short">KTCN</span><span class="pt-now">ĐANG MỞ</span></a>
+            <a class="portal-tab pt-kt" href="./chuyen-nganh/" title="Cổng Tra Cứu Kiểm Tra Chuyên Ngành 7 Bộ 2026"><span class="pt-ico">⚖️</span><span class="pt-full">KTCN 7 Bộ 2026</span><span class="pt-short">KTCN</span><span class="pt-now">ĐANG MỞ</span></a>
             <a class="portal-tab pt-pl" href="./law_inbox/" title="Cổng Tra Cứu Pháp Luật Hải Quan"><span class="pt-ico">📜</span><span class="pt-full">Pháp luật HQ</span><span class="pt-short">Pháp luật</span><span class="pt-now">ĐANG MỞ</span></a>
         </div>
     </nav>
     <aside class="portal-rail" style="--rail-top:84px" aria-label="Cổng tra cứu (lề trái)">
-        <a class="portal-block pt-hs" href="./" aria-current="page" title="Cổng Tra Cứu &amp; Đề Xuất Mã HS Code AI"><span class="pb-ico">🔍</span><span class="pb-txt"><span class="pb-sub">ĐANG MỞ</span><span class="pb-main">HS Code AI</span></span></a>
+        <a class="portal-block pt-hs" href="./index.html" aria-current="page" title="Cổng Tra Cứu &amp; Đề Xuất Mã HS Code AI v2"><span class="pb-ico">🔍</span><span class="pb-txt"><span class="pb-sub">ĐANG MỞ</span><span class="pb-main">HS Code v2</span></span></a>
         <a class="portal-block pt-hc" href="./hoa-chat/" title="Cổng Nghiệp Vụ Hóa Chất 2026 &amp; Quét MSDS"><span class="pb-ico">🧪</span><span class="pb-txt"><span class="pb-sub">Mở cổng</span><span class="pb-main">Hóa chất</span></span></a>
         <a class="portal-block pt-kt" href="./chuyen-nganh/" title="Cổng Tra Cứu Kiểm Tra Chuyên Ngành 2026"><span class="pb-ico">⚖️</span><span class="pb-txt"><span class="pb-sub">Mở cổng</span><span class="pb-main">KTCN 2026</span></span></a>
         <a class="portal-block pt-pl" href="./law_inbox/" title="Cổng Tra Cứu Pháp Luật Hải Quan"><span class="pb-ico">📜</span><span class="pb-txt"><span class="pb-sub">Mở cổng</span><span class="pb-main">Pháp luật</span></span></a>
@@ -385,691 +549,628 @@
             <div id="result-container"></div>
         </section>
 
-                <!-- TAB: Batch Excel Processing -->
-        <div id="tab-batch" class="hidden space-y-4">
-            <!-- Build: Version C Hybrid 2026-11-10 -->
-    <!-- Floating Dual-Tab Pills: Excel Hàng Loạt -->
-            <div class="flex items-center justify-between gap-3">
-                <!-- Left: Title Tab Pill -->
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 text-white shadow-md shadow-emerald-500/15">
-                    <span class="w-6 h-6 rounded-lg bg-white/20 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-sm">
-                        <i class="fa-solid fa-file-excel text-emerald-200"></i>
-                    </span>
-                    <h1 class="text-sm font-black tracking-tight leading-none">
-                        Điền Mã HS Vào File Excel
-                    </h1>
-                    <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-white/20 border border-white/25 text-white font-mono">
-                        Xử Lý Hàng Loạt
+        <!-- TAB: Batch Excel Processing (Chuẩn /web v1.1.1 Frameless Floating) -->
+        <div id="tab-batch" class="hidden space-y-6 pt-1">
+            <!-- Frameless Header Row -->
+            <div class="flex flex-wrap items-baseline justify-between gap-3">
+                <div class="flex flex-wrap items-baseline gap-2.5">
+                    <h2 class="text-xl sm:text-2xl font-black tracking-tight text-slate-950 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-file-excel text-cyan-800 dark:text-cyan-400 text-lg"></i>
+                        <span>Điền Mã HS Vào File Excel</span>
+                    </h2>
+                    <span class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300">
+                        · Xử lý hàng loạt · Giữ nguyên 100% cột gốc
                     </span>
                 </div>
 
-                <!-- Right: Download Sample Template Button -->
-                <button type="button" onclick="downloadSampleExcelTemplate()" 
-                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-slate-700 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-emerald-400 border border-slate-200 dark:border-slate-800 hover:border-emerald-300 dark:hover:border-emerald-700 text-xs font-bold transition-all shadow-sm cursor-pointer group"
+                <!-- Right: Floating Sample Template Button -->
+                <button type="button" onclick="downloadSampleExcelTemplate()"
+                        class="float-input inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold text-slate-900 dark:text-cyan-300 hover:border-cyan-600 transition-all cursor-pointer group"
                         title="Tải file Excel form mẫu chuẩn">
-                    <i class="fa-solid fa-file-arrow-down text-emerald-500 group-hover:translate-y-0.5 transition-transform"></i>
+                    <i class="fa-solid fa-file-arrow-down text-cyan-700 dark:text-cyan-400 group-hover:translate-y-0.5 transition-transform"></i>
                     <span>Tải Mẫu Excel</span>
                 </button>
             </div>
 
-            <!-- Main Batch Workspace Card -->
-            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none space-y-6">
-                <!-- Dropzone Area -->
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <div class="lg:col-span-2">
-                        <div id="excel-dropzone" class="p-8 rounded-2xl bg-emerald-50/50 dark:bg-slate-950/60 border-2 border-dashed border-emerald-300 dark:border-emerald-600 hover:border-emerald-500 text-center space-y-3 cursor-pointer transition-all hover:bg-emerald-50"
-                             onclick="document.getElementById('excel-file-input').click()">
-                            <input type="file" id="excel-file-input" accept=".xlsx, .xls" class="hidden" onchange="handleExcelFileSelected(event)">
-                            <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-3xl shadow-inner">
-                                <i class="fa-solid fa-cloud-arrow-up"></i>
-                            </div>
-                            <div>
-                                <span class="text-base font-bold text-emerald-900 dark:text-emerald-200" id="excel-upload-label">
-                                    Chọn hoặc kéo thả tệp Excel danh sách hàng hóa (.xlsx, .xls) vào đây
-                                </span>
-                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" id="excel-upload-subtext">
-                                    Nhấp để chọn file từ máy tính (hỗ trợ file 1 hoặc nhiều cột, tự động nhận diện cột mô tả sản phẩm)
-                                </p>
-                            </div>
-                            <div id="excel-file-badge" class="hidden inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30 text-xs font-bold mt-2">
-                                <i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400"></i>
-                                <span id="excel-file-name-text">filename.xlsx</span>
-                                <span id="excel-file-size-text" class="text-[10px] text-slate-500 dark:text-slate-400 font-normal"></span>
-                            </div>
+            <!-- Dropzone + Side Instructions (Independent Floating Cards, No Outer Box) -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <div class="lg:col-span-2 flex flex-col justify-between space-y-2.5">
+                    <div id="excel-dropzone" class="float-input flex-1 flex flex-col items-center justify-center p-8 rounded-2xl border-2 border-dashed border-slate-400/70 dark:border-cyan-400/35 hover:border-cyan-600 text-center space-y-3 cursor-pointer transition-all"
+                         onclick="document.getElementById('excel-file-input').click()">
+                        <input type="file" id="excel-file-input" accept=".xlsx, .xls" class="hidden" onchange="handleExcelFileSelected(event)">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-cyan-800/10 dark:bg-cyan-400/15 text-cyan-800 dark:text-cyan-400 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
                         </div>
-                        <div class="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">
-                            Chưa có file danh mục theo chuẩn? 
-                            <button type="button" onclick="downloadSampleExcelTemplate()" class="text-emerald-600 dark:text-emerald-400 font-bold hover:underline inline-flex items-center gap-1 ml-1 cursor-pointer">
-                                <i class="fa-solid fa-download"></i> Tải ngay file mẫu Excel chuẩn tại đây
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Side Action & Quick Instructions -->
-                    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col justify-between space-y-4">
-                        <div class="space-y-3">
-                            <div class="flex items-center space-x-2 text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide">
-                                <i class="fa-solid fa-circle-info text-sky-500"></i>
-                                <span>Quy Trình & Định Dạng Kết Quả</span>
-                            </div>
-                            <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-2.5 leading-relaxed">
-                                <li class="flex items-start space-x-2">
-                                    <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i>
-                                    <span>Mỗi dòng chỉ cần 1 ô mô tả tự nhiên: <b>Tên hàng + Kích thước/thông số + Công dụng</b>.</span>
-                                </li>
-                                <li class="flex items-start space-x-2">
-                                    <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i>
-                                    <span>File kết quả sẽ <b>giữ nguyên 100% cột gốc</b> và chèn thêm <b>4 cột chuẩn hải quan</b>:</span>
-                                </li>
-                            </ul>
-                            <div class="pl-5 text-[11px] space-y-1 text-slate-600 dark:text-slate-400 font-medium">
-                                <div>• <b>1. Mã HS Code Ưu Tiên</b> (Có API Key: 8 số GRI 1–6 | Cục bộ: Nhóm 4 số)</div>
-                                <div>• <b>2. Nhóm / Mã Dự Phòng</b> (Ứng viên cận kề để đối chiếu)</div>
-                                <div>• <b>3. Tên Hàng Sửa Đổi Phù Hợp HS Code</b></div>
-                                <div>• <b>4. Căn Cứ Pháp Lý WCO 2022</b></div>
-                            </div>
-                        </div>
-
-                        <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 text-[11px] text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
-                            <i class="fa-solid fa-shield-halved text-emerald-500"></i>
-                            <span>Zero-Guessing: Không có API Key sẽ khoanh Nhóm 4 số (BM25), tuyệt đối không đoán bừa 8 số.</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Run Batch Action Button -->
-                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-200 dark:border-slate-800">
-                    <div class="flex items-center space-x-3 text-xs text-slate-500 dark:text-slate-400">
-                        <i class="fa-solid fa-shield-halved text-emerald-500 text-base"></i>
-                        <span>Chế độ kép: <b>Gemini AI 5 Tầng</b> (khi có API Key) hoặc <b>BM25 Cục bộ tối đa 4 số</b> đối chiếu Biểu thuế 2026.</span>
-                    </div>
-
-                    <div class="flex items-center space-x-3 w-full sm:w-auto">
-                        <button type="button" id="btn-run-batch" onclick="startBatchExcelProcess()" disabled
-                                class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
-                            <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
-                            <span>Bắt Đầu Tra Cứu & Điền HS Code Hàng Loạt</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Processing Progress Bar -->
-                <div id="batch-progress-container" class="hidden p-5 rounded-2xl bg-sky-50 dark:bg-slate-950 border border-sky-200 dark:border-sky-800 space-y-3">
-                    <div class="flex items-center justify-between text-xs">
-                        <span class="font-bold text-sky-800 dark:text-sky-300 flex items-center gap-2">
-                            <i class="fa-solid fa-spinner fa-spin text-sky-600"></i>
-                            <span id="batch-progress-label">Đang đọc dữ liệu và đối chiếu Bộ Chú giải HS 2022...</span>
-                        </span>
-                        <span id="batch-progress-percent" class="font-extrabold text-sky-700 dark:text-sky-300">0%</span>
-                    </div>
-                    <div class="w-full bg-sky-200 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
-                        <div id="batch-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-sky-500 rounded-full transition-all duration-300" style="width: 10%;"></div>
-                    </div>
-                </div>
-
-                <!-- Batch Results Area -->
-                <div id="batch-results-container" class="hidden space-y-5 pt-4 border-t border-slate-200 dark:border-slate-800">
-                    <!-- Results Header Summary -->
-                    <div class="p-5 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-sky-500/10 border border-emerald-500/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                        <div class="space-y-1">
-                            <div class="flex items-center space-x-2">
-                                <span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs">
-                                    <i class="fa-solid fa-check"></i>
-                                </span>
-                                <h3 class="text-base font-bold text-slate-900 dark:text-white">
-                                    Đã Hoàn Tất Tra Cứu & Điền Dữ Liệu Thành Công!
-                                </h3>
-                            </div>
-                            <p class="text-xs text-slate-600 dark:text-slate-400 pl-8" id="batch-summary-text">
-                                Đã xử lý thành công toàn bộ dòng hàng. Các cột mã HS 8 số, tên hàng sửa đổi và căn cứ pháp lý WCO đã được chèn vào file.
+                        <div>
+                            <span class="text-sm sm:text-base font-black text-slate-950 dark:text-white" id="excel-upload-label">
+                                Chọn hoặc kéo thả tệp Excel danh sách hàng hóa (.xlsx, .xls) vào đây
+                            </span>
+                            <p class="text-xs font-semibold text-slate-700 dark:text-slate-300 mt-1" id="excel-upload-subtext">
+                                Nhấp để chọn file từ máy tính (hỗ trợ file 1 hoặc nhiều cột, tự động nhận diện cột mô tả sản phẩm)
                             </p>
                         </div>
-
-                        <!-- Big Download Button -->
-                        <button type="button" id="btn-download-result-excel" onclick="downloadResultExcelFile()" 
-                                class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm shadow-xl shadow-emerald-600/30 transition-all flex items-center justify-center space-x-2.5 cursor-pointer transform hover:-translate-y-0.5">
-                            <i class="fa-solid fa-file-arrow-down text-lg text-emerald-200"></i>
-                            <span>TẢI VỀ FILE EXCEL KẾT QUẢ (.XLSX)</span>
+                        <div id="excel-file-badge" class="hidden inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-cyan-700/10 dark:bg-cyan-500/20 text-cyan-900 dark:text-cyan-300 border border-cyan-600/30 text-xs font-bold mt-2">
+                            <i class="fa-solid fa-circle-check text-cyan-700 dark:text-cyan-400"></i>
+                            <span id="excel-file-name-text">filename.xlsx</span>
+                            <span id="excel-file-size-text" class="text-[10px] text-slate-600 dark:text-slate-400 font-semibold"></span>
+                        </div>
+                    </div>
+                    <div class="text-center text-xs font-semibold text-slate-800 dark:text-slate-300">
+                        Chưa có file danh mục theo chuẩn?
+                        <button type="button" onclick="downloadSampleExcelTemplate()" class="text-cyan-800 dark:text-cyan-400 font-extrabold hover:underline inline-flex items-center gap-1 ml-1 cursor-pointer">
+                            <i class="fa-solid fa-download"></i> Tải ngay file mẫu Excel chuẩn tại đây
                         </button>
                     </div>
+                </div>
 
-                    <!-- Live Preview Table Card -->
+                <!-- Side Instructions Floating Card -->
+                <div class="float-input p-5 rounded-2xl flex flex-col justify-between space-y-4">
                     <div class="space-y-3">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                                <i class="fa-solid fa-table text-sky-500"></i>
-                                <span>Bảng Xem Trước Kết Quả (Preview Table)</span>
-                            </span>
-                            <div class="relative w-full sm:w-72">
-                                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                                <input type="text" id="batch-filter-input" oninput="filterBatchPreviewTable()" placeholder="Lọc mã HS, tên hàng..." 
-                                       class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-sky-500">
-                            </div>
+                        <div class="flex items-center space-x-2 text-xs font-black text-slate-950 dark:text-white uppercase tracking-wide">
+                            <i class="fa-solid fa-circle-info text-cyan-700 dark:text-cyan-400"></i>
+                            <span>Quy Trình &amp; Định Dạng Kết Quả</span>
                         </div>
+                        <ul class="text-xs text-slate-800 dark:text-slate-300 font-medium space-y-2 leading-relaxed">
+                            <li class="flex items-start space-x-2">
+                                <i class="fa-solid fa-check text-cyan-700 dark:text-cyan-400 mt-0.5"></i>
+                                <span>Mỗi dòng chỉ cần 1 ô mô tả tự nhiên: <b class="text-slate-950 dark:text-white">Tên hàng + Kích thước/thông số + Công dụng</b>.</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <i class="fa-solid fa-check text-cyan-700 dark:text-cyan-400 mt-0.5"></i>
+                                <span>File kết quả sẽ <b class="text-slate-950 dark:text-white">giữ nguyên 100% cột gốc</b> và chèn thêm <b class="text-slate-950 dark:text-white">4 cột chuẩn hải quan</b>:</span>
+                            </li>
+                        </ul>
+                        <div class="pl-5 text-[11px] space-y-1 text-slate-700 dark:text-slate-300 font-semibold">
+                            <div>• <b class="text-slate-950 dark:text-white">1. Mã HS Code Ưu Tiên</b> (Có API Key: 8 số GRI 1–6 | Cục bộ: Nhóm 4 số)</div>
+                            <div>• <b class="text-slate-950 dark:text-white">2. Nhóm / Mã Dự Phòng</b> (Ứng viên cận kề để đối chiếu)</div>
+                            <div>• <b class="text-slate-950 dark:text-white">3. Tên Hàng Sửa Đổi Phù Hợp HS Code</b></div>
+                            <div>• <b class="text-slate-950 dark:text-white">4. Căn Cứ Pháp Lý WCO 2022</b></div>
+                        </div>
+                    </div>
 
-                        <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm max-h-[500px] overflow-y-auto">
-                            <table class="w-full text-left text-xs text-slate-700 dark:text-slate-300 divide-y divide-slate-200 dark:divide-slate-800" id="batch-table">
-                                <thead class="bg-slate-100 dark:bg-slate-950/80 sticky top-0 backdrop-blur-sm z-10 text-[11px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-400">
-                                    <tr>
-                                        <th class="px-3 py-3 w-12 text-center">Dòng</th>
-                                        <th class="px-4 py-3 min-w-[200px]">Mô Tả Gốc Trong File Excel</th>
-                                        <th class="px-3 py-3 w-32 text-center bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border-x border-emerald-200 dark:border-emerald-800/60">
-                                            Mã HS Ưu Tiên (8 số)
-                                        </th>
-                                        <th class="px-3 py-3 w-32 text-center bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-r border-amber-200 dark:border-amber-800/60">
-                                            Mã HS Dự Phòng (8 số)
-                                        </th>
-                                        <th class="px-4 py-3 min-w-[240px] bg-sky-50/50 dark:bg-sky-950/20 text-sky-900 dark:text-sky-300">
-                                            Tên Hàng Sửa Đổi Phù Hợp HS Code
-                                        </th>
-                                        <th class="px-4 py-3 min-w-[300px]">
-                                            Căn Cứ Pháp Lý WCO 2022
-                                        </th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-slate-100 dark:divide-slate-800/70 bg-white dark:bg-slate-900" id="batch-table-body">
-                                    <!-- Rendered dynamically -->
-                                </tbody>
-                            </table>
+                    <div class="p-3 rounded-xl bg-cyan-800/10 dark:bg-cyan-950/40 border border-cyan-700/25 dark:border-cyan-500/30 text-[11px] font-bold text-cyan-950 dark:text-cyan-200 flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-cyan-800 dark:text-cyan-400 shrink-0"></i>
+                        <span>Zero-Guessing: Không có API Key sẽ khoanh Nhóm 4 số (BM25), tuyệt đối không đoán bừa 8 số.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Run Batch Action Bar (Frameless) -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-slate-900/15 dark:border-white/15">
+                <div class="flex items-center space-x-2.5 text-xs font-bold text-slate-800 dark:text-slate-200">
+                    <i class="fa-solid fa-shield-halved text-cyan-800 dark:text-cyan-400 text-base shrink-0"></i>
+                    <span>Chế độ kép: <b class="text-slate-950 dark:text-white">Gemini AI 5 Tầng</b> (khi có API Key) hoặc <b class="text-slate-950 dark:text-white">BM25 Cục bộ tối đa 4 số</b> đối chiếu Biểu thuế 2026.</span>
+                </div>
+
+                <div class="flex items-center space-x-3 w-full sm:w-auto">
+                    <button type="button" id="btn-run-batch" onclick="startBatchExcelProcess()" disabled
+                            class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0a4a5e] via-[#0891b2] to-[#0284c7] hover:brightness-110 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-cyan-700/25 transition-all flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-200"></i>
+                        <span>Bắt Đầu Tra Cứu &amp; Điền HS Code Hàng Loạt</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Processing Progress Bar -->
+            <div id="batch-progress-container" class="hidden float-input p-5 rounded-2xl space-y-3">
+                <div class="flex items-center justify-between text-xs">
+                    <span class="font-extrabold text-cyan-900 dark:text-cyan-300 flex items-center gap-2">
+                        <i class="fa-solid fa-spinner fa-spin text-cyan-700 dark:text-cyan-400"></i>
+                        <span id="batch-progress-label">Đang đọc dữ liệu và đối chiếu Bộ Chú giải HS 2022...</span>
+                    </span>
+                    <span id="batch-progress-percent" class="font-black text-cyan-900 dark:text-cyan-300">0%</span>
+                </div>
+                <div class="w-full bg-slate-200 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                    <div id="batch-progress-bar" class="h-full bg-gradient-to-r from-[#0a4a5e] to-[#0891b2] rounded-full transition-all duration-300" style="width: 10%;"></div>
+                </div>
+            </div>
+
+            <!-- Batch Results Area -->
+            <div id="batch-results-container" class="hidden space-y-5 pt-4 border-t border-slate-900/15 dark:border-white/15">
+                <!-- Results Header Summary -->
+                <div class="float-input p-5 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-6 h-6 rounded-full bg-cyan-700 text-white flex items-center justify-center text-xs shrink-0">
+                                <i class="fa-solid fa-check"></i>
+                            </span>
+                            <h3 class="text-base font-black text-slate-950 dark:text-white">
+                                Đã Hoàn Tất Tra Cứu &amp; Điền Dữ Liệu Thành Công!
+                            </h3>
                         </div>
+                        <p class="text-xs font-semibold text-slate-700 dark:text-slate-300 pl-8" id="batch-summary-text">
+                            Đã xử lý thành công toàn bộ dòng hàng. Các cột mã HS 8 số, tên hàng sửa đổi và căn cứ pháp lý WCO đã được chèn vào file.
+                        </p>
+                    </div>
+
+                    <!-- Big Download Button -->
+                    <button type="button" id="btn-download-result-excel" onclick="downloadResultExcelFile()"
+                            class="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0a4a5e] via-[#0891b2] to-[#0284c7] hover:brightness-110 text-white font-black text-xs sm:text-sm shadow-lg shadow-cyan-700/25 transition-all flex items-center justify-center space-x-2 cursor-pointer">
+                        <i class="fa-solid fa-file-arrow-down text-base text-cyan-100"></i>
+                        <span>TẢI VỀ FILE EXCEL KẾT QUẢ (.XLSX)</span>
+                    </button>
+                </div>
+
+                <!-- Live Preview Table -->
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-1.5">
+                            <i class="fa-solid fa-table text-cyan-800 dark:text-cyan-400"></i>
+                            <span>Bảng Xem Trước Kết Quả (Preview Table)</span>
+                        </span>
+                        <div class="relative w-full sm:w-64">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                            <input type="text" id="batch-filter-input" oninput="filterBatchPreviewTable()" placeholder="Lọc mã HS, tên hàng..."
+                                   class="float-input w-full pl-8 pr-3 py-1.5 rounded-full text-xs font-semibold text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                        </div>
+                    </div>
+
+                    <div class="float-input overflow-x-auto rounded-2xl max-h-[500px] overflow-y-auto">
+                        <table class="w-full text-left text-xs text-slate-800 dark:text-slate-200 divide-y divide-slate-200 dark:divide-slate-800" id="batch-table">
+                            <thead class="bg-slate-100/95 dark:bg-slate-950/90 sticky top-0 z-10 text-[11px] font-black uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                                <tr>
+                                    <th class="px-3 py-3 w-12 text-center">Dòng</th>
+                                    <th class="px-4 py-3 min-w-[200px]">Mô Tả Gốc Trong File Excel</th>
+                                    <th class="px-3 py-3 w-32 text-center bg-cyan-50/90 dark:bg-cyan-950/50 text-cyan-900 dark:text-cyan-300 border-x border-cyan-200 dark:border-cyan-800/60">
+                                        Mã HS Ưu Tiên (8 số)
+                                    </th>
+                                    <th class="px-3 py-3 w-32 text-center bg-slate-100/90 dark:bg-slate-900/70 text-slate-800 dark:text-slate-300 border-r border-slate-200 dark:border-slate-800">
+                                        Mã HS Dự Phòng (8 số)
+                                    </th>
+                                    <th class="px-4 py-3 min-w-[240px]">
+                                        Tên Hàng Sửa Đổi Phù Hợp HS Code
+                                    </th>
+                                    <th class="px-4 py-3 min-w-[300px]">
+                                        Căn Cứ Pháp Lý WCO 2022
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200/70 dark:divide-slate-800/70" id="batch-table-body">
+                                <!-- Rendered dynamically -->
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- TAB 2: Tariff Tree Explorer -->
-        <div id="tab-tree" class="hidden space-y-4">
-            <!-- Build: Version C Hybrid 2026-11-10 -->
-    <!-- Floating Dual-Tab Pills: Biểu Thuế 98 Chương -->
-            <div class="space-y-3">
-                <div class="flex items-center justify-between gap-3">
-                    <!-- Left: Title Tab Pill -->
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-700 text-white shadow-md shadow-blue-500/15">
-                        <span class="w-6 h-6 rounded-lg bg-white/20 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-sm">
-                            <i class="fa-solid fa-sitemap text-sky-200"></i>
-                        </span>
-                        <h2 class="text-sm font-black tracking-tight leading-none">
-                            Biểu Thuế 98 Chương
-                        </h2>
-                        <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-white/20 border border-white/25 text-white font-mono">
-                            19.800+ Dòng Hàng
-                        </span>
-                    </div>
-
-                    <!-- Right: Tree Expand / Collapse Pills -->
-                    <div class="inline-flex items-center gap-1.5">
-                        <button type="button" onclick="expandAllTree()" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-sky-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 text-xs font-bold transition-all border border-slate-200 dark:border-slate-800 hover:border-sky-300 shadow-sm cursor-pointer">
-                            <i class="fa-solid fa-folder-open text-sky-500 mr-1"></i>Mở hết
-                        </button>
-                        <button type="button" onclick="collapseAllTree()" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold transition-all border border-slate-200 dark:border-slate-800 shadow-sm cursor-pointer">
-                            <i class="fa-solid fa-folder text-slate-400 mr-1"></i>Thu gọn
-                        </button>
-                    </div>
+        <!-- TAB 2: Tariff Tree Explorer (Chuẩn /web v1.1.1 Frameless Floating) -->
+        <div id="tab-tree" class="hidden space-y-5 pt-1">
+            <!-- Frameless Header + Action Pills -->
+            <div class="flex flex-wrap items-baseline justify-between gap-3">
+                <div class="flex flex-wrap items-baseline gap-2.5">
+                    <h2 class="text-xl sm:text-2xl font-black tracking-tight text-slate-950 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-sitemap text-cyan-800 dark:text-cyan-400 text-lg"></i>
+                        <span>Biểu Thuế 98 Chương</span>
+                    </h2>
+                    <span class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300">
+                        · 19.800+ Dòng Hàng · Biểu Thuế XNK 2026
+                    </span>
                 </div>
 
-                <!-- Clean Search & Chapter Filter Chips Row -->
-                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                    <div class="relative flex-1">
-                        <input type="text" id="tree-search-input" onkeyup="handleTreeSearchInput()" placeholder="Nhập số Chương (VD: 84, 85, 39), số Nhóm (8481, 7318) hoặc từ khóa tên hàng..." 
-                               class="w-full pl-8 pr-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 text-xs shadow-sm transition-all">
-                        <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-slate-400 text-xs"></i>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-1 text-[11px] shrink-0">
-                        <span class="text-slate-500 dark:text-slate-400 font-bold text-[10px] hidden sm:inline-flex items-center mr-0.5">
-                            <i class="fa-solid fa-bolt text-amber-500 mr-1"></i>Lọc nhanh:
-                        </span>
-                        <button type="button" onclick="quickFilterTree('')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold transition-all cursor-pointer shadow-sm">Tất cả</button>
-                        <button type="button" onclick="quickFilterTree('84')" class="px-2 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/50 dark:hover:bg-sky-900/50 text-sky-700 dark:text-sky-300 font-bold transition-all cursor-pointer border border-sky-200 dark:border-sky-800/40 shadow-sm">Ch.84: Máy móc</button>
-                        <button type="button" onclick="quickFilterTree('85')" class="px-2 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/50 dark:hover:bg-sky-900/50 text-sky-700 dark:text-sky-300 font-bold transition-all cursor-pointer border border-sky-200 dark:border-sky-800/40 shadow-sm">Ch.85: Điện tử</button>
-                        <button type="button" onclick="quickFilterTree('39')" class="px-2 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/50 dark:hover:bg-sky-900/50 text-sky-700 dark:text-sky-300 font-bold transition-all cursor-pointer border border-sky-200 dark:border-sky-800/40 shadow-sm">Ch.39: Nhựa</button>
-                        <button type="button" onclick="quickFilterTree('73')" class="px-2 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/50 dark:hover:bg-sky-900/50 text-sky-700 dark:text-sky-300 font-bold transition-all cursor-pointer border border-sky-200 dark:border-sky-800/40 shadow-sm">Ch.73: Sắt thép</button>
-                        <button type="button" onclick="quickFilterTree('90')" class="px-2 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/50 dark:hover:bg-sky-900/50 text-sky-700 dark:text-sky-300 font-bold transition-all cursor-pointer border border-sky-200 dark:border-sky-800/40 shadow-sm">Ch.90: Đo lường</button>
-                        <button type="button" onclick="quickFilterTree('87')" class="px-2 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/50 dark:hover:bg-sky-900/50 text-sky-700 dark:text-sky-300 font-bold transition-all cursor-pointer border border-sky-200 dark:border-sky-800/40 shadow-sm">Ch.87: Xe cộ</button>
-                    </div>
+                <!-- Right: Count Badge + Expand/Collapse Floating Pills -->
+                <div class="flex items-center gap-2">
+                    <span id="tree-count-badge" class="float-input px-3 py-1 rounded-full text-xs font-black text-cyan-900 dark:text-cyan-300 font-mono">98 Chương</span>
+                    <button type="button" onclick="expandAllTree()" class="float-input px-3 py-1 rounded-full text-xs font-extrabold text-slate-900 dark:text-slate-200 hover:border-cyan-600 transition-all cursor-pointer">
+                        <i class="fa-solid fa-folder-open text-cyan-700 dark:text-cyan-400 mr-1"></i>Mở hết
+                    </button>
+                    <button type="button" onclick="collapseAllTree()" class="float-input px-3 py-1 rounded-full text-xs font-extrabold text-slate-900 dark:text-slate-200 hover:border-cyan-600 transition-all cursor-pointer">
+                        <i class="fa-solid fa-folder text-slate-500 dark:text-slate-400 mr-1"></i>Thu gọn
+                    </button>
                 </div>
             </div>
 
-            <!-- Main Tree View Container -->
-            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
-                <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
-                    <span class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-                        <i class="fa-solid fa-layer-group text-sky-500"></i>
-                        <span>Danh Sách 98 Chương Biểu Thuế</span>
+            <!-- Single-Row Floating Search & Micro-Pill Chapter Filters (Chuẩn /web v1.1.1) -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1">
+                <div class="relative w-56 sm:w-64 shrink-0">
+                    <input type="text" id="tree-search-input" onkeyup="handleTreeSearchInput()" placeholder="Tìm Chương, Nhóm (8481) hoặc tên hàng..."
+                           class="float-input w-full pl-8 pr-3 py-1.5 rounded-full text-xs font-semibold text-slate-950 dark:text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition-all">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                </div>
+                <div class="flex items-center gap-1.5 text-xs shrink-0 whitespace-nowrap">
+                    <span class="text-slate-800 dark:text-slate-300 font-black text-[11px] hidden md:inline-flex items-center mr-0.5">
+                        <i class="fa-solid fa-bolt text-cyan-800 dark:text-cyan-400 mr-1"></i>Lọc nhanh:
                     </span>
-                    <span id="tree-count-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-400 font-mono">98 Chương</span>
+                    <button type="button" onclick="quickFilterTree('')" class="float-input px-2.5 py-1 rounded-full text-xs font-extrabold text-slate-900 dark:text-slate-200 hover:border-cyan-600 transition-all cursor-pointer">Tất cả</button>
+                    <button type="button" onclick="quickFilterTree('84')" class="float-input px-2.5 py-1 rounded-full text-xs font-bold text-slate-900 dark:text-cyan-300 hover:border-cyan-600 transition-all cursor-pointer">Ch.84: Máy móc</button>
+                    <button type="button" onclick="quickFilterTree('85')" class="float-input px-2.5 py-1 rounded-full text-xs font-bold text-slate-900 dark:text-cyan-300 hover:border-cyan-600 transition-all cursor-pointer">Ch.85: Điện tử</button>
+                    <button type="button" onclick="quickFilterTree('39')" class="float-input px-2.5 py-1 rounded-full text-xs font-bold text-slate-900 dark:text-cyan-300 hover:border-cyan-600 transition-all cursor-pointer">Ch.39: Nhựa</button>
+                    <button type="button" onclick="quickFilterTree('73')" class="float-input px-2.5 py-1 rounded-full text-xs font-bold text-slate-900 dark:text-cyan-300 hover:border-cyan-600 transition-all cursor-pointer">Ch.73: Sắt thép</button>
+                    <button type="button" onclick="quickFilterTree('90')" class="float-input px-2.5 py-1 rounded-full text-xs font-bold text-slate-900 dark:text-cyan-300 hover:border-cyan-600 transition-all cursor-pointer">Ch.90: Đo lường</button>
+                    <button type="button" onclick="quickFilterTree('87')" class="float-input px-2.5 py-1 rounded-full text-xs font-bold text-slate-900 dark:text-cyan-300 hover:border-cyan-600 transition-all cursor-pointer">Ch.87: Xe cộ</button>
                 </div>
+            </div>
 
-                <div id="tree-container" class="space-y-3 max-h-[750px] overflow-y-auto custom-scrollbar pr-2">
-                    <!-- Tree content rendered dynamically -->
-                </div>
+            <!-- Danh sách 98 Chương nổi trực tiếp không viền khung bao ngoài (Chuẩn /web v1.1.2) -->
+            <div id="tree-container" class="space-y-3">
+                <!-- Tree content rendered dynamically -->
             </div>
         </div>
 
         <!-- TAB 3: 6 General Rules (GRI) -->
-        <div id="tab-rules" class="hidden space-y-4">
-            <!-- Build: Version C Hybrid 2026-11-10 -->
-    <!-- Floating Dual-Tab Pills: 6 Quy Tắc GRI (Sticky) -->
-            <div class="sticky top-[72px] z-20 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 py-1 backdrop-blur-md">
-                <!-- Left: Title Tab Pill -->
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-indigo-700 via-blue-600 to-sky-700 text-white shadow-md shadow-indigo-500/15 shrink-0 self-start sm:self-auto">
-                    <span class="w-6 h-6 rounded-lg bg-white/20 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-sm">
-                        <i class="fa-solid fa-scale-balanced text-indigo-100"></i>
-                    </span>
-                    <h2 class="text-sm font-black tracking-tight leading-none">
-                        6 Quy Tắc Phân Loại GRI
-                    </h2>
-                    <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-white/20 border border-white/25 text-white font-mono">
-                        TT 31/2022/TT-BTC
-                    </span>
+        <div id="tab-rules" class="hidden space-y-8 pt-1">
+            <!-- Tiêu đề + 3 Sub-tab điều hướng nhanh chữ nổi không khung (Chuẩn /web v1.1.1 — Chữ đậm chống chói) -->
+            <div class="space-y-4">
+                <div class="flex flex-wrap items-baseline justify-between gap-3">
+                    <div class="flex flex-wrap items-baseline gap-2.5">
+                        <h2 class="text-xl sm:text-2xl font-black tracking-tight text-slate-950 dark:text-white flex items-center gap-2">
+                            <i class="fa-solid fa-scale-balanced text-cyan-900 dark:text-cyan-400 text-lg"></i>
+                            <span>6 Quy Tắc Phân Loại GRI</span>
+                        </h2>
+                        <span class="text-xs sm:text-[13px] font-extrabold text-slate-900 dark:text-slate-200">Thông tư 31/2022/TT-BTC &amp; Chú giải WCO 2022</span>
+                    </div>
+                    <span class="text-xs sm:text-[13px] font-black text-cyan-950 dark:text-cyan-300 font-mono">Nguyên Tắc Bất Di Bất Dịch</span>
                 </div>
 
-                <!-- Right: Quick Navigation Pills Cluster -->
-                <div class="inline-flex items-center gap-1.5 p-1 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm backdrop-blur-md shrink-0 flex-wrap sm:flex-nowrap">
-                    <button type="button" onclick="document.getElementById('section-gri-pipeline').scrollIntoView({ behavior: 'smooth' })" class="px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 dark:hover:bg-sky-900/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 text-[11px] font-bold transition-all cursor-pointer flex items-center gap-1 shadow-sm">
-                        <i class="fa-solid fa-diagram-project text-sky-500"></i>
-                        <span>1. SOP 6 Bước</span>
+                <div class="flex flex-wrap items-center gap-7 border-b border-slate-900/20 dark:border-white/20 pb-1">
+                    <button type="button" onclick="document.getElementById('section-gri-pipeline').scrollIntoView({ behavior: 'smooth' })" class="frameless-tab active text-xs sm:text-sm font-black flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-diagram-project"></i><span>1. Quy Trình SOP 6 Bước</span>
                     </button>
-                    <button type="button" onclick="document.getElementById('section-gri-matrix').scrollIntoView({ behavior: 'smooth' })" class="px-2.5 py-1 rounded-lg bg-purple-50 dark:bg-purple-950/60 hover:bg-purple-100 dark:hover:bg-purple-900/60 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 text-[11px] font-bold transition-all cursor-pointer flex items-center gap-1 shadow-sm">
-                        <i class="fa-solid fa-network-wired text-purple-500"></i>
-                        <span>2. Ma Trận Luật</span>
+                    <button type="button" onclick="document.getElementById('section-gri-matrix').scrollIntoView({ behavior: 'smooth' })" class="frameless-tab text-xs sm:text-sm font-extrabold text-slate-950 dark:text-slate-100 hover:text-cyan-900 dark:hover:text-cyan-300 flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-gavel"></i><span>2. Ma Trận Ưu Tiên Pháp Lý</span>
                     </button>
-                    <button type="button" onclick="document.getElementById('section-gri-cases').scrollIntoView({ behavior: 'smooth' })" class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[11px] font-bold transition-all cursor-pointer flex items-center gap-1 shadow-sm">
-                        <i class="fa-solid fa-flask-vial text-emerald-500"></i>
-                        <span>3. 7 Tình Huống</span>
+                    <button type="button" onclick="document.getElementById('section-gri-cases').scrollIntoView({ behavior: 'smooth' })" class="frameless-tab text-xs sm:text-sm font-extrabold text-slate-950 dark:text-slate-100 hover:text-cyan-900 dark:hover:text-cyan-300 flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-flask-vial"></i><span>3. 7 Tình Huống Thực Tế</span>
                     </button>
                 </div>
             </div>
 
-            <!-- SECTION A: 6-STEP SOP PIPELINE -->
-            <div id="section-gri-pipeline" class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xl space-y-6 scroll-mt-28">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
-                    <div>
-                        <span class="text-xs font-black uppercase tracking-wider text-sky-600 dark:text-sky-400 flex items-center gap-2">
-                            <i class="fa-solid fa-diagram-project"></i>
-                            Quy Trình Chuẩn Phân Loại Bắt Buộc (SOP 6 Bước)
-                        </span>
-                        <h3 class="text-lg font-black text-slate-900 dark:text-white mt-1">Tiến Trình Tuân Thủ Tuần Tự Từ GRI 1 Đến GRI 6</h3>
-                    </div>
-                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-300 font-mono">Nguyên Tắc Bất Di Bất Dịch</span>
+            <!-- SECTION A: 6-STEP SOP PIPELINE (KHÔNG KHUNG BAO NGOÀI — 6 THẺ NỔI ĐỘC LẬP) -->
+            <div id="section-gri-pipeline" class="space-y-4 scroll-mt-24">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 class="text-base sm:text-lg font-black text-slate-950 dark:text-white flex items-center gap-2">
+                        <span class="text-cyan-900 dark:text-cyan-400">01 ·</span>
+                        <span>Tiến Trình Tuân Thủ Tuần Tự Từ GRI 1 Đến GRI 6</span>
+                    </h3>
+                    <span class="text-xs font-extrabold text-slate-900 dark:text-slate-200">Áp dụng theo đúng thứ tự 1 → 6</span>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                     <!-- STEP 1: GRI 1 -->
-                    <div class="p-5 rounded-2xl bg-gradient-to-b from-sky-50 to-slate-50 dark:from-slate-800/80 dark:to-slate-800/40 border-2 border-sky-300 dark:border-sky-600/50 space-y-3 shadow-sm hover:shadow-md transition-all relative overflow-hidden">
-                        <div class="flex items-center justify-between">
-                            <span class="w-9 h-9 rounded-xl bg-sky-600 text-white font-black flex items-center justify-center text-sm shadow-md shadow-sky-600/30 font-mono">GRI 1</span>
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-100 dark:bg-sky-500/20 text-sky-800 dark:text-sky-300">Căn Cứ Tối Thượng</span>
+                    <div class="float-input rounded-2xl p-5 space-y-3 hover:-translate-y-0.5 transition-all">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-[#0a4a5e] to-[#0891b2] text-white font-black text-xs font-mono shadow-sm">GRI 1</span>
+                            <span class="text-xs font-black text-cyan-950 dark:text-cyan-300 uppercase tracking-wide">Căn Cứ Tối Thượng</span>
                         </div>
-                        <h4 class="font-extrabold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
-                            <span>Tên Nhóm & Chú Giải Pháp Lý</span>
-                        </h4>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
-                            Tên của các Phần, Chương hoặc Phân chương chỉ có giá trị tra cứu thuận tiện. Phân loại hàng hóa <strong>bắt buộc căn cứ vào nội dung nhóm 4 chữ số và các Chú giải Phần/Chương liên quan</strong>.
+                        <h4 class="font-black text-[15px] text-slate-950 dark:text-white">Tên Nhóm &amp; Chú Giải Pháp Lý</h4>
+                        <p class="text-[13px] font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+                            Tên của các Phần, Chương hoặc Phân chương chỉ có giá trị tra cứu thuận tiện. Phân loại hàng hóa <strong class="font-black text-slate-950 dark:text-white">bắt buộc căn cứ vào nội dung nhóm 4 chữ số và các Chú giải Phần/Chương liên quan</strong>.
                         </p>
-                        <div class="p-2.5 rounded-xl bg-sky-100/60 dark:bg-slate-900/60 border border-sky-200 dark:border-slate-700 text-[11px] text-sky-900 dark:text-sky-300 leading-snug">
-                            <strong>Trọng yếu:</strong> Chú giải loại trừ và Chú giải định danh có hiệu lực pháp lý cao nhất, đè bẹp mọi suy đoán công dụng thông thường.
+                        <div class="pt-2.5 border-t border-slate-900/15 dark:border-white/15 text-xs font-bold text-cyan-950 dark:text-cyan-200 leading-snug">
+                            <strong class="font-black text-slate-950 dark:text-white">Trọng yếu:</strong> Chú giải loại trừ và Chú giải định danh có hiệu lực pháp lý cao nhất, đè bẹp mọi suy đoán công dụng thông thường.
                         </div>
                     </div>
 
                     <!-- STEP 2: GRI 2 -->
-                    <div class="p-5 rounded-2xl bg-gradient-to-b from-indigo-50 to-slate-50 dark:from-slate-800/80 dark:to-slate-800/40 border-2 border-indigo-300 dark:border-indigo-600/50 space-y-3 shadow-sm hover:shadow-md transition-all relative overflow-hidden">
-                        <div class="flex items-center justify-between">
-                            <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-black flex items-center justify-center text-sm shadow-md shadow-indigo-600/30 font-mono">GRI 2</span>
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-100 dark:bg-indigo-500/20 text-indigo-800 dark:text-indigo-300">Hoàn Chỉnh & Hỗn Hợp</span>
+                    <div class="float-input rounded-2xl p-5 space-y-3 hover:-translate-y-0.5 transition-all">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-[#0a4a5e] to-[#0891b2] text-white font-black text-xs font-mono shadow-sm">GRI 2</span>
+                            <span class="text-xs font-black text-cyan-950 dark:text-cyan-300 uppercase tracking-wide">Hoàn Chỉnh &amp; Hỗn Hợp</span>
                         </div>
-                        <h4 class="font-extrabold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
-                            <span>Chưa Hoàn Chỉnh & Tháo Rời</span>
-                        </h4>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
-                            <strong>GRI 2(a):</strong> Hàng hóa chưa hoàn chỉnh/chưa hoàn thiện nhưng đã mang đặc trưng cơ bản của hàng hoàn chỉnh; hoặc ở dạng tháo rời/chưa lắp ráp (CKD/SKD) → Phân loại như hàng hoàn chỉnh.<br>
-                            <strong>GRI 2(b):</strong> Hỗn hợp hoặc hợp chất của các nguyên liệu khác nhau.
+                        <h4 class="font-black text-[15px] text-slate-950 dark:text-white">Chưa Hoàn Chỉnh &amp; Tháo Rời</h4>
+                        <p class="text-[13px] font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+                            <strong class="font-black text-slate-950 dark:text-white">GRI 2(a):</strong> Hàng hóa chưa hoàn chỉnh/chưa hoàn thiện nhưng đã mang đặc trưng cơ bản của hàng hoàn chỉnh; hoặc ở dạng tháo rời (CKD/SKD) → Phân loại như hàng hoàn chỉnh.<br>
+                            <strong class="font-black text-slate-950 dark:text-white">GRI 2(b):</strong> Hỗn hợp hoặc hợp chất của các nguyên liệu khác nhau.
                         </p>
-                        <div class="p-2.5 rounded-xl bg-indigo-100/60 dark:bg-slate-900/60 border border-indigo-200 dark:border-slate-700 text-[11px] text-indigo-900 dark:text-indigo-300 leading-snug">
-                            <strong>Trọng yếu:</strong> Máy móc nhập khẩu tháo rời dạng linh kiện đồng bộ để vận chuyển được xếp vào mã máy nguyên chiếc theo 2(a).
+                        <div class="pt-2.5 border-t border-slate-900/15 dark:border-white/15 text-xs font-bold text-cyan-950 dark:text-cyan-200 leading-snug">
+                            <strong class="font-black text-slate-950 dark:text-white">Trọng yếu:</strong> Máy móc nhập khẩu tháo rời dạng linh kiện đồng bộ để vận chuyển được xếp vào mã máy nguyên chiếc theo 2(a).
                         </div>
                     </div>
 
                     <!-- STEP 3: GRI 3 -->
-                    <div class="p-5 rounded-2xl bg-gradient-to-b from-purple-50 to-slate-50 dark:from-slate-800/80 dark:to-slate-800/40 border-2 border-purple-300 dark:border-purple-600/50 space-y-3 shadow-sm hover:shadow-md transition-all relative overflow-hidden">
-                        <div class="flex items-center justify-between">
-                            <span class="w-9 h-9 rounded-xl bg-purple-600 text-white font-black flex items-center justify-center text-sm shadow-md shadow-purple-600/30 font-mono">GRI 3</span>
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-100 dark:bg-purple-500/20 text-purple-800 dark:text-purple-300">Giải Quyết Xung Đột</span>
+                    <div class="float-input rounded-2xl p-5 space-y-3 hover:-translate-y-0.5 transition-all">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-[#0a4a5e] to-[#0891b2] text-white font-black text-xs font-mono shadow-sm">GRI 3</span>
+                            <span class="text-xs font-black text-cyan-950 dark:text-cyan-300 uppercase tracking-wide">Giải Quyết Xung Đột</span>
                         </div>
-                        <h4 class="font-extrabold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
-                            <span>Thứ Tự Ưu Tiên 3a &gt; 3b &gt; 3c</span>
-                        </h4>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
-                            Khi hàng hóa thoạt nhìn có thể xếp vào 2 hay nhiều nhóm, áp dụng tuần tự:<br>
-                            <strong>3(a):</strong> Nhóm có mô tả đặc trưng cụ thể, định danh nhất được ưu tiên.<br>
-                            <strong>3(b):</strong> Hàng hỗn hợp, hàng bộ đóng gói bán lẻ → Phân loại theo bộ phận tạo đặc tính cơ bản.<br>
-                            <strong>3(c):</strong> Nhóm có số thứ tự sau cùng trong biểu thuế.
+                        <h4 class="font-black text-[15px] text-slate-950 dark:text-white">Thứ Tự Ưu Tiên 3(a) &gt; 3(b) &gt; 3(c)</h4>
+                        <p class="text-[13px] font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+                            Khi hàng hóa thoạt nhìn xếp được vào 2 hay nhiều nhóm, áp dụng tuần tự:<br>
+                            <strong class="font-black text-slate-950 dark:text-white">3(a):</strong> Nhóm có mô tả đặc trưng cụ thể, định danh nhất.<br>
+                            <strong class="font-black text-slate-950 dark:text-white">3(b):</strong> Hàng hỗn hợp, hàng bộ bán lẻ → theo bộ phận tạo đặc tính cơ bản.<br>
+                            <strong class="font-black text-slate-950 dark:text-white">3(c):</strong> Nhóm có số thứ tự sau cùng trong biểu thuế.
                         </p>
-                        <div class="p-2.5 rounded-xl bg-purple-100/60 dark:bg-slate-900/60 border border-purple-200 dark:border-slate-700 text-[11px] text-purple-900 dark:text-purple-300 leading-snug">
-                            <strong>Trọng yếu:</strong> Nhóm định danh đúng bản chất hàng hóa luôn đánh bại các nhóm rổ "Bộ phận khác" theo 3(a).
+                        <div class="pt-2.5 border-t border-slate-900/15 dark:border-white/15 text-xs font-bold text-cyan-950 dark:text-cyan-200 leading-snug">
+                            <strong class="font-black text-slate-950 dark:text-white">Trọng yếu:</strong> Nhóm định danh đúng bản chất hàng hóa luôn đánh bại các nhóm rổ "Bộ phận khác" theo 3(a).
                         </div>
                     </div>
 
                     <!-- STEP 4: GRI 4 -->
-                    <div class="p-5 rounded-2xl bg-gradient-to-b from-amber-50 to-slate-50 dark:from-slate-800/80 dark:to-slate-800/40 border border-slate-200 dark:border-slate-700 space-y-3 shadow-sm hover:shadow-md transition-all relative overflow-hidden">
-                        <div class="flex items-center justify-between">
-                            <span class="w-9 h-9 rounded-xl bg-amber-500 text-white font-black flex items-center justify-center text-sm shadow-md shadow-amber-500/30 font-mono">GRI 4</span>
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300">Hàng Hóa Tương Đồng</span>
+                    <div class="float-input rounded-2xl p-5 space-y-3 hover:-translate-y-0.5 transition-all">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-[#0a4a5e] to-[#0891b2] text-white font-black text-xs font-mono shadow-sm">GRI 4</span>
+                            <span class="text-xs font-black text-cyan-950 dark:text-cyan-300 uppercase tracking-wide">Hàng Hóa Tương Đồng</span>
                         </div>
-                        <h4 class="font-extrabold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
-                            <span>Phân Loại Theo Hàng Giống Nhất</span>
-                        </h4>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
+                        <h4 class="font-black text-[15px] text-slate-950 dark:text-white">Phân Loại Theo Hàng Giống Nhất</h4>
+                        <p class="text-[13px] font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
                             Hàng hóa không thể phân loại theo các Quy tắc 1, 2, 3 thì được phân loại vào nhóm của hàng hóa giống chúng nhất về tính chất, công năng và cấu tạo vật lý.
                         </p>
-                        <div class="p-2.5 rounded-xl bg-amber-100/60 dark:bg-slate-900/60 border border-amber-200 dark:border-slate-700 text-[11px] text-amber-900 dark:text-amber-300 leading-snug">
-                            <strong>Trọng yếu:</strong> Chỉ áp dụng khi xuất hiện công nghệ hoàn toàn mới chưa từng có tiền lệ trên thế giới và chưa được WCO bổ sung.
+                        <div class="pt-2.5 border-t border-slate-900/15 dark:border-white/15 text-xs font-bold text-cyan-950 dark:text-cyan-200 leading-snug">
+                            <strong class="font-black text-slate-950 dark:text-white">Trọng yếu:</strong> Chỉ áp dụng khi xuất hiện công nghệ hoàn toàn mới chưa từng có tiền lệ và chưa được WCO bổ sung.
                         </div>
                     </div>
 
                     <!-- STEP 5: GRI 5 -->
-                    <div class="p-5 rounded-2xl bg-gradient-to-b from-emerald-50 to-slate-50 dark:from-slate-800/80 dark:to-slate-800/40 border border-slate-200 dark:border-slate-700 space-y-3 shadow-sm hover:shadow-md transition-all relative overflow-hidden">
-                        <div class="flex items-center justify-between">
-                            <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-black flex items-center justify-center text-sm shadow-md shadow-emerald-600/30 font-mono">GRI 5</span>
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300">Bao Bì & Đồ Chứa</span>
+                    <div class="float-input rounded-2xl p-5 space-y-3 hover:-translate-y-0.5 transition-all">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-[#0a4a5e] to-[#0891b2] text-white font-black text-xs font-mono shadow-sm">GRI 5</span>
+                            <span class="text-xs font-black text-cyan-950 dark:text-cyan-300 uppercase tracking-wide">Bao Bì &amp; Đồ Chứa</span>
                         </div>
-                        <h4 class="font-extrabold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
-                            <span>Bao Bì & Vật Liệu Đóng Gói</span>
-                        </h4>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
-                            <strong>GRI 5(a):</strong> Bao, hộp, túi chuyên dụng định hình được thiết kế để chứa đựng lâu dài cùng một sản phẩm cụ thể (hộp đàn ghita, bao máy ảnh, hộp súng) → Phân loại cùng sản phẩm chính.<br>
-                            <strong>GRI 5(b):</strong> Bao bì đóng gói thông thường đi kèm được phân loại cùng với hàng hóa.
+                        <h4 class="font-black text-[15px] text-slate-950 dark:text-white">Bao Bì &amp; Vật Liệu Đóng Gói</h4>
+                        <p class="text-[13px] font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+                            <strong class="font-black text-slate-950 dark:text-white">GRI 5(a):</strong> Bao, hộp, túi chuyên dụng định hình thiết kế để chứa lâu dài một sản phẩm cụ thể (hộp đàn, bao máy ảnh) → Phân loại cùng sản phẩm chính.<br>
+                            <strong class="font-black text-slate-950 dark:text-white">GRI 5(b):</strong> Bao bì đóng gói thông thường đi kèm được phân loại cùng hàng hóa.
                         </p>
-                        <div class="p-2.5 rounded-xl bg-emerald-100/60 dark:bg-slate-900/60 border border-emerald-200 dark:border-slate-700 text-[11px] text-emerald-900 dark:text-emerald-300 leading-snug">
-                            <strong>Trọng yếu:</strong> Không áp dụng 5(b) cho bao bì có thể tái sử dụng nhiều lần (như bình kim loại chứa khí nén).
+                        <div class="pt-2.5 border-t border-slate-900/15 dark:border-white/15 text-xs font-bold text-cyan-950 dark:text-cyan-200 leading-snug">
+                            <strong class="font-black text-slate-950 dark:text-white">Trọng yếu:</strong> Không áp dụng 5(b) cho bao bì có thể tái sử dụng nhiều lần (như bình kim loại chứa khí nén).
                         </div>
                     </div>
 
                     <!-- STEP 6: GRI 6 -->
-                    <div class="p-5 rounded-2xl bg-gradient-to-b from-rose-50 to-slate-50 dark:from-slate-800/80 dark:to-slate-800/40 border-2 border-rose-300 dark:border-rose-600/50 space-y-3 shadow-sm hover:shadow-md transition-all relative overflow-hidden">
-                        <div class="flex items-center justify-between">
-                            <span class="w-9 h-9 rounded-xl bg-rose-600 text-white font-black flex items-center justify-center text-sm shadow-md shadow-rose-600/30 font-mono">GRI 6</span>
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 dark:bg-rose-500/20 text-rose-800 dark:text-rose-300">Phân Nhóm 6 & 8 Số</span>
+                    <div class="float-input rounded-2xl p-5 space-y-3 hover:-translate-y-0.5 transition-all">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-[#0a4a5e] to-[#0891b2] text-white font-black text-xs font-mono shadow-sm">GRI 6</span>
+                            <span class="text-xs font-black text-cyan-950 dark:text-cyan-300 uppercase tracking-wide">Phân Nhóm 6 &amp; 8 Số</span>
                         </div>
-                        <h4 class="font-extrabold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
-                            <span>Cùng Cấp Độ Gạch Nối (-)</span>
-                        </h4>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
-                            Phân loại ở cấp độ phân nhóm 6 số và mã hàng 8 số căn cứ nội dung phân nhóm và Chú giải phân nhóm. <strong>CHỈ ĐƯỢC SO SÁNH CÁC PHÂN NHÓM Ở CÙNG CẤP ĐỘ GẠCH NỐI</strong>: 1 gạch (-) so với 1 gạch (-), 2 gạch (--) so với 2 gạch (--).
+                        <h4 class="font-black text-[15px] text-slate-950 dark:text-white">Cùng Cấp Độ Gạch Nối (-)</h4>
+                        <p class="text-[13px] font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+                            Phân loại cấp phân nhóm 6 số và mã 8 số căn cứ nội dung phân nhóm và Chú giải phân nhóm. <strong class="font-black text-slate-950 dark:text-white">CHỈ SO SÁNH CÁC PHÂN NHÓM CÙNG CẤP ĐỘ GẠCH NỐI</strong>: 1 gạch (-) với 1 gạch (-), 2 gạch (--) với 2 gạch (--).
                         </p>
-                        <div class="p-2.5 rounded-xl bg-rose-100/60 dark:bg-slate-900/60 border border-rose-200 dark:border-slate-700 text-[11px] text-rose-900 dark:text-rose-300 leading-snug">
-                            <strong>Trọng yếu:</strong> Tuyệt đối cấm so sánh nhảy cóc 1 gạch với 2 gạch hoặc 3 gạch; đối chiếu chính xác các ngưỡng thông số (V, A, mm, kW, g).
+                        <div class="pt-2.5 border-t border-slate-900/15 dark:border-white/15 text-xs font-bold text-cyan-950 dark:text-cyan-200 leading-snug">
+                            <strong class="font-black text-slate-950 dark:text-white">Trọng yếu:</strong> Cấm so sánh nhảy cóc giữa các cấp gạch nối; đối chiếu đúng ngưỡng thông số (V, A, mm, kW, g).
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- SECTION B: LEGAL PRECEDENCE HIERARCHY MATRIX -->
-            <div id="section-gri-matrix" class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xl space-y-6 scroll-mt-28">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
-                    <div>
-                        <span class="text-xs font-black uppercase tracking-wider text-amber-600 dark:text-amber-400 flex items-center gap-2">
-                            <i class="fa-solid fa-gavel"></i>
-                            Ma Trận Thứ Tự Ưu Tiên Pháp Lý Hải Quan
-                        </span>
-                        <h3 class="text-lg font-black text-slate-900 dark:text-white mt-1">Quy Tắc Giải Quyết Xung Đột Nhóm & Áp Đảo Pháp Lý</h3>
-                    </div>
-                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 font-mono">Bản Quyền HSCODER AI</span>
+            <!-- SECTION B: LEGAL PRECEDENCE HIERARCHY MATRIX (KHÔNG KHUNG BAO NGOÀI — 4 THẺ NỔI) -->
+            <div id="section-gri-matrix" class="space-y-4 pt-2 border-t border-slate-900/20 dark:border-white/20 scroll-mt-24">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 pt-2">
+                    <h3 class="text-base sm:text-lg font-black text-slate-950 dark:text-white flex items-center gap-2">
+                        <span class="text-cyan-900 dark:text-cyan-400">02 ·</span>
+                        <span>Ma Trận Thứ Tự Ưu Tiên Pháp Lý Hải Quan</span>
+                    </h3>
+                    <span class="text-xs font-extrabold text-slate-900 dark:text-slate-200">Giải quyết xung đột nhóm &amp; áp đảo pháp lý</span>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="font-bold text-xs text-sky-700 dark:text-sky-300 font-mono">Ưu Tiên #1: Chú Giải 2(a) Phần XVI</span>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Độc lập &gt; Phụ tùng</span>
+                    <div class="float-input rounded-2xl p-5 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-black text-xs sm:text-[13px] text-cyan-950 dark:text-cyan-300 font-mono">ƯU TIÊN #1 · Chú Giải 2(a) Phần XVI</span>
+                            <span class="text-xs font-black text-emerald-900 dark:text-emerald-300">Độc lập &gt; Phụ tùng</span>
                         </div>
-                        <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed font-sans">
-                            Các hàng hóa có công năng độc lập thuộc các nhóm <strong>84.13, 84.14, 84.81, 84.82, 84.83, 85.01, 85.04, 85.35, 85.36, 85.44</strong> trong mọi trường hợp phải được phân loại vào đúng nhóm của chúng, <strong>LUÔN ƯU TIÊN</strong> hơn Chú giải 2(b) (nhóm bộ phận máy chuyên dụng 84.66, 84.31, 87.08).
+                        <p class="text-[13px] font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+                            Các hàng hóa có công năng độc lập thuộc các nhóm <strong class="font-black text-slate-950 dark:text-white">84.13, 84.14, 84.81, 84.82, 84.83, 85.01, 85.04, 85.35, 85.36, 85.44</strong> trong mọi trường hợp phải được phân loại vào đúng nhóm của chúng, <strong class="font-black text-slate-950 dark:text-white">LUÔN ƯU TIÊN</strong> hơn Chú giải 2(b) (nhóm bộ phận máy chuyên dụng 84.66, 84.31, 87.08).
                         </p>
                     </div>
 
-                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="font-bold text-xs text-indigo-700 dark:text-indigo-300 font-mono">Ưu Tiên #2: Chú Giải 2 Phần XV</span>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300">Kim loại công dụng chung</span>
+                    <div class="float-input rounded-2xl p-5 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-black text-xs sm:text-[13px] text-cyan-950 dark:text-cyan-300 font-mono">ƯU TIÊN #2 · Chú Giải 2 Phần XV</span>
+                            <span class="text-xs font-black text-slate-900 dark:text-slate-200">Kim loại công dụng chung</span>
                         </div>
-                        <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed font-sans">
-                            Các bộ phận công dụng chung bằng kim loại cơ bản (sắt thép) như <strong>bu lông, ốc vít (73.18), lò xo (73.20), sản phẩm sắt thép gia công khác (73.26)</strong> bắt buộc giữ nguyên tại Phần XV, không được phân theo máy móc hay thiết bị của Phần XVI.
+                        <p class="text-[13px] font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+                            Các bộ phận công dụng chung bằng kim loại cơ bản (sắt thép) như <strong class="font-black text-slate-950 dark:text-white">bu lông, ốc vít (73.18), lò xo (73.20), sản phẩm sắt thép gia công khác (73.26)</strong> bắt buộc giữ nguyên tại Phần XV, không được phân theo máy móc hay thiết bị của Phần XVI.
                         </p>
                     </div>
 
-                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="font-bold text-xs text-purple-700 dark:text-purple-300 font-mono">Ưu Tiên #3: Chú Giải 1(g) Phần XVI</span>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">Loại trừ Nhựa / Plastic</span>
+                    <div class="float-input rounded-2xl p-5 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-black text-xs sm:text-[13px] text-cyan-950 dark:text-cyan-300 font-mono">ƯU TIÊN #3 · Chú Giải 1(g) Phần XVI</span>
+                            <span class="text-xs font-black text-rose-900 dark:text-rose-300">Loại trừ Nhựa / Plastic</span>
                         </div>
-                        <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed font-sans">
-                            Các sản phẩm và bộ phận bằng plastic (nhựa) thuộc Chương 39 (Nhóm 39.26) <strong>BỊ LOẠI TRỪ KHỎI Phần XVI</strong> (máy móc). Không được phân loại tấm che nhựa hay phụ tùng nhựa vào nhóm bộ phận máy 84.66.
+                        <p class="text-[13px] font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+                            Các sản phẩm và bộ phận bằng plastic (nhựa) thuộc Chương 39 (Nhóm 39.26) <strong class="font-black text-slate-950 dark:text-white">BỊ LOẠI TRỪ KHỎI Phần XVI</strong> (máy móc). Không được phân loại tấm che nhựa hay phụ tùng nhựa vào nhóm bộ phận máy 84.66.
                         </p>
                     </div>
 
-                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="font-bold text-xs text-amber-700 dark:text-amber-300 font-mono">Ưu Tiên #4: Chú Giải 1(k) Phần XVI</span>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">Loại trừ Dụng cụ Cắt gọt</span>
+                    <div class="float-input rounded-2xl p-5 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-black text-xs sm:text-[13px] text-cyan-950 dark:text-cyan-300 font-mono">ƯU TIÊN #4 · Chú Giải 1(k) Phần XVI</span>
+                            <span class="text-xs font-black text-amber-900 dark:text-amber-300">Loại trừ Dụng cụ Cắt gọt</span>
                         </div>
-                        <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed font-sans">
-                            Các dụng cụ cắt gọt, lưỡi dao, khuôn dập làm việc thuộc <strong>Chương 82 (82.07, 82.08, 82.09)</strong> không thuộc phạm vi của Phần XVI máy móc, kể cả khi được chế tạo chuyên dụng để lắp vào máy công cụ CNC.
+                        <p class="text-[13px] font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+                            Các dụng cụ cắt gọt, lưỡi dao, khuôn dập làm việc thuộc <strong class="font-black text-slate-950 dark:text-white">Chương 82 (82.07, 82.08, 82.09)</strong> không thuộc phạm vi của Phần XVI máy móc, kể cả khi được chế tạo chuyên dụng để lắp vào máy công cụ CNC.
                         </p>
                     </div>
                 </div>
             </div>
 
-            <!-- SECTION C: 7 INTERACTIVE CUSTOMS CASE STUDIES -->
-            <div id="section-gri-cases" class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xl space-y-6 scroll-mt-28">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
-                    <div>
-                        <span class="text-xs font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-2">
-                            <i class="fa-solid fa-flask-vial"></i>
-                            Thực Hành & Tình Huống Thực Tế (7 Case Studies)
-                        </span>
-                        <h3 class="text-lg font-black text-slate-900 dark:text-white mt-1">Minh Họa 6 Quy Tắc GRI & Nạp Trực Tiếp Vào AI</h3>
-                    </div>
-                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-mono">Click Thử Nghiệm Ngay</span>
+            <!-- SECTION C: 7 INTERACTIVE CUSTOMS CASE STUDIES (KHÔNG KHUNG BAO NGOÀI — 7 THẺ NỔI) -->
+            <div id="section-gri-cases" class="space-y-4 pt-2 border-t border-slate-900/20 dark:border-white/20 scroll-mt-24">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 pt-2">
+                    <h3 class="text-base sm:text-lg font-black text-slate-950 dark:text-white flex items-center gap-2">
+                        <span class="text-cyan-900 dark:text-cyan-400">03 ·</span>
+                        <span>7 Tình Huống Thực Tế Minh Họa GRI 1–6</span>
+                    </h3>
+                    <span class="text-xs font-extrabold text-cyan-950 dark:text-cyan-300">Bấm "Nạp vào AI" để chạy thử ngay</span>
                 </div>
 
-                <div class="space-y-4">
-                    <!-- Case 1: Tam che nhua -->
-                    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500/50 transition-all space-y-3">
+                <div class="space-y-3.5">
+                    <!-- Case 1 -->
+                    <div class="float-input rounded-2xl p-4 sm:p-5 space-y-2.5">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <div class="flex items-center gap-3">
-                                <span class="px-2.5 py-1 rounded-lg bg-sky-600 text-white font-mono font-black text-xs">Tình Huống 1</span>
-                                <h4 class="font-extrabold text-sm text-slate-900 dark:text-white">Tấm che bảo vệ an toàn bằng nhựa dùng cho máy dập kim loại</h4>
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2 py-0.5 rounded-md bg-cyan-900/15 dark:bg-cyan-400/15 text-cyan-950 dark:text-cyan-300 font-mono font-black text-xs shrink-0">#01</span>
+                                <h4 class="font-black text-[15px] text-slate-950 dark:text-white">Tấm che bảo vệ an toàn bằng nhựa dùng cho máy dập kim loại</h4>
                             </div>
-                            <div class="flex items-center gap-2 self-start sm:self-auto">
-                                <span class="px-3 py-1 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-mono font-black text-xs border border-emerald-300 dark:border-emerald-800">Mã HS: 3926.90.99</span>
-                                <button onclick="loadCaseStudyAndRun('tam_che_nhua')" class="px-3 py-1 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all cursor-pointer">
-                                    <i class="fa-solid fa-play text-amber-300"></i>
-                                    <span>Nạp vào AI</span>
+                            <div class="flex items-center gap-2.5 shrink-0">
+                                <span class="font-mono font-black text-xs sm:text-[13px] text-emerald-900 dark:text-emerald-300">HS: 3926.90.99</span>
+                                <button type="button" onclick="loadCaseStudyAndRun('tam_che_nhua')" class="px-3 py-1 rounded-full bg-gradient-to-r from-[#0a4a5e] to-[#0891b2] hover:brightness-110 text-white font-extrabold text-xs flex items-center gap-1.5 shadow-sm cursor-pointer">
+                                    <i class="fa-solid fa-play text-[10px] text-amber-200"></i><span>Nạp vào AI</span>
                                 </button>
                             </div>
                         </div>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
-                            <strong>Căn cứ pháp lý 6 Quy tắc:</strong> Áp dụng <strong>GRI 1 &amp; Chú giải 1(g) Phần XVI</strong>, các sản phẩm bằng plastic (nhựa) thuộc Chương 39 (Nhóm 39.26) bị loại trừ khỏi Phần XVI máy móc (loại trừ nhóm phụ tùng máy cắt dập 84.66). Áp dụng <strong>GRI 6</strong> xếp vào mã 8 số <strong>3926.90.99</strong> (Độ chắc chắn 100%, không cần mã dự phòng).
+                        <p class="text-[13px] font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+                            <strong class="font-black text-slate-950 dark:text-white">Căn cứ pháp lý:</strong> Áp dụng <strong class="font-black text-slate-950 dark:text-white">GRI 1 &amp; Chú giải 1(g) Phần XVI</strong>, các sản phẩm bằng plastic (nhựa) thuộc Chương 39 (Nhóm 39.26) bị loại trừ khỏi Phần XVI máy móc (loại trừ 84.66). Áp dụng <strong class="font-black text-slate-950 dark:text-white">GRI 6</strong> xếp vào mã <strong class="font-black text-slate-950 dark:text-white">3926.90.99</strong>.
                         </p>
                     </div>
 
-                    <!-- Case 2: Mieng thep cam bien -->
-                    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500/50 transition-all space-y-3">
+                    <!-- Case 2 -->
+                    <div class="float-input rounded-2xl p-4 sm:p-5 space-y-2.5">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <div class="flex items-center gap-3">
-                                <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-mono font-black text-xs">Tình Huống 2</span>
-                                <h4 class="font-extrabold text-sm text-slate-900 dark:text-white">Miếng thép gắn cố định cảm biến kích thước 45x75x5mm dùng cho đài kiểm tra</h4>
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2 py-0.5 rounded-md bg-cyan-900/15 dark:bg-cyan-400/15 text-cyan-950 dark:text-cyan-300 font-mono font-black text-xs shrink-0">#02</span>
+                                <h4 class="font-black text-[15px] text-slate-950 dark:text-white">Miếng thép gắn cố định cảm biến kích thước 45x75x5mm dùng cho đài kiểm tra</h4>
                             </div>
-                            <div class="flex items-center gap-2 self-start sm:self-auto">
-                                <span class="px-3 py-1 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-mono font-black text-xs border border-emerald-300 dark:border-emerald-800">Mã HS: 7326.90.99</span>
-                                <button onclick="loadCaseStudyAndRun('mieng_thep_cam_bien')" class="px-3 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all cursor-pointer">
-                                    <i class="fa-solid fa-play text-amber-300"></i>
-                                    <span>Nạp vào AI</span>
+                            <div class="flex items-center gap-2.5 shrink-0">
+                                <span class="font-mono font-black text-xs sm:text-[13px] text-emerald-900 dark:text-emerald-300">HS: 7326.90.99</span>
+                                <button type="button" onclick="loadCaseStudyAndRun('mieng_thep_cam_bien')" class="px-3 py-1 rounded-full bg-gradient-to-r from-[#0a4a5e] to-[#0891b2] hover:brightness-110 text-white font-extrabold text-xs flex items-center gap-1.5 shadow-sm cursor-pointer">
+                                    <i class="fa-solid fa-play text-[10px] text-amber-200"></i><span>Nạp vào AI</span>
                                 </button>
                             </div>
                         </div>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
-                            <strong>Căn cứ pháp lý 6 Quy tắc:</strong> Áp dụng <strong>GRI 1 &amp; Chú giải 2 Phần XV</strong>, Chú giải 1(a) Chương 90, các sản phẩm gia công cơ khí bằng kim loại cơ bản chưa định danh riêng phân loại tại Phần XV (Nhóm 73.26). Áp dụng <strong>GRI 6</strong> so sánh cùng cấp độ gạch nối: loại trừ nhánh lưới dây thép 7326.20.50, xếp chuẩn xác vào <strong>7326.90.99</strong> (Độ chắc chắn 100%).
+                        <p class="text-[13px] font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+                            <strong class="font-black text-slate-950 dark:text-white">Căn cứ pháp lý:</strong> Áp dụng <strong class="font-black text-slate-950 dark:text-white">GRI 1 &amp; Chú giải 2 Phần XV</strong>, Chú giải 1(a) Chương 90, sản phẩm gia công cơ khí bằng kim loại cơ bản chưa định danh riêng phân loại tại Nhóm 73.26. Áp dụng <strong class="font-black text-slate-950 dark:text-white">GRI 6</strong> xếp vào <strong class="font-black text-slate-950 dark:text-white">7326.90.99</strong>.
                         </p>
                     </div>
 
-                    <!-- Case 3: Cong tac 220V 10A -->
-                    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500/50 transition-all space-y-3">
+                    <!-- Case 3 -->
+                    <div class="float-input rounded-2xl p-4 sm:p-5 space-y-2.5">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <div class="flex items-center gap-3">
-                                <span class="px-2.5 py-1 rounded-lg bg-sky-600 text-white font-mono font-black text-xs">Tình Huống 3</span>
-                                <h4 class="font-extrabold text-sm text-slate-900 dark:text-white">Công tắc chuyển mạch điện 220V 10A (loại dưới 16A)</h4>
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2 py-0.5 rounded-md bg-cyan-900/15 dark:bg-cyan-400/15 text-cyan-950 dark:text-cyan-300 font-mono font-black text-xs shrink-0">#03</span>
+                                <h4 class="font-black text-[15px] text-slate-950 dark:text-white">Công tắc chuyển mạch điện 220V 10A (loại dưới 16A)</h4>
                             </div>
-                            <div class="flex items-center gap-2 self-start sm:self-auto">
-                                <span class="px-3 py-1 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-mono font-black text-xs border border-emerald-300 dark:border-emerald-800">Mã HS: 8536.50.96</span>
-                                <button onclick="loadCaseStudyAndRun('cong_tac_10a')" class="px-3 py-1 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all cursor-pointer">
-                                    <i class="fa-solid fa-play text-amber-300"></i>
-                                    <span>Nạp vào AI</span>
+                            <div class="flex items-center gap-2.5 shrink-0">
+                                <span class="font-mono font-black text-xs sm:text-[13px] text-emerald-900 dark:text-emerald-300">HS: 8536.50.96</span>
+                                <button type="button" onclick="loadCaseStudyAndRun('cong_tac_10a')" class="px-3 py-1 rounded-full bg-gradient-to-r from-[#0a4a5e] to-[#0891b2] hover:brightness-110 text-white font-extrabold text-xs flex items-center gap-1.5 shadow-sm cursor-pointer">
+                                    <i class="fa-solid fa-play text-[10px] text-amber-200"></i><span>Nạp vào AI</span>
                                 </button>
                             </div>
                         </div>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
-                            <strong>Căn cứ pháp lý 6 Quy tắc:</strong> Áp dụng <strong>GRI 1 &amp; Chú giải 2(a) Phần XVI</strong> ưu tiên phân loại vào Nhóm 85.36 định danh thiết bị đóng ngắt điện hạ thế. Áp dụng <strong>GRI 6</strong> phân tầng cùng cấp gạch: Điện áp &lt;= 1000V (Phân nhóm 8536.50) → Dòng điện định mức dưới 16A → Mã <strong>8536.50.96</strong> (loại trừ nhóm công tắc trên 16A mã 8536.50.99).
+                        <p class="text-[13px] font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+                            <strong class="font-black text-slate-950 dark:text-white">Căn cứ pháp lý:</strong> Áp dụng <strong class="font-black text-slate-950 dark:text-white">GRI 1 &amp; Chú giải 2(a) Phần XVI</strong> vào Nhóm 85.36 (thiết bị đóng ngắt hạ thế). Áp dụng <strong class="font-black text-slate-950 dark:text-white">GRI 6</strong> phân tầng cùng cấp gạch: ≤ 1000V (8536.50) → dòng dưới 16A → <strong class="font-black text-slate-950 dark:text-white">8536.50.96</strong>.
                         </p>
                     </div>
 
-                    <!-- Case 4: Thanh truot co o bi -->
-                    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500/50 transition-all space-y-3">
+                    <!-- Case 4 -->
+                    <div class="float-input rounded-2xl p-4 sm:p-5 space-y-2.5">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <div class="flex items-center gap-3">
-                                <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-mono font-black text-xs">Tình Huống 4</span>
-                                <h4 class="font-extrabold text-sm text-slate-900 dark:text-white">Thanh trượt bằng thép có ổ bi dẫn hướng tịnh tiến</h4>
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2 py-0.5 rounded-md bg-cyan-900/15 dark:bg-cyan-400/15 text-cyan-950 dark:text-cyan-300 font-mono font-black text-xs shrink-0">#04</span>
+                                <h4 class="font-black text-[15px] text-slate-950 dark:text-white">Thanh trượt bằng thép có ổ bi dẫn hướng tịnh tiến</h4>
                             </div>
-                            <div class="flex items-center gap-2 self-start sm:self-auto">
-                                <span class="px-3 py-1 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-mono font-black text-xs border border-emerald-300 dark:border-emerald-800">Mã HS: 8482.10.00</span>
-                                <button onclick="loadCaseStudyAndRun('thanh_truot_bi')" class="px-3 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all cursor-pointer">
-                                    <i class="fa-solid fa-play text-amber-300"></i>
-                                    <span>Nạp vào AI</span>
+                            <div class="flex items-center gap-2.5 shrink-0">
+                                <span class="font-mono font-black text-xs sm:text-[13px] text-emerald-900 dark:text-emerald-300">HS: 8482.10.00</span>
+                                <button type="button" onclick="loadCaseStudyAndRun('thanh_truot_bi')" class="px-3 py-1 rounded-full bg-gradient-to-r from-[#0a4a5e] to-[#0891b2] hover:brightness-110 text-white font-extrabold text-xs flex items-center gap-1.5 shadow-sm cursor-pointer">
+                                    <i class="fa-solid fa-play text-[10px] text-amber-200"></i><span>Nạp vào AI</span>
                                 </button>
                             </div>
                         </div>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
-                            <strong>Căn cứ pháp lý 6 Quy tắc:</strong> Áp dụng <strong>GRI 1 &amp; Chú giải 2(a) Phần XVI</strong>, mặt hàng ổ bi trong mọi trường hợp phải phân loại vào đúng Nhóm 84.82, loại trừ khỏi nhóm bộ phận máy cắt dập 84.66. Căn cứ Chú giải chi tiết WCO Nhóm 84.82 (HQKV8 Trang 1955), cơ chế trượt có ổ bi bắt buộc phân loại vào Nhóm 84.82, áp dụng <strong>GRI 6</strong> xếp vào mã <strong>8482.10.00</strong>.
+                        <p class="text-[13px] font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+                            <strong class="font-black text-slate-950 dark:text-white">Căn cứ pháp lý:</strong> Áp dụng <strong class="font-black text-slate-950 dark:text-white">GRI 1 &amp; Chú giải 2(a) Phần XVI</strong>, ổ bi trong mọi trường hợp phân loại vào Nhóm 84.82 (loại trừ 84.66). Căn cứ Chú giải chi tiết WCO Nhóm 84.82, cơ chế trượt có ổ bi xếp vào <strong class="font-black text-slate-950 dark:text-white">8482.10.00</strong>.
                         </p>
                     </div>
 
-                    <!-- Case 5: Than truot khong bi -->
-                    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500/50 transition-all space-y-3">
+                    <!-- Case 5 -->
+                    <div class="float-input rounded-2xl p-4 sm:p-5 space-y-2.5">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <div class="flex items-center gap-3">
-                                <span class="px-2.5 py-1 rounded-lg bg-purple-600 text-white font-mono font-black text-xs">Tình Huống 5</span>
-                                <h4 class="font-extrabold text-sm text-slate-900 dark:text-white">Thân trượt dẫn hướng bằng gang không có bi dùng cho máy tiện cơ khí</h4>
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2 py-0.5 rounded-md bg-cyan-900/15 dark:bg-cyan-400/15 text-cyan-950 dark:text-cyan-300 font-mono font-black text-xs shrink-0">#05</span>
+                                <h4 class="font-black text-[15px] text-slate-950 dark:text-white">Thân trượt dẫn hướng bằng gang không có bi dùng cho máy tiện cơ khí</h4>
                             </div>
-                            <div class="flex items-center gap-2 self-start sm:self-auto">
-                                <span class="px-3 py-1 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-mono font-black text-xs border border-emerald-300 dark:border-emerald-800">Mã HS: 8483.30.90</span>
-                                <button onclick="loadCaseStudyAndRun('thanh_truot_khong_bi')" class="px-3 py-1 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all cursor-pointer">
-                                    <i class="fa-solid fa-play text-amber-300"></i>
-                                    <span>Nạp vào AI</span>
+                            <div class="flex items-center gap-2.5 shrink-0">
+                                <span class="font-mono font-black text-xs sm:text-[13px] text-emerald-900 dark:text-emerald-300">HS: 8483.30.90</span>
+                                <button type="button" onclick="loadCaseStudyAndRun('thanh_truot_khong_bi')" class="px-3 py-1 rounded-full bg-gradient-to-r from-[#0a4a5e] to-[#0891b2] hover:brightness-110 text-white font-extrabold text-xs flex items-center gap-1.5 shadow-sm cursor-pointer">
+                                    <i class="fa-solid fa-play text-[10px] text-amber-200"></i><span>Nạp vào AI</span>
                                 </button>
                             </div>
                         </div>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
-                            <strong>Căn cứ pháp lý 6 Quy tắc:</strong> Áp dụng <strong>GRI 1 &amp; Chú giải Nhóm 84.83</strong>: Phân nhóm 8483.30 quy định rõ "Thân gối đỡ và bạc lót trục KHÔNG lắp ổ bi hoặc ổ đũa". Áp dụng <strong>GRI 6</strong> so sánh cùng cấp gạch nối: loại trừ nhánh gối đỡ dùng cho xe ô tô thuộc Chương 87 (8483.30.30), xếp vào loại khác dùng cho máy móc công nghiệp mã <strong>8483.30.90</strong>.
+                        <p class="text-[13px] font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+                            <strong class="font-black text-slate-950 dark:text-white">Căn cứ pháp lý:</strong> Áp dụng <strong class="font-black text-slate-950 dark:text-white">GRI 1 &amp; Chú giải Nhóm 84.83</strong>: Phân nhóm 8483.30 quy định rõ "Thân gối đỡ và bạc lót trục KHÔNG lắp ổ bi hoặc ổ đũa". Áp dụng <strong class="font-black text-slate-950 dark:text-white">GRI 6</strong> xếp loại dùng cho máy công nghiệp vào <strong class="font-black text-slate-950 dark:text-white">8483.30.90</strong>.
                         </p>
                     </div>
 
-                    <!-- Case 6: Bu long M12 -->
-                    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500/50 transition-all space-y-3">
+                    <!-- Case 6 -->
+                    <div class="float-input rounded-2xl p-4 sm:p-5 space-y-2.5">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <div class="flex items-center gap-3">
-                                <span class="px-2.5 py-1 rounded-lg bg-amber-600 text-white font-mono font-black text-xs">Tình Huống 6</span>
-                                <h4 class="font-extrabold text-sm text-slate-900 dark:text-white">Bu lông lục giác bằng thép M12x50 cấp bền 8.8 có ren suốt</h4>
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2 py-0.5 rounded-md bg-cyan-900/15 dark:bg-cyan-400/15 text-cyan-950 dark:text-cyan-300 font-mono font-black text-xs shrink-0">#06</span>
+                                <h4 class="font-black text-[15px] text-slate-950 dark:text-white">Bu lông lục giác bằng thép M12x50 cấp bền 8.8 có ren suốt</h4>
                             </div>
-                            <div class="flex items-center gap-2 self-start sm:self-auto">
-                                <span class="px-3 py-1 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-mono font-black text-xs border border-emerald-300 dark:border-emerald-800">Mã HS: 7318.15.10</span>
-                                <button onclick="loadCaseStudyAndRun('bu_long')" class="px-3 py-1 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all cursor-pointer">
-                                    <i class="fa-solid fa-play text-amber-300"></i>
-                                    <span>Nạp vào AI</span>
+                            <div class="flex items-center gap-2.5 shrink-0">
+                                <span class="font-mono font-black text-xs sm:text-[13px] text-emerald-900 dark:text-emerald-300">HS: 7318.15.10</span>
+                                <button type="button" onclick="loadCaseStudyAndRun('bu_long')" class="px-3 py-1 rounded-full bg-gradient-to-r from-[#0a4a5e] to-[#0891b2] hover:brightness-110 text-white font-extrabold text-xs flex items-center gap-1.5 shadow-sm cursor-pointer">
+                                    <i class="fa-solid fa-play text-[10px] text-amber-200"></i><span>Nạp vào AI</span>
                                 </button>
                             </div>
                         </div>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
-                            <strong>Căn cứ pháp lý 6 Quy tắc:</strong> Áp dụng <strong>GRI 1 &amp; Chú giải 2 Phần XV</strong>, các chi tiết ghép nối bằng kim loại cơ bản phân loại tại Nhóm 73.18. Áp dụng <strong>GRI 6</strong> so sánh đường kính thân bu lông: 12 mm &lt;= 16 mm → Mã <strong>7318.15.10</strong> (loại trừ mã 7318.15.90 dành cho bu lông đường kính trên 16mm).
+                        <p class="text-[13px] font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+                            <strong class="font-black text-slate-950 dark:text-white">Căn cứ pháp lý:</strong> Áp dụng <strong class="font-black text-slate-950 dark:text-white">GRI 1 &amp; Chú giải 2 Phần XV</strong>, chi tiết ghép nối bằng kim loại cơ bản thuộc Nhóm 73.18. Áp dụng <strong class="font-black text-slate-950 dark:text-white">GRI 6</strong> so sánh đường kính thân: 12 mm ≤ 16 mm → <strong class="font-black text-slate-950 dark:text-white">7318.15.10</strong>.
                         </p>
                     </div>
 
-                    <!-- Case 7: USB Flash Drive -->
-                    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500/50 transition-all space-y-3">
+                    <!-- Case 7 -->
+                    <div class="float-input rounded-2xl p-4 sm:p-5 space-y-2.5">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <div class="flex items-center gap-3">
-                                <span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-mono font-black text-xs">Tình Huống 7</span>
-                                <h4 class="font-extrabold text-sm text-slate-900 dark:text-white">Ổ lưu trữ thể rắn USB flash drive dung lượng 32GB chưa ghi dữ liệu</h4>
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2 py-0.5 rounded-md bg-cyan-900/15 dark:bg-cyan-400/15 text-cyan-950 dark:text-cyan-300 font-mono font-black text-xs shrink-0">#07</span>
+                                <h4 class="font-black text-[15px] text-slate-950 dark:text-white">Ổ lưu trữ thể rắn USB flash drive dung lượng 32GB chưa ghi dữ liệu</h4>
                             </div>
-                            <div class="flex items-center gap-2 self-start sm:self-auto">
-                                <span class="px-3 py-1 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-mono font-black text-xs border border-emerald-300 dark:border-emerald-800">Mã HS: 8523.51.11</span>
-                                <button onclick="loadCaseStudyAndRun('usb_flash')" class="px-3 py-1 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all cursor-pointer">
-                                    <i class="fa-solid fa-play text-amber-300"></i>
-                                    <span>Nạp vào AI</span>
+                            <div class="flex items-center gap-2.5 shrink-0">
+                                <span class="font-mono font-black text-xs sm:text-[13px] text-emerald-900 dark:text-emerald-300">HS: 8523.51.11</span>
+                                <button type="button" onclick="loadCaseStudyAndRun('usb_flash')" class="px-3 py-1 rounded-full bg-gradient-to-r from-[#0a4a5e] to-[#0891b2] hover:brightness-110 text-white font-extrabold text-xs flex items-center gap-1.5 shadow-sm cursor-pointer">
+                                    <i class="fa-solid fa-play text-[10px] text-amber-200"></i><span>Nạp vào AI</span>
                                 </button>
                             </div>
                         </div>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
-                            <strong>Căn cứ pháp lý 6 Quy tắc:</strong> Áp dụng <strong>GRI 1 &amp; Chú giải Nhóm 85.23</strong>: Thiết bị lưu trữ dữ liệu bán dẫn bền vững thể rắn (Solid-state non-volatile storage). Áp dụng <strong>GRI 6</strong> phân nhóm: Phân nhóm 8523.51 → Chưa ghi dữ liệu → Mã <strong>8523.51.11</strong>.
+                        <p class="text-[13px] font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+                            <strong class="font-black text-slate-950 dark:text-white">Căn cứ pháp lý:</strong> Áp dụng <strong class="font-black text-slate-950 dark:text-white">GRI 1 &amp; Chú giải Nhóm 85.23</strong>: Thiết bị lưu trữ dữ liệu bán dẫn thể rắn (Solid-state non-volatile storage). Áp dụng <strong class="font-black text-slate-950 dark:text-white">GRI 6</strong>: 8523.51 → chưa ghi dữ liệu → <strong class="font-black text-slate-950 dark:text-white">8523.51.11</strong>.
                         </p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- TAB: Detailed HS 2022 Explanatory Notes (CV 1810 & HQKV8) -->
-        <div id="tab-notes" class="hidden">
-            <!-- Main Reader Layout: 2 Columns Starting Level at Top (Ngang hàng nhau) -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                
-                <!-- Left Sidebar: Search & Headings Navigation (Thu nhỏ góc trái) -->
-                <div class="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-20 bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-lg space-y-3">
-                    
-                    <!-- Sidebar Header: Title & Badges -->
-                    <div class="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-                        <div class="flex items-center gap-2.5">
-                            <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
-                                <i class="fa-solid fa-book-open"></i>
-                            </span>
-                            <div>
-                                <h2 class="text-sm font-black text-slate-900 dark:text-white leading-tight">
-                                    Chú Giải HS 2022
-                                </h2>
-                                <span class="text-[10px] text-amber-600 dark:text-amber-400 font-semibold font-mono">
-                                    CV 1810 &amp; HQKV8
-                                </span>
-                            </div>
-                        </div>
-                        <span id="wco-count-badge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 font-mono">
-                            0 Nhóm
-                        </span>
-                    </div>
+        <!-- TAB: Detailed HS 2022 Explanatory Notes (Chuẩn /web v1.1.1 Frameless Floating) -->
+        <div id="tab-notes" class="hidden space-y-5 pt-1">
+            <!-- Frameless Header Row -->
+            <div class="flex flex-wrap items-baseline justify-between gap-3">
+                <div class="flex flex-wrap items-baseline gap-2.5">
+                    <h2 class="text-xl sm:text-2xl font-black tracking-tight text-slate-950 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-book-open text-cyan-800 dark:text-cyan-400 text-lg"></i>
+                        <span>Chú Giải Chi Tiết HS 2022</span>
+                    </h2>
+                    <span class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300">
+                        · CV 1810/TCHQ-TXNK &amp; HQKV8 · Toàn văn 21 Phần &amp; 96 Chương
+                    </span>
+                </div>
+                <span id="wco-count-badge" class="float-input px-3 py-1 rounded-full text-xs font-black text-cyan-900 dark:text-cyan-300 font-mono">
+                    0 Nhóm
+                </span>
+            </div>
 
-                    <!-- Search Input & Chapter Filter (Thu nhỏ gọn gàng trong góc trái) -->
+            <!-- Main Reader Layout: 2 True Frameless Columns (Chuẩn /web v1.2.1) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- Left Sidebar: Search & Headings Navigation (Không viền khung bao ngoài) -->
+                <div class="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-20 float-surface space-y-3">
+                    <!-- Search Input & Chapter Filter -->
                     <div class="space-y-2">
                         <div class="relative w-full">
-                            <input type="text" id="wco-search-input" onkeyup="handleWcoSearchInput()" 
-                                   placeholder="Nhập số Nhóm (8481, 3917), từ khóa..." 
-                                   class="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all">
-                            <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-slate-400 text-xs"></i>
+                            <input type="text" id="wco-search-input" onkeyup="handleWcoSearchInput()"
+                                   placeholder="Nhập số Nhóm (8481, 3917), từ khóa..."
+                                   class="float-input w-full pl-8 pr-3 py-2 rounded-full text-[13px] font-semibold text-slate-950 dark:text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition-all">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
                         </div>
                         <div class="relative w-full">
-                            <select id="wco-chapter-filter" onchange="filterWCONotes()" 
-                                    class="w-full px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer">
+                            <select id="wco-chapter-filter" onchange="filterWCONotes()"
+                                    class="float-input w-full px-3 py-2 rounded-full text-[13px] font-bold text-slate-950 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-500 cursor-pointer">
                                 <option value="all">Tất cả 98 Chương</option>
                             </select>
                         </div>
                     </div>
 
                     <!-- Scrollable Headings List -->
-                    <div id="wco-headings-list" class="space-y-1.5 max-h-[calc(100vh-270px)] min-h-[420px] overflow-y-auto custom-scrollbar pr-1 pt-1">
+                    <div id="wco-headings-list" class="space-y-1.5 max-h-[calc(100vh-270px)] min-h-[420px] overflow-y-auto custom-scrollbar pr-1.5 pt-1">
                         <!-- Rendered by JS -->
                     </div>
                 </div>
 
-                <!-- Right Main Panel: Detailed Explanatory Note View (Nâng ngang bằng với đỉnh cột trái) -->
-                <div class="lg:col-span-8 xl:col-span-9 space-y-2">
-                    <!-- Detailed Content Container (Ultra-Compact Padding) -->
-                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-2.5 sm:p-3 border border-slate-200 dark:border-slate-800 shadow-md min-h-[600px] space-y-2" id="wco-detail-panel">
+                <!-- Right Main Panel: Detailed Explanatory Note View (True Frameless với đường kẻ dọc mảnh) -->
+                <div class="lg:col-span-8 xl:col-span-9 lg:border-l border-slate-900/15 dark:border-white/15 lg:pl-6 space-y-2">
+                    <div class="float-surface min-h-[600px] space-y-3" id="wco-detail-panel">
                         <!-- Rendered by JS upon selecting a heading -->
                     </div>
                 </div>

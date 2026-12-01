@@ -7,7 +7,7 @@
 <!-- Theme Initializer (Tối / Sáng - Chống giật màn hình) -->
 <script>
   (function() {
-    const saved = localStorage.getItem('hoachat_theme') || localStorage.getItem('hscoder_theme');
+    const saved = localStorage.getItem('hscoder_theme') || localStorage.getItem('hoachat_theme');
     if (saved === 'dark') {
       document.documentElement.classList.add('dark');
     }
@@ -63,18 +63,21 @@
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: #f1f5f9;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: #e6ecf2;
   background-image: linear-gradient(to bottom, rgba(241, 245, 249, 0.60), rgba(248, 250, 252, 0.78)), url('../bg_cyber_port.jpg');
   background-attachment: fixed;
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
-  color: #1e293b;
+  color: #111827;
   line-height: 1.55;
   font-size: 14px;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: auto;
+  text-rendering: optimizeLegibility;
+}
+main, main *, .container, .container *, footer, footer * {
+  text-shadow: none !important;
 }
 
 h1, h2, h3, h4, .brand-title, .card-title, .modal-title {
@@ -327,7 +330,7 @@ main {
   font-size: 15px;
 }
 #tab-library .lib-sub {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--gray-500);
 }
 #tab-library .lib-toolbar {
@@ -491,7 +494,7 @@ html.dark .guide-nav .guide-nav-btn.active {
   align-items: center;
   padding: 3px 10px;
   border-radius: 20px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
@@ -612,7 +615,7 @@ th {
   color: var(--gray-600);
   font-weight: 700;
   text-transform: uppercase;
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: 0.05em;
   padding: 12px 14px;
   border-bottom: 1px solid var(--gray-200);
@@ -1183,14 +1186,14 @@ html.dark strong {
 .infog-auth-title { font-size: 13.5px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
 .infog-node { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 11px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; }
 .infog-node-text { font-weight: 600; color: #1e293b; line-height: 1.4; }
-.infog-node-badge { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 9999px; white-space: nowrap; flex-shrink: 0; }
+.infog-node-badge { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 9999px; white-space: nowrap; flex-shrink: 0; }
 .infog-badge-sky { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
 .infog-badge-purple { background: #f3e8ff; color: #7e22ce; border: 1px solid #e9d5ff; }
 
 .infog-timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; padding: 10px 12px; border-radius: 12px; background: #f1f5f9; border: 1px solid #e2e8f0; }
 @media (max-width: 980px) { .infog-timeline { grid-template-columns: 1fr; } }
 .infog-tl-step { display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 700; color: #334155; }
-.infog-tl-dot { width: 24px; height: 24px; border-radius: 9999px; color: #fff; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.infog-tl-dot { width: 24px; height: 24px; border-radius: 9999px; color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
 .infog-proc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 @media (max-width: 980px) { .infog-proc-grid { grid-template-columns: 1fr; } }
@@ -1198,14 +1201,14 @@ html.dark strong {
 .infog-proc-banner { padding: 13px 15px; color: #ffffff; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .infog-proc-num { font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 900; opacity: 0.9; line-height: 1; }
 .infog-proc-name { font-size: 13.5px; font-weight: 800; line-height: 1.3; }
-.infog-proc-sub { font-size: 11px; opacity: 0.9; margin-top: 2px; font-weight: 600; }
+.infog-proc-sub { font-size: 12px; opacity: 0.9; margin-top: 2px; font-weight: 600; }
 .infog-proc-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
 .infog-row { display: flex; gap: 9px; align-items: flex-start; padding-bottom: 8px; border-bottom: 1px dashed #e2e8f0; font-size: 12.5px; line-height: 1.45; }
 .infog-row:last-child { border-bottom: none; padding-bottom: 0; }
 .infog-row-ico { width: 24px; height: 24px; border-radius: 7px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; margin-top: 1px; }
-.infog-row-lbl { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: #64748b; margin-bottom: 1px; }
+.infog-row-lbl { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: #64748b; margin-bottom: 1px; }
 .infog-row-val { color: #1e293b; font-weight: 500; }
-.infog-hi-pill { display: inline-block; padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 11.5px; }
+.infog-hi-pill { display: inline-block; padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 12px; }
 
 html.dark .infog-auth-col { background: rgba(15, 23, 42, 0.72); border-color: rgba(148, 163, 184, 0.2); }
 html.dark .infog-auth-head { border-bottom-color: rgba(148, 163, 184, 0.2); }
@@ -1258,7 +1261,7 @@ html.dark .guide-gallery-details[open] > summary { border-bottom-color: rgba(148
 .guide-img-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12); }
 html.dark .guide-img-card { background: rgba(30, 41, 59, 0.85); border-color: rgba(148, 163, 184, 0.22); }
 .guide-img-card img { width: 100%; height: 140px; object-fit: cover; display: block; background: #0f172a; }
-.guide-img-cap { padding: 7px 10px; font-size: 11.8px; font-weight: 600; color: var(--gray-700); line-height: 1.35; }
+.guide-img-cap { padding: 7px 10px; font-size: 12px; font-weight: 600; color: var(--gray-700); line-height: 1.35; }
 html.dark .guide-img-cap { color: #cbd5e1; }
 
 /* Lightbox */
@@ -1279,7 +1282,7 @@ html.dark .guide-img-cap { color: #cbd5e1; }
 .ex-item-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08); }
 html.dark .ex-item-card { background: rgba(30, 41, 59, 0.72); border-color: rgba(148, 163, 184, 0.22); }
 .ex-item-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.ex-item-code { font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(2, 132, 199, 0.12); color: #0284c7; }
+.ex-item-code { font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(2, 132, 199, 0.12); color: #0284c7; }
 html.dark .ex-item-code { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
 .ex-item-title { font-size: 14px; font-weight: 700; color: var(--navy); line-height: 1.4; }
 .ex-item-desc { font-size: 12.8px; color: var(--gray-700); line-height: 1.55; }
@@ -1296,7 +1299,7 @@ html.dark .ex-threshold-big { color: #34d399; }
   .main-container { padding: 12px 10px 60px; }
   .card { padding: 14px 12px; }
   .filter-btn-group, .lib-chips { gap: 5px; }
-  .filter-btn { padding: 4px 8px; font-size: 11.5px; }
+  .filter-btn { padding: 4px 8px; font-size: 12px; }
   .guide-gallery-grid { grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; }
   .guide-img-card img { height: 105px; }
 }
@@ -1310,6 +1313,657 @@ html.dark #chem-modal .modal-forms-wrap { background: rgba(16, 185, 129, 0.12) !
 html.dark #chem-modal .modal-forms-wrap .modal-forms-head { color: #6ee7b7 !important; }
 html.dark #chem-modal .modal-forms-wrap .btn-outline { background: rgba(30, 41, 59, 0.85) !important; color: #e2e8f0 !important; border-color: rgba(148, 163, 184, 0.35) !important; }
 
+
+/* ============================================================================
+   SKILL /WEB v1.1.1 — FRAMELESS FLOATING + 2-LAYER SƯƠNG MÙ TÂM ĐIỂM
+   Đồng bộ 100% với Cổng AI HS Code (tông nhấn Cam Đồng #c2610f / #fb923c)
+   ============================================================================ */
+:root {
+  --hc-accent: #c2610f;
+  --hc-accent-dark: #9a3412;
+  --hc-accent-light: #fb923c;
+  --hc-accent-glow: rgba(194, 97, 15, 0.22);
+}
+
+/* 1. Kiến trúc nền 2 lớp cố định (.bg-stage + .bg-veil) */
+body,
+html:not(.dark) body,
+html.dark body {
+  background-image: none !important;
+  background-attachment: scroll !important;
+  position: relative;
+}
+html:not(.dark) body { background-color: #e6ecf2 !important; color: #111827; }
+html.dark body { background-color: #0f172a !important; color: #d6e0ec; }
+
+.bg-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: url('../bg_cyber_port.jpg') center/cover no-repeat;
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+.bg-veil {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transition: background 0.3s ease;
+}
+html:not(.dark) .bg-stage { filter: blur(1.5px) saturate(0.85) brightness(0.98); transform: scale(1.015); }
+html:not(.dark) .bg-veil {
+  /* Chuẩn /web v1.2.2: Sáng trong dịu mắt, không tối xám, không chói trắng gắt */
+  background: linear-gradient(90deg,
+    rgba(226, 232, 240, 0.48) 0%,
+    rgba(235, 240, 246, 0.86) 12%,
+    rgba(239, 243, 248, 0.90) 50%,
+    rgba(235, 240, 246, 0.86) 88%,
+    rgba(226, 232, 240, 0.48) 100%);
+}
+html.dark .bg-stage { filter: blur(1.5px) brightness(0.78); transform: scale(1.01); }
+html.dark .bg-veil {
+  background: linear-gradient(90deg,
+    rgba(10, 16, 30, 0.78) 0%,
+    rgba(13, 20, 36, 0.90) 10%,
+    rgba(15, 23, 42, 0.91) 50%,
+    rgba(13, 20, 36, 0.90) 90%,
+    rgba(10, 16, 30, 0.78) 100%);
+}
+/* Chuẩn /web v1.2.2: Tắt bóng mờ, chữ rõ nét không chói */
+html:not(.dark) input, html:not(.dark) select, html:not(.dark) textarea {
+  background-color: rgba(241, 245, 249, 0.94);
+  box-shadow: none !important;
+  color: #111827;
+}
+html.dark input, html.dark select, html.dark textarea {
+  background-color: rgba(22, 31, 48, 0.92);
+  box-shadow: none !important;
+  color: #d6e0ec;
+}
+html.dark .card-title, html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark strong, html.dark th { color: #d6e0ec; }
+html.dark p, html.dark td, html.dark li { color: #bcc8d8; }
+@media print { .bg-stage, .bg-veil { display: none !important; } }
+
+/* 2. Frameless Floating Containers: Bỏ hộp trắng/tối dày bọc ngoài .card */
+.card,
+#tab-library .card,
+#tab-forms .card,
+html.dark .card,
+html.dark #tab-library .card,
+html.dark #tab-forms .card {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 6px 2px 22px !important;
+  margin-bottom: 18px !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.10) !important;
+}
+html.dark .card,
+html.dark #tab-library .card,
+html.dark #tab-forms .card {
+  border-bottom-color: rgba(255, 255, 255, 0.10) !important;
+}
+.tab-pane > .card:last-child {
+  border-bottom: none !important;
+}
+
+/* Tiêu đề khối sắc nét chữ mực đậm + vạch nhấn Cam đồng */
+.card-title {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+}
+html.dark .card-title {
+  color: #f8fafc !important;
+}
+.card-header-clean {
+  border-bottom: none !important;
+  padding-bottom: 8px !important;
+  margin-bottom: 12px !important;
+}
+
+/* 3. Ô nhập liệu & công cụ nổi độc lập chống chói (.float-input, .search-input, select, textarea) */
+.float-input,
+.search-input,
+#tab-library .search-input,
+#tab-forms .search-input,
+select.search-input,
+textarea.search-input {
+  background: rgba(248, 250, 252, 0.90) !important;
+  border: 1px solid rgba(51, 65, 85, 0.34) !important;
+  box-shadow: 0 4px 14px -6px rgba(15, 23, 42, 0.12) !important;
+  color: #020617 !important;
+  transition: all 0.18s ease !important;
+}
+.float-input:focus,
+.search-input:focus,
+#tab-library .search-input:focus,
+#tab-forms .search-input:focus,
+select.search-input:focus,
+textarea.search-input:focus {
+  background: #f8fafc !important;
+  border-color: var(--hc-accent) !important;
+  box-shadow: 0 8px 22px -10px var(--hc-accent-glow), 0 0 0 3px rgba(194, 97, 15, 0.16) !important;
+  outline: none !important;
+}
+html.dark .float-input,
+html.dark .search-input,
+html.dark #tab-library .search-input,
+html.dark #tab-forms .search-input,
+html.dark select.search-input,
+html.dark textarea.search-input {
+  background: rgba(11, 19, 43, 0.76) !important;
+  border: 1px solid rgba(255, 194, 122, 0.24) !important;
+  box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.60) !important;
+  color: #f8fafc !important;
+}
+html.dark .float-input:focus,
+html.dark .search-input:focus,
+html.dark select.search-input:focus,
+html.dark textarea.search-input:focus {
+  background: rgba(11, 19, 43, 0.92) !important;
+  border-color: var(--hc-accent-light) !important;
+  box-shadow: 0 12px 30px -10px rgba(251, 146, 60, 0.30), 0 0 0 3px rgba(251, 146, 60, 0.18) !important;
+}
+html.dark #msds-drop-area {
+  border-color: rgba(251, 146, 60, 0.50) !important;
+}
+
+/* 4. Thẻ dữ liệu con nổi dịu mắt chống chói (trắng nhám 88% thay cho #ffffff gắt) */
+.infog-auth-col,
+.infog-proc-card,
+.decree-card,
+.ex-item-card,
+.table-responsive {
+  background: rgba(248, 250, 252, 0.88) !important;
+  border: 1px solid rgba(51, 65, 85, 0.18) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 6px 20px -10px rgba(15, 23, 42, 0.10) !important;
+}
+html.dark .infog-auth-col,
+html.dark .infog-proc-card,
+html.dark .decree-card,
+html.dark .ex-item-card,
+html.dark .table-responsive {
+  background: rgba(15, 23, 42, 0.78) !important;
+  border: 1px solid rgba(148, 163, 184, 0.20) !important;
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Nút lọc Micro-Pill nổi dịu mắt trên nền */
+.filter-btn {
+  background: rgba(248, 250, 252, 0.86);
+  border: 1px solid rgba(51, 65, 85, 0.26);
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
+  color: #0f172a;
+}
+.filter-btn:hover {
+  border-color: var(--hc-accent);
+  color: var(--hc-accent-dark);
+}
+.filter-btn.active {
+  background: linear-gradient(135deg, #9a3412, #c2610f) !important;
+  border-color: #c2610f !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(194, 97, 15, 0.30);
+}
+html.dark .filter-btn {
+  background: rgba(15, 23, 42, 0.76);
+  border-color: rgba(148, 163, 184, 0.24);
+  color: #cbd5e1;
+}
+html.dark .filter-btn.active {
+  background: linear-gradient(135deg, #c2610f, #ea580c) !important;
+  border-color: #ffc27a !important;
+  color: #ffffff !important;
+}
+
+/* 5. Sub-tab chữ nổi gạch chân 3px không khung (Tab 3 Hướng dẫn) */
+.guide-nav,
+html.dark .guide-nav {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.12) !important;
+  border-radius: 0 !important;
+  padding: 0 0 2px 0 !important;
+  gap: 20px !important;
+  box-shadow: none !important;
+  margin-bottom: 16px !important;
+}
+html.dark .guide-nav {
+  border-bottom-color: rgba(255, 255, 255, 0.14) !important;
+}
+.guide-nav .guide-nav-btn,
+html.dark .guide-nav .guide-nav-btn {
+  position: relative;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 8px 4px 10px !important;
+  font-weight: 800 !important;
+  font-size: 13.5px !important;
+  color: #475569 !important;
+  box-shadow: none !important;
+}
+html.dark .guide-nav .guide-nav-btn {
+  color: #94a3b8 !important;
+}
+.guide-nav .guide-nav-btn::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -2px;
+  height: 3px;
+  border-radius: 999px;
+  background: transparent;
+  transform: scaleX(0);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.guide-nav .guide-nav-btn:hover { color: #0f172a !important; }
+html.dark .guide-nav .guide-nav-btn:hover { color: #f8fafc !important; }
+.guide-nav .guide-nav-btn:not(.active):hover::after {
+  background: rgba(194, 97, 15, 0.45);
+  transform: scaleX(0.65);
+}
+.guide-nav .guide-nav-btn.active {
+  color: #9a3412 !important;
+}
+html.dark .guide-nav .guide-nav-btn.active {
+  color: #fdba74 !important;
+}
+.guide-nav .guide-nav-btn.active::after {
+  background: linear-gradient(90deg, #9a3412, #ea580c);
+  transform: scaleX(1);
+}
+html.dark .guide-nav .guide-nav-btn.active::after {
+  background: linear-gradient(90deg, #ea580c, #ffc27a);
+}
+
+/* 6. Footer không khung trắng dày, chữ lớn đậm nổi trên nền (Chuẩn v1.1.1) */
+.hc-frameless-footer,
+html.dark .hc-frameless-footer {
+  margin-top: 36px;
+  padding: 24px 4px 16px;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-align: left;
+}
+.hc-footer-inner {
+  padding-top: 18px;
+  border-top: 1px solid rgba(15, 23, 42, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+html.dark .hc-footer-inner {
+  border-top-color: rgba(255, 255, 255, 0.16);
+}
+.hc-footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.hc-footer-brand { font-size: 15px; line-height: 1.4; }
+.hc-brand-accent { font-weight: 900; color: #9a3412; }
+html.dark .hc-brand-accent { color: #fdba74; }
+.hc-brand-sub { font-weight: 700; color: #0f172a; }
+html.dark .hc-brand-sub { color: #e2e8f0; }
+.hc-footer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1e293b;
+}
+html.dark .hc-footer-badges { color: #cbd5e1; }
+.hc-footer-badges i { color: #c2610f; margin-right: 4px; }
+html.dark .hc-footer-badges i { color: #fb923c; }
+.hc-footer-legal {
+  font-size: 13.5px;
+  line-height: 1.6;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0;
+}
+.hc-footer-legal strong { font-weight: 800; color: #0f172a; }
+html.dark .hc-footer-legal { color: #cbd5e1; }
+html.dark .hc-footer-legal strong { color: #ffffff; }
+
+/* 7. TAB 2 (TRA CỨU & MSDS) & TAB 4 (THƯ VIỆN GỐC) — 100% KHÔNG KHUNG (FRAMELESS FLOATING v1.1.1) */
+/* Sub-tab chữ nổi gạch chân 3px dùng chung (.frameless-tab) */
+.frameless-tab {
+  position: relative;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 6px 4px 8px !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  color: #475569 !important;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+html.dark .frameless-tab { color: #94a3b8 !important; }
+.frameless-tab::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 3px;
+  border-radius: 999px;
+  background: transparent;
+  transform: scaleX(0);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.frameless-tab:hover { color: #0f172a !important; }
+html.dark .frameless-tab:hover { color: #f8fafc !important; }
+.frameless-tab:not(.active):hover::after {
+  background: rgba(194, 97, 15, 0.45);
+  transform: scaleX(0.65);
+}
+.frameless-tab.active { color: #9a3412 !important; }
+html.dark .frameless-tab.active { color: #fdba74 !important; }
+.frameless-tab.active::after {
+  background: linear-gradient(90deg, #9a3412, #ea580c);
+  transform: scaleX(1);
+}
+html.dark .frameless-tab.active::after {
+  background: linear-gradient(90deg, #ea580c, #ffc27a);
+}
+
+/* Bỏ hoàn toàn khung bảng trắng/tối ở Tab 2 (Tra cứu & MSDS), Tab 4 (Thư viện Gốc) & Tab 6 (Biểu mẫu) -> Bảng nổi trực tiếp trên nền sương mù dịu */
+#tab-cas .table-responsive,
+#tab-library .table-responsive,
+#tab-forms .table-responsive,
+html.dark #tab-cas .table-responsive,
+html.dark #tab-library .table-responsive,
+html.dark #tab-forms .table-responsive {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+#tab-cas table,
+#tab-library table,
+#tab-forms table,
+html.dark #tab-cas table,
+html.dark #tab-library table,
+html.dark #tab-forms table {
+  background: transparent !important;
+  border-collapse: collapse;
+}
+#tab-cas thead th,
+#tab-library thead th,
+#tab-forms thead th {
+  background: transparent !important;
+  color: #020617 !important;
+  font-weight: 800 !important;
+  border-top: none !important;
+  border-bottom: 2px solid rgba(15, 23, 42, 0.18) !important;
+}
+html.dark #tab-cas thead th,
+html.dark #tab-library thead th,
+html.dark #tab-forms thead th {
+  background: transparent !important;
+  color: #f8fafc !important;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.16) !important;
+}
+#tab-cas tbody tr,
+#tab-library tbody tr,
+#tab-forms tbody tr {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.11) !important;
+  transition: background 0.15s ease;
+}
+html:not(.dark) #tab-cas tbody tr:nth-child(even),
+html:not(.dark) #tab-library tbody tr:nth-child(even),
+html:not(.dark) #tab-forms tbody tr:nth-child(even) {
+  background: rgba(15, 23, 42, 0.032) !important;
+}
+html.dark #tab-cas tbody tr,
+html.dark #tab-library tbody tr,
+html.dark #tab-forms tbody tr {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+#tab-cas tbody tr:hover,
+#tab-library tbody tr:hover,
+#tab-forms tbody tr:hover {
+  background: rgba(194, 97, 15, 0.09) !important;
+}
+html.dark #tab-cas tbody tr:hover,
+html.dark #tab-library tbody tr:hover,
+html.dark #tab-forms tbody tr:hover {
+  background: rgba(251, 146, 60, 0.11) !important;
+}
+#tab-cas tbody td,
+#tab-library tbody td,
+#tab-forms tbody td {
+  background: transparent !important;
+  border: none !important;
+  color: #020617 !important;
+  font-size: 13.6px;
+  font-weight: 500;
+}
+html:not(.dark) #tab-cas tbody td strong,
+html:not(.dark) #tab-library tbody td strong,
+html:not(.dark) #tab-forms tbody td strong {
+  color: #020617 !important;
+  font-weight: 700 !important;
+}
+html:not(.dark) #tab-cas tbody td,
+html:not(.dark) #tab-library tbody td,
+html:not(.dark) #tab-forms tbody td {
+  text-shadow: none;
+}
+html:not(.dark) #tab-library tbody td[style*="var(--gray-600)"],
+html:not(.dark) #tab-library tbody td[style*="var(--gray-500)"],
+html:not(.dark) #tab-cas tbody td[style*="var(--gray-600)"],
+html:not(.dark) #tab-cas tbody td[style*="var(--gray-500)"],
+html:not(.dark) #tab-forms tbody td[style*="var(--gray-600)"],
+html:not(.dark) #tab-forms tbody td[style*="var(--gray-500)"] {
+  color: #0f172a !important;
+  font-weight: 600 !important;
+}
+html:not(.dark) #tab-library .lib-sub,
+html:not(.dark) #tab-forms .lib-sub {
+  color: #1e293b !important;
+  font-weight: 600 !important;
+}
+html.dark #tab-cas tbody td,
+html.dark #tab-library tbody td,
+html.dark #tab-forms tbody td {
+  color: #e2e8f0 !important;
+}
+
+/* Thanh tìm kiếm & lọc không khung bọc cho Tab 2, Tab 4, Tab 6 */
+#tab-cas .search-box-container,
+#tab-library .lib-toolbar,
+#tab-library .lib-toolbar .search-box-container,
+#tab-forms .lib-toolbar,
+#tab-forms .lib-toolbar .search-box-container {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+#tab-cas .search-input-wrapper {
+  max-width: 340px;
+}
+#tab-library .lib-head,
+#tab-forms .lib-head {
+  border-bottom: 1px solid rgba(15, 23, 42, 0.12) !important;
+  padding-bottom: 10px !important;
+  margin-bottom: 12px !important;
+}
+html.dark #tab-library .lib-head,
+html.dark #tab-forms .lib-head {
+  border-bottom-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+/* 8. TĂNG ĐỘ RÕ CHỮ & CHỐNG CHÓI TOÀN BỘ 7 TAB WEB HÓA CHẤT (LIGHT MODE) */
+html:not(.dark) main { color: #0f172a; }
+html:not(.dark) .card-title,
+html:not(.dark) .ex-item-title,
+html:not(.dark) .decree-card-head,
+html:not(.dark) .infog-node-text,
+html:not(.dark) .infog-row-val {
+  color: #020617 !important;
+}
+html:not(.dark) .ex-item-desc,
+html:not(.dark) .decree-card ul,
+html:not(.dark) .infog-row-lbl,
+html:not(.dark) #tab-guides p,
+html:not(.dark) #tab-guides li,
+html:not(.dark) #tab-tools label,
+html:not(.dark) #pagination-info {
+  color: #1e293b !important;
+}
+html:not(.dark) #tab-guides [style*="var(--gray-50)"],
+html:not(.dark) #tab-tools [style*="var(--gray-50)"] {
+  background: rgba(248, 250, 252, 0.86) !important;
+  border: 1px solid rgba(51, 65, 85, 0.16) !important;
+}
+html:not(.dark) #tab-guides [style*="var(--gray-500)"],
+html:not(.dark) #tab-exemptions [style*="var(--gray-500)"],
+html:not(.dark) #tab-overview [style*="var(--gray-500)"] {
+  color: #334155 !important;
+  font-weight: 600 !important;
+}
+#tab-cas .msds-hero-frameless {
+  padding-bottom: 16px !important;
+}
+#tab-cas .msds-mode-tabs {
+  display: flex;
+  gap: 18px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+}
+html.dark #tab-cas .msds-mode-tabs {
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+
+/* ============================================================================
+   SKILL /WEB v1.2.1 — THANG CỠ CHỮ CHUẨN QUỐC TẾ ISO 9241-303 & WCAG 2.1 AA
+   Nội dung đọc & bảng: 14px–15px | Tìm/Lọc: 13px | Nhãn phụ/th: tối thiểu 12px
+   ============================================================================ */
+body {
+  font-size: 14.5px !important;
+  line-height: 1.6 !important;
+}
+
+/* Tiêu đề khối & tiêu đề chính: 16px–20px */
+.card-title,
+#tab-library .lib-title .card-title,
+#tab-forms .lib-title .card-title {
+  font-size: 18px !important;
+  line-height: 1.35 !important;
+}
+.decree-card-head,
+.ex-item-title,
+.infog-auth-title,
+.infog-proc-name,
+.res-title {
+  font-size: 15.5px !important;
+  line-height: 1.4 !important;
+}
+#modal-name-vn { font-size: 20px !important; }
+.modal-title { font-size: 17px !important; }
+
+/* Nội dung đọc chính & bảng dữ liệu: 14px–15px, line-height >= 1.55 */
+#tab-cas tbody td,
+#tab-library tbody td,
+#tab-forms tbody td,
+#tab-tools tbody td {
+  font-size: 14.5px !important;
+  line-height: 1.55 !important;
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+}
+#tab-cas tbody td strong,
+#tab-library tbody td strong,
+#tab-forms tbody td strong {
+  font-size: 14.5px !important;
+}
+#tab-library tbody td[style*="font-size: 13px"],
+#tab-forms tbody td[style*="font-size: 13px"] {
+  font-size: 14px !important;
+}
+.ex-item-desc,
+.decree-card ul,
+.infog-node-text,
+.infog-row-val,
+.res-body,
+#tab-guides p,
+#tab-guides li,
+#tab-guides .grid-2 > div > div,
+.exempt-matrix td {
+  font-size: 14px !important;
+  line-height: 1.62 !important;
+}
+.ex-item-ex {
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+
+/* Tiêu đề bảng <thead>: tối thiểu 12.5px, nền mờ dịu (v1.2.1) */
+#tab-cas thead th,
+#tab-library thead th,
+#tab-forms thead th,
+#tab-tools thead th {
+  font-size: 12.5px !important;
+  letter-spacing: 0.02em;
+  background: rgba(226, 232, 240, 0.72) !important;
+  padding-top: 11px !important;
+  padding-bottom: 11px !important;
+}
+html.dark #tab-cas thead th,
+html.dark #tab-library thead th,
+html.dark #tab-forms thead th,
+html.dark #tab-tools thead th {
+  background: rgba(30, 41, 59, 0.72) !important;
+}
+
+/* Thanh tìm kiếm, nút lọc, dropdown, nút hành động: 13px rõ mắt, gọn 1 hàng */
+.search-input,
+#tab-library .search-input,
+#tab-forms .search-input,
+select.search-input,
+textarea.search-input,
+.filter-btn,
+#tab-library .filter-btn,
+#tab-forms .filter-btn,
+.btn,
+.frameless-tab,
+.guide-nav .guide-nav-btn {
+  font-size: 13px !important;
+}
+.nav-tab-btn .tab-info-main {
+  font-size: 12.5px !important;
+}
+
+/* Nhãn phụ, badge, pill, cột ngày/dung lượng: tối thiểu 12px–13px */
+.pill,
+.ex-item-code,
+.infog-node-badge,
+.infog-row-lbl,
+.guide-img-cap,
+.lib-sub,
+#pagination-info,
+#tab-library tbody td.font-mono,
+#tab-forms tbody td.font-mono {
+  font-size: 12.5px !important;
+}
+.hc-footer-brand { font-size: 15px !important; }
+.hc-footer-badges { font-size: 13px !important; }
+.hc-footer-legal { font-size: 14px !important; }
+
 </style>
 
 
@@ -1321,8 +1975,11 @@ html.dark #chem-modal .modal-forms-wrap .btn-outline { background: rgba(30, 41, 
     <link rel="stylesheet" href="../portal-tabs.css">
 </head>
 <body class="has-portal-rail" style="--portal-max:1380px">
+    <!-- 2 lớp ảnh nền cố định Cảng Biển Thông Minh (Chuẩn skill /web v1.1.1 — Sương mù tâm điểm) -->
+    <div class="bg-stage no-print" aria-hidden="true"></div>
+    <div class="bg-veil no-print" aria-hidden="true"></div>
     <!-- Thanh chuyển cổng dùng chung 4 web -->
-    <nav class="portal-bar" style="--portal-max:1380px;--portal-pad:16px" aria-label="Chuyển cổng tra cứu"><div class="portal-inner"><a class="portal-tab pt-hs" href="../" title="Cổng Tra Cứu &amp; Đề Xuất Mã HS Code AI"><span class="pt-ico">🔍</span><span class="pt-full">HS Code AI</span><span class="pt-short">HS Code AI</span><span class="pt-now">ĐANG MỞ</span></a><a class="portal-tab pt-hc" href="../hoa-chat/" aria-current="page" title="Cổng Nghiệp Vụ Hóa Chất 2026 &amp; Quét MSDS"><span class="pt-ico">🧪</span><span class="pt-full">Hóa Chất &amp; MSDS</span><span class="pt-short">Hóa Chất</span><span class="pt-now">ĐANG MỞ</span></a><a class="portal-tab pt-kt" href="../chuyen-nganh/" title="Cổng Tra Cứu Kiểm Tra Chuyên Ngành 2026 (Nghị định 37/2026/NĐ-CP)"><span class="pt-ico">⚖️</span><span class="pt-full">KTCN 4 Bộ 2026</span><span class="pt-short">KTCN</span><span class="pt-now">ĐANG MỞ</span></a><a class="portal-tab pt-pl" href="../law_inbox/" title="Cổng Tra Cứu Pháp Luật Hải Quan"><span class="pt-ico">📜</span><span class="pt-full">Pháp luật HQ</span><span class="pt-short">Pháp luật</span><span class="pt-now">ĐANG MỞ</span></a></div></nav>
+    <nav class="portal-bar" style="--portal-max:1380px;--portal-pad:16px" aria-label="Chuyển cổng tra cứu"><div class="portal-inner"><a class="portal-tab pt-hs" href="../" title="Cổng Tra Cứu &amp; Đề Xuất Mã HS Code AI"><span class="pt-ico">🔍</span><span class="pt-full">HS Code AI</span><span class="pt-short">HS Code AI</span><span class="pt-now">ĐANG MỞ</span></a><a class="portal-tab pt-hc" href="../hoa-chat/" aria-current="page" title="Cổng Nghiệp Vụ Hóa Chất 2026 &amp; Quét MSDS"><span class="pt-ico">🧪</span><span class="pt-full">Hóa Chất &amp; MSDS</span><span class="pt-short">Hóa Chất</span><span class="pt-now">ĐANG MỞ</span></a><a class="portal-tab pt-kt" href="../chuyen-nganh/" title="Cổng Tra Cứu Kiểm Tra Chuyên Ngành 2026 (Nghị định 37/2026/NĐ-CP)"><span class="pt-ico">⚖️</span><span class="pt-full">KTCN 7 Bộ 2026</span><span class="pt-short">KTCN</span><span class="pt-now">ĐANG MỞ</span></a><a class="portal-tab pt-pl" href="../law_inbox/" title="Cổng Tra Cứu Pháp Luật Hải Quan"><span class="pt-ico">📜</span><span class="pt-full">Pháp luật HQ</span><span class="pt-short">Pháp luật</span><span class="pt-now">ĐANG MỞ</span></a></div></nav>
     <aside class="portal-rail" style="--rail-top:84px" aria-label="Cổng tra cứu (lề trái)"><a class="portal-block pt-hs" href="../" title="Cổng Tra Cứu &amp; Đề Xuất Mã HS Code AI"><span class="pb-ico">🔍</span><span class="pb-txt"><span class="pb-sub">Mở cổng</span><span class="pb-main">HS Code AI</span></span></a><a class="portal-block pt-hc" href="../hoa-chat/" aria-current="page" title="Cổng Nghiệp Vụ Hóa Chất 2026 &amp; Quét MSDS"><span class="pb-ico">🧪</span><span class="pb-txt"><span class="pb-sub">ĐANG MỞ</span><span class="pb-main">Hóa chất</span></span></a><a class="portal-block pt-kt" href="../chuyen-nganh/" title="Cổng Tra Cứu Kiểm Tra Chuyên Ngành 2026 (Nghị định 37/2026/NĐ-CP)"><span class="pb-ico">⚖️</span><span class="pb-txt"><span class="pb-sub">Mở cổng</span><span class="pb-main">KTCN 2026</span></span></a><a class="portal-block pt-pl" href="../law_inbox/" title="Cổng Tra Cứu Pháp Luật Hải Quan"><span class="pb-ico">📜</span><span class="pb-txt"><span class="pb-sub">Mở cổng</span><span class="pb-main">Pháp luật</span></span></a></aside>
 
 
@@ -1473,7 +2130,7 @@ html.dark #chem-modal .modal-forms-wrap .btn-outline { background: rgba(30, 41, 
         <div class="decree-card" style="border-top: 3px solid #0284c7;">
           <div class="decree-card-head">
             <span>📋 Nghị định 24/2026/NĐ-CP</span>
-            <span class="pill pill-primary" style="font-size: 10.5px;">5 Danh mục</span>
+            <span class="pill pill-primary" style="font-size: 12px;">5 Danh mục</span>
           </div>
           <div style="font-size: 12.2px; color: var(--gray-500); font-weight: 600;">Ban hành các Danh mục hóa chất quản lý</div>
           <ul>
@@ -1487,7 +2144,7 @@ html.dark #chem-modal .modal-forms-wrap .btn-outline { background: rgba(30, 41, 
         <div class="decree-card" style="border-top: 3px solid #dc2626;">
           <div class="decree-card-head">
             <span>🛡️ Nghị định 25/2026/NĐ-CP</span>
-            <span class="pill pill-danger" style="font-size: 10.5px;">An toàn &amp; Sự cố</span>
+            <span class="pill pill-danger" style="font-size: 12px;">An toàn &amp; Sự cố</span>
           </div>
           <div style="font-size: 12.2px; color: var(--gray-500); font-weight: 600;">An toàn, an ninh hóa chất &amp; Ứng phó sự cố</div>
           <ul>
@@ -1500,7 +2157,7 @@ html.dark #chem-modal .modal-forms-wrap .btn-outline { background: rgba(30, 41, 
         <div class="decree-card" style="border-top: 3px solid #059669;">
           <div class="decree-card-head">
             <span>⚙️ Nghị định 26/2026/NĐ-CP</span>
-            <span class="pill pill-success" style="font-size: 10.5px;">Quản lý Hoạt động</span>
+            <span class="pill pill-success" style="font-size: 12px;">Quản lý Hoạt động</span>
           </div>
           <div style="font-size: 12.2px; color: var(--gray-500); font-weight: 600;">Thủ tục XNK, SX-KD, Tồn trữ &amp; Hóa chất mới</div>
           <ul>
@@ -1655,25 +2312,25 @@ html.dark #chem-modal .modal-forms-wrap .btn-outline { background: rgba(30, 41, 
   <div id="tab-cas" class="tab-pane">
 
     <!-- PHÂN HỆ QUÉT & THẨM ĐỊNH MSDS / SDS TỰ ĐỘNG (PHƯƠNG ÁN 2) -->
-    <div class="card" style="margin-bottom: 14px; padding: 12px 16px; border: 1px solid #38bdf8; background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%); box-shadow: 0 2px 10px rgba(2, 132, 199, 0.07);">
+    <div class="card msds-hero-frameless" style="margin-bottom: 16px;">
       <!-- Tiêu đề + chế độ nhập: gộp 1 hàng gọn -->
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; margin-bottom: 10px;">
         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0;">
           <span style="font-size: 18px;">📑</span>
           <div class="card-title" style="margin: 0; font-size: 15px; color: var(--navy); font-weight: 800;">Quét MSDS / SDS &amp; Thẩm Định Hải Quan Tự Động</div>
-          <span class="pill pill-success" style="font-size: 10px;">NQ 19/2026/NQ-CP</span>
-          <span class="pill pill-primary" style="font-size: 10px;">100% BẢO MẬT</span>
+          <span class="pill pill-success" style="font-size: 12px;">NQ 19/2026/NQ-CP</span>
+          <span class="pill pill-primary" style="font-size: 12px;">100% BẢO MẬT</span>
         </div>
-        <!-- Mode Selector Tabs -->
-        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-          <button id="msds-tab-pdf" class="btn btn-primary" style="padding: 5px 12px; font-size: 12px; font-weight: 700;" onclick="switchMsdsInputMode('pdf')">📂 Tệp PDF &amp; Ảnh Scan (OCR)</button>
-          <button id="msds-tab-text" class="btn btn-outline" style="padding: 5px 12px; font-size: 12px; font-weight: 700;" onclick="switchMsdsInputMode('text')">📝 Dán Mục 3 / Danh Sách CAS</button>
+        <!-- Mode Selector Tabs (Frameless v1.1.1) -->
+        <div class="msds-mode-tabs">
+          <button id="msds-tab-pdf" class="frameless-tab active" onclick="switchMsdsInputMode('pdf')">📂 Tệp PDF &amp; Ảnh Scan (OCR)</button>
+          <button id="msds-tab-text" class="frameless-tab" onclick="switchMsdsInputMode('text')">📝 Dán Mục 3 / Danh Sách CAS</button>
         </div>
       </div>
 
       <!-- PDF & Scanned Image Drag & Drop Zone (With Hybrid Text + OCR) -->
       <div id="msds-zone-pdf" style="display: block;">
-        <div id="msds-drop-area" style="border: 2px dashed #0284c7; border-radius: var(--radius-md); padding: 10px 16px; display: flex; align-items: center; gap: 14px; text-align: left; background: #ffffff; cursor: pointer; transition: all 0.25s ease;"
+        <div id="msds-drop-area" class="float-input" style="border: 2px dashed rgba(194, 97, 15, 0.55); border-radius: var(--radius-md); padding: 12px 18px; display: flex; align-items: center; gap: 14px; text-align: left; cursor: pointer; transition: all 0.22s ease;"
              onclick="document.getElementById('msds-file-input').click()"
              ondragover="handleMsdsDragOver(event)"
              ondragleave="handleMsdsDragLeave(event)"
@@ -1684,7 +2341,7 @@ html.dark #chem-modal .modal-forms-wrap .btn-outline { background: rgba(30, 41, 
             <div style="font-size: 13.5px; font-weight: 700; color: var(--navy);">
               Kéo &amp; thả PDF / ảnh scan MSDS-SDS vào đây, hoặc <span style="color: var(--primary); text-decoration: underline;">nhấp để duyệt tệp</span>
             </div>
-            <div style="font-size: 11.5px; color: var(--gray-500); line-height: 1.45; margin-top: 2px;">
+            <div style="font-size: 12px; color: var(--gray-500); line-height: 1.45; margin-top: 2px;">
               <span style="display: inline-block; background: #e0f2fe; color: #0369a1; padding: 1px 7px; border-radius: 4px; font-weight: 700; margin-right: 4px;">🚀 Hybrid Text + OCR</span>
               Tự động đọc PDF số hóa hoặc scan, bóc tách mã CAS &amp; hàm lượng %, đối soát <strong>1.431 hóa chất kiểm soát</strong>. Quét 100% tại máy tính của bạn.
             </div>
@@ -1808,7 +2465,7 @@ html.dark #chem-modal .modal-forms-wrap .btn-outline { background: rgba(30, 41, 
         </div>
       </div>
       <details class="guide-gallery-details">
-        <summary><span>🖼️ Xem Ảnh Minh Họa Khai Báo VNSW (5 ảnh chụp màn hình từng bước)</span><span class="pill pill-primary" style="font-size: 11px;">Nhấn để mở / đóng</span></summary>
+        <summary><span>🖼️ Xem Ảnh Minh Họa Khai Báo VNSW (5 ảnh chụp màn hình từng bước)</span><span class="pill pill-primary" style="font-size: 12px;">Nhấn để mở / đóng</span></summary>
         <div class="guide-gallery-grid">
           <div class="guide-img-card" onclick="openImgLightbox('./images_vnsw/01_dichvucong_khai_bao_hoa_chat.png', 'Bước 1: dichvucong khai bao hoa chat')"><img src="./images_vnsw/01_dichvucong_khai_bao_hoa_chat.png" alt="Bước 1: dichvucong khai bao hoa chat" loading="lazy"><div class="guide-img-cap">Bước 1: dichvucong khai bao hoa chat</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_vnsw/02_dang_nhap_vnsw.png', 'Bước 2: dang nhap vnsw')"><img src="./images_vnsw/02_dang_nhap_vnsw.png" alt="Bước 2: dang nhap vnsw" loading="lazy"><div class="guide-img-cap">Bước 2: dang nhap vnsw</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_vnsw/02_trang_chu_vnsw.png', 'Bước 2: trang chu vnsw')"><img src="./images_vnsw/02_trang_chu_vnsw.png" alt="Bước 2: trang chu vnsw" loading="lazy"><div class="guide-img-cap">Bước 2: trang chu vnsw</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_vnsw/03_ke_khai_hoa_chat_vnsw.png', 'Bước 3: ke khai hoa chat vnsw')"><img src="./images_vnsw/03_ke_khai_hoa_chat_vnsw.png" alt="Bước 3: ke khai hoa chat vnsw" loading="lazy"><div class="guide-img-cap">Bước 3: ke khai hoa chat vnsw</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_vnsw/04_ban_xac_nhan_mau_13b.png', 'Bước 4: ban xac nhan mau 13b')"><img src="./images_vnsw/04_ban_xac_nhan_mau_13b.png" alt="Bước 4: ban xac nhan mau 13b" loading="lazy"><div class="guide-img-cap">Bước 4: ban xac nhan mau 13b</div></div>
         </div>
@@ -1844,7 +2501,7 @@ html.dark #chem-modal .modal-forms-wrap .btn-outline { background: rgba(30, 41, 
         </div>
       </div>
       <details class="guide-gallery-details">
-        <summary><span>🖼️ Xem Ảnh Minh Họa CSDL ChemicalData (Mẫu 18) (17 ảnh chụp màn hình từng bước)</span><span class="pill pill-primary" style="font-size: 11px;">Nhấn để mở / đóng</span></summary>
+        <summary><span>🖼️ Xem Ảnh Minh Họa CSDL ChemicalData (Mẫu 18) (17 ảnh chụp màn hình từng bước)</span><span class="pill pill-primary" style="font-size: 12px;">Nhấn để mở / đóng</span></summary>
         <div class="guide-gallery-grid">
           <div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/01_trang_chu.png', 'Bước 1: trang chu')"><img src="./images_chemicaldata/01_trang_chu.png" alt="Bước 1: trang chu" loading="lazy"><div class="guide-img-cap">Bước 1: trang chu</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/01_trang_chu_portal.png', 'Bước 1: trang chu portal')"><img src="./images_chemicaldata/01_trang_chu_portal.png" alt="Bước 1: trang chu portal" loading="lazy"><div class="guide-img-cap">Bước 1: trang chu portal</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/02_khai_bao_lan_dau.png', 'Bước 2: khai bao lan dau')"><img src="./images_chemicaldata/02_khai_bao_lan_dau.png" alt="Bước 2: khai bao lan dau" loading="lazy"><div class="guide-img-cap">Bước 2: khai bao lan dau</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/02_man_hinh_dang_nhap.png', 'Bước 2: man hinh dang nhap')"><img src="./images_chemicaldata/02_man_hinh_dang_nhap.png" alt="Bước 2: man hinh dang nhap" loading="lazy"><div class="guide-img-cap">Bước 2: man hinh dang nhap</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/02_menu_nguoidung.png', 'Bước 2: menu nguoidung')"><img src="./images_chemicaldata/02_menu_nguoidung.png" alt="Bước 2: menu nguoidung" loading="lazy"><div class="guide-img-cap">Bước 2: menu nguoidung</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/03_bai_viet_huong_dan.png', 'Bước 3: bai viet huong dan')"><img src="./images_chemicaldata/03_bai_viet_huong_dan.png" alt="Bước 3: bai viet huong dan" loading="lazy"><div class="guide-img-cap">Bước 3: bai viet huong dan</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/03_khai_bao_lan_dau_dang_ky.png', 'Bước 3: khai bao lan dau dang ky')"><img src="./images_chemicaldata/03_khai_bao_lan_dau_dang_ky.png" alt="Bước 3: khai bao lan dau dang ky" loading="lazy"><div class="guide-img-cap">Bước 3: khai bao lan dau dang ky</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/03_tra_cuu_hoa_chat.png', 'Bước 3: tra cuu hoa chat')"><img src="./images_chemicaldata/03_tra_cuu_hoa_chat.png" alt="Bước 3: tra cuu hoa chat" loading="lazy"><div class="guide-img-cap">Bước 3: tra cuu hoa chat</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/03b_khai_bao_lan_dau_phan2.png', 'Bước 3: khai bao lan dau phan2')"><img src="./images_chemicaldata/03b_khai_bao_lan_dau_phan2.png" alt="Bước 3: khai bao lan dau phan2" loading="lazy"><div class="guide-img-cap">Bước 3: khai bao lan dau phan2</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/04_danh_sach_cong_bo_muc_dich_su_dung_thuc_te.png', 'Bước 4: danh sach cong bo muc dich su dung thuc te')"><img src="./images_chemicaldata/04_danh_sach_cong_bo_muc_dich_su_dung_thuc_te.png" alt="Bước 4: danh sach cong bo muc dich su dung thuc te" loading="lazy"><div class="guide-img-cap">Bước 4: danh sach cong bo muc dich su dung thuc te</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/04_ke_khai_cong_bo_mau_18.png', 'Bước 4: ke khai cong bo mau 18')"><img src="./images_chemicaldata/04_ke_khai_cong_bo_mau_18.png" alt="Bước 4: ke khai cong bo mau 18" loading="lazy"><div class="guide-img-cap">Bước 4: ke khai cong bo mau 18</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/04_menu_tim_kiem.png', 'Bước 4: menu tim kiem')"><img src="./images_chemicaldata/04_menu_tim_kiem.png" alt="Bước 4: menu tim kiem" loading="lazy"><div class="guide-img-cap">Bước 4: menu tim kiem</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/04_menu_tra_cuu_danh_muc.png', 'Bước 4: menu tra cuu danh muc')"><img src="./images_chemicaldata/04_menu_tra_cuu_danh_muc.png" alt="Bước 4: menu tra cuu danh muc" loading="lazy"><div class="guide-img-cap">Bước 4: menu tra cuu danh muc</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/04_tra_cuu_giay_phep.png', 'Bước 4: tra cuu giay phep')"><img src="./images_chemicaldata/04_tra_cuu_giay_phep.png" alt="Bước 4: tra cuu giay phep" loading="lazy"><div class="guide-img-cap">Bước 4: tra cuu giay phep</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/05_giao_dien_tra_cuu_hoa_chat.png', 'Bước 5: giao dien tra cuu hoa chat')"><img src="./images_chemicaldata/05_giao_dien_tra_cuu_hoa_chat.png" alt="Bước 5: giao dien tra cuu hoa chat" loading="lazy"><div class="guide-img-cap">Bước 5: giao dien tra cuu hoa chat</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/05_thong_bao_huong_dan.png', 'Bước 5: thong bao huong dan')"><img src="./images_chemicaldata/05_thong_bao_huong_dan.png" alt="Bước 5: thong bao huong dan" loading="lazy"><div class="guide-img-cap">Bước 5: thong bao huong dan</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/06_tai_lieu_gdrive_view.png', 'Bước 6: tai lieu gdrive view')"><img src="./images_chemicaldata/06_tai_lieu_gdrive_view.png" alt="Bước 6: tai lieu gdrive view" loading="lazy"><div class="guide-img-cap">Bước 6: tai lieu gdrive view</div></div>
         </div>
@@ -1886,7 +2543,7 @@ html.dark #chem-modal .modal-forms-wrap .btn-outline { background: rgba(30, 41, 
         </div>
       </div>
       <details class="guide-gallery-details">
-        <summary><span>🖼️ Xem Ảnh Minh Họa Nộp Hồ Sơ Giấy Phép Cấp Tỉnh (13 ảnh chụp màn hình từng bước)</span><span class="pill pill-primary" style="font-size: 11px;">Nhấn để mở / đóng</span></summary>
+        <summary><span>🖼️ Xem Ảnh Minh Họa Nộp Hồ Sơ Giấy Phép Cấp Tỉnh (13 ảnh chụp màn hình từng bước)</span><span class="pill pill-primary" style="font-size: 12px;">Nhấn để mở / đóng</span></summary>
         <div class="guide-gallery-grid">
           <div class="guide-img-card" onclick="openImgLightbox('./images_giayphep/01_dvc_tra_cuu_giay_phep.png', 'Bước 1: dvc tra cuu giay phep')"><img src="./images_giayphep/01_dvc_tra_cuu_giay_phep.png" alt="Bước 1: dvc tra cuu giay phep" loading="lazy"><div class="guide-img-cap">Bước 1: dvc tra cuu giay phep</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_giayphep/01_dvc_tra_cuu_phan_cap.png', 'Bước 1: dvc tra cuu phan cap')"><img src="./images_giayphep/01_dvc_tra_cuu_phan_cap.png" alt="Bước 1: dvc tra cuu phan cap" loading="lazy"><div class="guide-img-cap">Bước 1: dvc tra cuu phan cap</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_giayphep/02_dang_nhap_dvc_moit.png', 'Bước 2: dang nhap dvc moit')"><img src="./images_giayphep/02_dang_nhap_dvc_moit.png" alt="Bước 2: dang nhap dvc moit" loading="lazy"><div class="guide-img-cap">Bước 2: dang nhap dvc moit</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_giayphep/02_dang_nhap_vneid_to_chuc.png', 'Bước 2: dang nhap vneid to chuc')"><img src="./images_giayphep/02_dang_nhap_vneid_to_chuc.png" alt="Bước 2: dang nhap vneid to chuc" loading="lazy"><div class="guide-img-cap">Bước 2: dang nhap vneid to chuc</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_giayphep/03_ke_khai_don_mau_07a.png', 'Bước 3: ke khai don mau 07a')"><img src="./images_giayphep/03_ke_khai_don_mau_07a.png" alt="Bước 3: ke khai don mau 07a" loading="lazy"><div class="guide-img-cap">Bước 3: ke khai don mau 07a</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_giayphep/03_ke_khai_don_mau_07a_tinh.png', 'Bước 3: ke khai don mau 07a tinh')"><img src="./images_giayphep/03_ke_khai_don_mau_07a_tinh.png" alt="Bước 3: ke khai don mau 07a tinh" loading="lazy"><div class="guide-img-cap">Bước 3: ke khai don mau 07a tinh</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_giayphep/04_giay_phep_mau_07c.png', 'Bước 4: giay phep mau 07c')"><img src="./images_giayphep/04_giay_phep_mau_07c.png" alt="Bước 4: giay phep mau 07c" loading="lazy"><div class="guide-img-cap">Bước 4: giay phep mau 07c</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_giayphep/04_giay_phep_mau_07c_tinh.png', 'Bước 4: giay phep mau 07c tinh')"><img src="./images_giayphep/04_giay_phep_mau_07c_tinh.png" alt="Bước 4: giay phep mau 07c tinh" loading="lazy"><div class="guide-img-cap">Bước 4: giay phep mau 07c tinh</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_giayphep/page_1.png', 'Page 1')"><img src="./images_giayphep/page_1.png" alt="Page 1" loading="lazy"><div class="guide-img-cap">Page 1</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_giayphep/page_2.png', 'Page 2')"><img src="./images_giayphep/page_2.png" alt="Page 2" loading="lazy"><div class="guide-img-cap">Page 2</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_giayphep/page_3.png', 'Page 3')"><img src="./images_giayphep/page_3.png" alt="Page 3" loading="lazy"><div class="guide-img-cap">Page 3</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_giayphep/page_4.png', 'Page 4')"><img src="./images_giayphep/page_4.png" alt="Page 4" loading="lazy"><div class="guide-img-cap">Page 4</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_giayphep/page_5.png', 'Page 5')"><img src="./images_giayphep/page_5.png" alt="Page 5" loading="lazy"><div class="guide-img-cap">Page 5</div></div>
         </div>
@@ -2266,13 +2923,13 @@ html.dark #chem-modal .modal-forms-wrap .btn-outline { background: rgba(30, 41, 
       </div>
       <div class="ex-item-grid">
         <div class="ex-item-card" style="border-top: 3px solid #0284c7;">
-          <div class="ex-item-top"><span class="ex-item-code">Điểm a • K7 Đ.6</span><span class="pill pill-success" style="font-size: 10.5px;">MIỄN VNSW</span></div>
+          <div class="ex-item-top"><span class="ex-item-code">Điểm a • K7 Đ.6</span><span class="pill pill-success" style="font-size: 12px;">MIỄN VNSW</span></div>
           <div class="ex-item-title">Đã có Giấy phép NK hóa chất kiểm soát đặc biệt</div>
           <div class="ex-item-desc">Nhập khẩu hóa chất cần kiểm soát đặc biệt (Phụ lục III) khi <strong>đã được cơ quan có thẩm quyền cấp Giấy phép nhập khẩu</strong> (Mẫu 07c).</div>
           <div class="ex-item-ex">💡 Doanh nghiệp chỉ xuất trình Giấy phép NK khi thông quan, không phải khai báo lại VNSW.</div>
         </div>
         <div class="ex-item-card" style="border-top: 3px solid #0284c7;">
-          <div class="ex-item-top"><span class="ex-item-code">Điểm b • K7 Đ.6</span><span class="pill pill-success" style="font-size: 10.5px;">MIỄN VNSW</span></div>
+          <div class="ex-item-top"><span class="ex-item-code">Điểm b • K7 Đ.6</span><span class="pill pill-success" style="font-size: 12px;">MIỄN VNSW</span></div>
           <div class="ex-item-title">Đã có Giấy phép NK hóa chất cấm</div>
           <div class="ex-item-desc">Nhập khẩu hóa chất cấm khi <strong>đã được cơ quan có thẩm quyền cấp Giấy phép nhập khẩu</strong> (Mẫu 02c).</div>
           <div class="ex-item-ex">💡 Tránh trùng lặp thủ tục vì lô hàng đã được kiểm soát chặt ở khâu cấp Giấy phép.</div>
@@ -2290,7 +2947,7 @@ html.dark #chem-modal .modal-forms-wrap .btn-outline { background: rgba(30, 41, 
           <div class="ex-item-ex">💡 Lưu ý giữ phiếu kỹ thuật / văn bản xác nhận mục đích thử nghiệm R&amp;D.</div>
         </div>
         <div class="ex-item-card" style="border-top: 3px solid #0284c7;">
-          <div class="ex-item-top"><span class="ex-item-code">Điểm đ • K7 Đ.6</span><span class="pill pill-success" style="font-size: 10.5px;">NGOÀI CH. 28–29</span></div>
+          <div class="ex-item-top"><span class="ex-item-code">Điểm đ • K7 Đ.6</span><span class="pill pill-success" style="font-size: 12px;">NGOÀI CH. 28–29</span></div>
           <div class="ex-item-title">Hỗn hợp chất ngoài Chương 28 &amp; Chương 29</div>
           <div class="ex-item-desc">Nhập khẩu <strong>hỗn hợp chất không thuộc Chương 28 và Chương 29</strong> của Danh mục hàng hóa XNK Việt Nam (dù bên trong có chứa hóa chất thuộc Chương 28, 29).</div>
           <div class="ex-item-ex">💡 VD: Chế phẩm hóa học mã HS Chương 34, 38, 39 (dung môi pha sẵn, chất tẩy rửa công nghiệp, keo nhựa...).</div>
@@ -2340,13 +2997,13 @@ html.dark #chem-modal .modal-forms-wrap .btn-outline { background: rgba(30, 41, 
       </div>
       <div class="grid-2">
         <div class="ex-item-card" style="border-left: 4px solid #7c3aed;">
-          <div class="ex-item-top"><span class="ex-item-code">Khoản 4 • Đ.21</span><span class="pill pill-success" style="font-size: 10.5px;">MIỄN GCN / GP SẢN XUẤT</span></div>
+          <div class="ex-item-top"><span class="ex-item-code">Khoản 4 • Đ.21</span><span class="pill pill-success" style="font-size: 12px;">MIỄN GCN / GP SẢN XUẤT</span></div>
           <div class="ex-item-title">San chiết, pha chế hóa chất phục vụ sản xuất nội bộ</div>
           <div class="ex-item-desc">Miễn trừ cấp <strong>Giấy chứng nhận, Giấy phép sản xuất</strong> đối với việc san chiết, pha chế hóa chất nhằm <strong>phục vụ trực tiếp cho hoạt động sản xuất nội bộ</strong> của chính tổ chức, cá nhân thực hiện việc san chiết, pha chế (không bán ra thị trường).</div>
           <div class="ex-item-ex">💡 VD: Nhà máy điện tử/dệt nhuộm tự pha loãng dung môi/axit từ phuy lớn sang bồn sản xuất nội bộ.</div>
         </div>
         <div class="ex-item-card" style="border-left: 4px solid #0284c7;">
-          <div class="ex-item-top"><span class="ex-item-code">Khoản 5 • Đ.21</span><span class="pill pill-success" style="font-size: 10.5px;">MIỄN GCN DỊCH VỤ TỒN TRỮ</span></div>
+          <div class="ex-item-top"><span class="ex-item-code">Khoản 5 • Đ.21</span><span class="pill pill-success" style="font-size: 12px;">MIỄN GCN DỊCH VỤ TỒN TRỮ</span></div>
           <div class="ex-item-title">Cho thuê đất trống &amp; Tồn trữ hỗn hợp &lt; 0,1%</div>
           <div class="ex-item-desc">Miễn trừ cấp <strong>Giấy chứng nhận đủ điều kiện hoạt động dịch vụ tồn trữ hóa chất (Mẫu 11)</strong> đối với:<br>1. Tổ chức chỉ <strong>cho thuê đất không bao gồm cơ sở vật chất</strong> để tồn trữ hóa chất.<br>2. Tổ chức kinh doanh dịch vụ tồn trữ đối với hóa chất PL II, PL III có nồng độ <strong>&lt; 0,1%</strong> khối lượng hỗn hợp.</div>
           <div class="ex-item-ex">💡 Khu công nghiệp chỉ cho thuê đất trống (khách tự xây kho) không cần xin GCN Mẫu 11.</div>
@@ -2410,17 +3067,17 @@ html.dark #chem-modal .modal-forms-wrap .btn-outline { background: rgba(30, 41, 
       </div>
       <div class="ex-item-grid">
         <div class="ex-item-card" style="border-left: 4px solid #f59e0b;">
-          <div class="ex-item-top"><span class="ex-item-code">Khoản 4 • Đ.30 NĐ 26</span><span class="pill pill-warning" style="font-size: 10.5px;">ĐẾN 31/12/2026</span></div>
+          <div class="ex-item-top"><span class="ex-item-code">Khoản 4 • Đ.30 NĐ 26</span><span class="pill pill-warning" style="font-size: 12px;">ĐẾN 31/12/2026</span></div>
           <div class="ex-item-title">Miễn xuất trình GP SX-KD khi XNK chất mới vào PL III</div>
           <div class="ex-item-desc">Hóa chất thuộc PL III NĐ 24/2026 nhưng trước đây <strong>chưa thuộc</strong> NĐ 113/2017, NĐ 82/2022 hoặc NĐ 33/2024 được <strong>miễn xuất trình hồ sơ Giấy phép SX-KD</strong> khi làm thủ tục XNK đến trước ngày <strong>31/12/2026</strong>.</div>
         </div>
         <div class="ex-item-card" style="border-left: 4px solid #10b981;">
-          <div class="ex-item-top"><span class="ex-item-code">Nghị quyết 19/2026</span><span class="pill pill-success" style="font-size: 10.5px;">DNCX / EPE</span></div>
+          <div class="ex-item-top"><span class="ex-item-code">Nghị quyết 19/2026</span><span class="pill pill-success" style="font-size: 12px;">DNCX / EPE</span></div>
           <div class="ex-item-title">Giao dịch với DNCX (EPE) &amp; XNK tại chỗ</div>
           <div class="ex-item-desc">Mua bán, chuyển giao hóa chất PL III giữa nội địa với <strong>Doanh nghiệp Chế xuất (EPE)</strong> hoặc giữa các DNCX với nhau được <strong>miễn Giấy phép XNK</strong> và miễn khai báo biên giới.</div>
         </div>
         <div class="ex-item-card" style="border-left: 4px solid #0284c7;">
-          <div class="ex-item-top"><span class="ex-item-code">Nghị quyết 19/2026</span><span class="pill pill-success" style="font-size: 10.5px;">MẪU &le; 10mg</span></div>
+          <div class="ex-item-top"><span class="ex-item-code">Nghị quyết 19/2026</span><span class="pill pill-success" style="font-size: 12px;">MẪU &le; 10mg</span></div>
           <div class="ex-item-title">Mẫu chuẩn phân tích / R&amp;D siêu nhỏ (&le; 10mg)</div>
           <div class="ex-item-desc">Mẫu hóa chất kiểm soát đặc biệt / tiền chất đóng gói siêu nhỏ <strong>&le; 10mg/sản phẩm</strong> phục vụ kiểm nghiệm, R&amp;D được <strong>miễn Giấy phép XNK</strong>.</div>
         </div>
@@ -2428,9 +3085,22 @@ html.dark #chem-modal .modal-forms-wrap .btn-outline { background: rgba(30, 41, 
     </div>
   </div>
 
-    <footer style="margin-top: 40px; padding: 20px; background: #ffffff; border-top: 2px solid var(--primary-light); border-radius: var(--radius-lg); text-align: center; box-shadow: var(--shadow-sm);">
-    <div style="padding: 10px 18px; background: #fff1f2; border: 1px dashed #f43f5e; border-radius: 8px; display: inline-block; font-size: 13px; color: #be123c; font-weight: 600; line-height: 1.5;">
-      ⚠️ LƯU HÀNH NỘI BỘ: Dữ liệu chỉ dùng cho mục đích tham khảo nghiệp vụ, vui lòng đối chiếu văn bản pháp luật hiện hành khi làm thủ tục Hải quan.
+    <footer class="hc-frameless-footer">
+    <div class="hc-footer-inner">
+      <div class="hc-footer-top">
+        <div class="hc-footer-brand">
+          <span class="hc-brand-accent">Hóa Chất &amp; MSDS 2026</span>
+          <span class="hc-brand-sub"> • Nền Tảng Hỗ Trợ Nghiệp Vụ Hóa Chất &amp; Thông Quan Hải Quan</span>
+        </div>
+        <div class="hc-footer-badges">
+          <span><i class="fa-solid fa-flask"></i> 1.431 Hóa Chất NĐ 24</span>
+          <span><i class="fa-solid fa-scale-balanced"></i> 39 Văn Bản &amp; 23 Biểu Mẫu</span>
+          <span><i class="fa-solid fa-shield-halved"></i> Quét MSDS 100% Bảo Mật</span>
+        </div>
+      </div>
+      <p class="hc-footer-legal">
+        <strong>Lưu ý pháp lý:</strong> Dữ liệu danh mục hóa chất, ngưỡng miễn trừ NĐ 26/2026, NQ 19/2026 và kết quả quét MSDS mang tính tham khảo nghiệp vụ nội bộ. Kết quả chính thức căn cứ hồ sơ thực tế hàng hóa và văn bản pháp luật hiện hành của Cơ quan có thẩm quyền.
+      </p>
     </div>
   </footer>
 </main>
@@ -2456,30 +3126,30 @@ html.dark #chem-modal .modal-forms-wrap .btn-outline { background: rgba(30, 41, 
 
     <div class="grid-2" style="margin-bottom: 14px; background: var(--gray-50); padding: 12px 14px; border-radius: var(--radius-md); border: 1px solid var(--gray-200);">
       <div>
-        <div style="font-size: 11.5px; font-weight: 700; color: var(--gray-500); text-transform: uppercase;">Mã số CAS:</div>
+        <div style="font-size: 12px; font-weight: 700; color: var(--gray-500); text-transform: uppercase;">Mã số CAS:</div>
         <div class="font-mono" style="font-size: 15px; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 8px;">
           <span id="modal-cas">67-64-1</span>
-          <button class="btn btn-outline" style="padding: 1px 6px; font-size: 11px;" onclick="copyModalCas()">Sao chép 📋</button>
+          <button class="btn btn-outline" style="padding: 1px 6px; font-size: 12px;" onclick="copyModalCas()">Sao chép 📋</button>
         </div>
       </div>
       <div>
-        <div style="font-size: 11.5px; font-weight: 700; color: var(--gray-500); text-transform: uppercase;">Công thức hóa học:</div>
+        <div style="font-size: 12px; font-weight: 700; color: var(--gray-500); text-transform: uppercase;">Công thức hóa học:</div>
         <div class="font-mono" style="font-size: 15px; font-weight: 700; color: var(--gray-800);" id="modal-formula">C3H6O</div>
       </div>
     </div>
 
     <div style="margin-bottom: 10px;">
-      <div style="font-size: 11.5px; font-weight: 700; color: var(--gray-500); text-transform: uppercase; margin-bottom: 3px;">Yêu cầu Giấy phép & Điều kiện:</div>
+      <div style="font-size: 12px; font-weight: 700; color: var(--gray-500); text-transform: uppercase; margin-bottom: 3px;">Yêu cầu Giấy phép & Điều kiện:</div>
       <div style="font-size: 13.5px; color: var(--gray-800);" id="modal-permit">Bắt buộc xin Giấy phép nhập khẩu tại UBND cấp tỉnh (Sở Công Thương).</div>
     </div>
 
     <div style="margin-bottom: 10px;">
-      <div style="font-size: 11.5px; font-weight: 700; color: var(--gray-500); text-transform: uppercase; margin-bottom: 3px;">Ngưỡng miễn trừ áp dụng (Nghị quyết 19):</div>
+      <div style="font-size: 12px; font-weight: 700; color: var(--gray-500); text-transform: uppercase; margin-bottom: 3px;">Ngưỡng miễn trừ áp dụng (Nghị quyết 19):</div>
       <div style="font-size: 13.5px; color: var(--success); font-weight: 600;" id="modal-exemption">Nhóm 1 &le; 1%, Nhóm 2 &le; 5%</div>
     </div>
 
     <div style="margin-bottom: 14px;">
-      <div style="font-size: 11.5px; font-weight: 700; color: var(--gray-500); text-transform: uppercase; margin-bottom: 3px;">Ghi chú nghiệp vụ & Thẩm quyền:</div>
+      <div style="font-size: 12px; font-weight: 700; color: var(--gray-500); text-transform: uppercase; margin-bottom: 3px;">Ghi chú nghiệp vụ & Thẩm quyền:</div>
       <div style="font-size: 13px; color: var(--gray-700); line-height: 1.5; background: #fffbeb; padding: 8px 12px; border-left: 3px solid #f59e0b; border-radius: 4px;" id="modal-note">Thời hạn Giấy phép 05 năm tự dùng / 06 tháng thương mại.</div>
     </div>
 
@@ -2489,7 +3159,7 @@ html.dark #chem-modal .modal-forms-wrap .btn-outline { background: rgba(30, 41, 
         <div class="modal-forms-head" style="font-size: 13px; font-weight: 700; color: #166534; display: flex; align-items: center; gap: 6px;">
           <span>📎 Biểu Mẫu Hồ Sơ Áp Dụng (Tải Trực Tiếp Word .docx):</span>
         </div>
-        <button class="btn btn-outline" style="padding: 3px 8px; font-size: 11.5px; background: #ffffff;" onclick="closeModal(); switchTab('tab-forms');">Toàn bộ 23 Mẫu ›</button>
+        <button class="btn btn-outline" style="padding: 3px 8px; font-size: 12px; background: #ffffff;" onclick="closeModal(); switchTab('tab-forms');">Toàn bộ 23 Mẫu ›</button>
       </div>
       <div id="modal-forms-box" style="display: flex; flex-direction: column; gap: 8px;">
         <!-- Injected via JavaScript -->
@@ -2806,7 +3476,7 @@ function openDetailModalByIndex(idx) {
       fHtml += `<div style="display: flex; justify-content: space-between; align-items: center; background: #ffffff; padding: 8px 12px; border-radius: 6px; border: 1px solid #dcfce7; gap: 10px;">
         <div style="min-width: 0;">
           <div style="font-size: 13px; font-weight: 700; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${f.title}</div>
-          <div style="font-size: 11.5px; color: var(--gray-500);">${f.type}</div>
+          <div style="font-size: 12px; color: var(--gray-500);">${f.type}</div>
         </div>
         <a href="${f.rel_path}" download class="btn ${f.btnCls}" style="padding: 4px 10px; font-size: 12px; white-space: nowrap; text-decoration: none;">📥 Tải DOCX</a>
       </div>`;
@@ -2867,7 +3537,7 @@ function renderLegalDocs(docs) {
       <td style="text-align: center;">
         <div style="display: flex; flex-direction: column; gap: 4px; align-items: center;">
           <a href="${doc.rel_path}" target="_blank" ${downloadAttr} class="btn ${btnClass}" style="padding: 4px 10px; font-size: 12px; white-space: nowrap;">${btnLabel}</a>
-          ${doc.word_path ? `<a href="${doc.word_path}" download class="btn btn-word-sec" style="padding: 3px 9px; font-size: 11px; white-space: nowrap;">Bản Word 📄</a>` : ''}
+          ${doc.word_path ? `<a href="${doc.word_path}" download class="btn btn-word-sec" style="padding: 3px 9px; font-size: 12px; white-space: nowrap;">Bản Word 📄</a>` : ''}
         </div>
       </td>
     </tr>`;
@@ -3198,7 +3868,7 @@ function renderAccidentTable() {
       <td class="font-mono">${item.M.toLocaleString('vi-VN')} kg</td>
       <td class="font-mono" style="font-weight: 700; color: ${item.ratio >= 1 ? 'var(--danger)' : 'var(--primary)'};">${item.ratio.toFixed(4)}</td>
       <td style="text-align: center;">
-        <button class="btn btn-outline" style="padding: 2px 8px; font-size: 11px; color: var(--danger);" onclick="removeAccidentRow(${idx})">Xóa ✕</button>
+        <button class="btn btn-outline" style="padding: 2px 8px; font-size: 12px; color: var(--danger);" onclick="removeAccidentRow(${idx})">Xóa ✕</button>
       </td>
     </tr>`;
   });
@@ -3232,13 +3902,13 @@ function switchMsdsInputMode(mode) {
   if (mode === 'pdf') {
     if (pdfZone) pdfZone.style.display = 'block';
     if (textZone) textZone.style.display = 'none';
-    if (tabPdf) { tabPdf.className = 'btn btn-primary'; }
-    if (tabText) { tabText.className = 'btn btn-outline'; }
+    if (tabPdf) { tabPdf.className = 'frameless-tab active'; }
+    if (tabText) { tabText.className = 'frameless-tab'; }
   } else {
     if (pdfZone) pdfZone.style.display = 'none';
     if (textZone) textZone.style.display = 'block';
-    if (tabPdf) { tabPdf.className = 'btn btn-outline'; }
-    if (tabText) { tabText.className = 'btn btn-primary'; }
+    if (tabPdf) { tabPdf.className = 'frameless-tab'; }
+    if (tabText) { tabText.className = 'frameless-tab active'; }
   }
 }
 
@@ -3661,13 +4331,13 @@ function renderMsdsAnalysisResults(evaluatedList, sourceTitle) {
         <td>
           <strong style="color: var(--navy);">${ing.name_vn}</strong>
           <div style="font-size: 12px; color: var(--gray-500);">${ing.name_en}</div>
-          ${ing.formula && ing.formula !== '-' ? `<span class="font-mono" style="font-size: 11.5px; color: var(--primary);">${ing.formula}</span>` : ''}
+          ${ing.formula && ing.formula !== '-' ? `<span class="font-mono" style="font-size: 12px; color: var(--primary);">${ing.formula}</span>` : ''}
         </td>
         <td class="font-mono" style="font-size: 13px; font-weight: 700; color: ${ing.level === 'PERMIT_REQUIRED' ? 'var(--danger)' : 'var(--navy)'};">
           ${ing.concDisplay}
         </td>
         <td>
-          <span class="pill ${ing.statusCls}" style="font-size: 11.5px;">${ing.appendix}</span>
+          <span class="pill ${ing.statusCls}" style="font-size: 12px;">${ing.appendix}</span>
         </td>
         <td style="font-size: 12.5px; line-height: 1.5; color: var(--gray-700);">
           <div style="font-weight: 700; color: ${ing.level === 'PERMIT_REQUIRED' ? 'var(--danger)' : (ing.level === 'EXEMPT' ? 'var(--success)' : 'var(--navy)')}; margin-bottom: 2px;">

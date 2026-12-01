@@ -2,9 +2,9 @@
 <html lang="vi" class="h-full">
 <head>
     <script>
-        // Khởi tạo Theme & Background ngay từ đầu
+        // Inline Theme Initializer chuẩn Skill web v1.1 (đồng bộ hscoder_theme giữa 3 cổng)
         (function() {
-            const savedTheme = localStorage.getItem('ktcn_theme');
+            const savedTheme = localStorage.getItem('hscoder_theme') || localStorage.getItem('ktcn_theme');
             if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
                 document.documentElement.classList.add('dark');
             } else {
@@ -44,61 +44,98 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: auto;
+            text-rendering: optimizeLegibility;
+        }
+        main, main *, footer, footer * { text-shadow: none !important; }
         .font-mono { font-family: 'JetBrains Mono', monospace; }
         ::-webkit-scrollbar { width: 5px; height: 5px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
         .dark ::-webkit-scrollbar-thumb { background: #334155; }
-        .dual-pane-height { height: calc(100vh - 190px); min-height: 520px; }
-            /* Ambient Mesh Gradients - Phong cách Apple / Linear Luminous */
-        .bg-mesh-default {
-            background-color: #f1f5f9;
-            background-image: 
-                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.16) 0px, transparent 55%),
-                radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.16) 0px, transparent 55%),
-                radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.12) 0px, transparent 55%),
-                radial-gradient(at 20% 80%, rgba(244, 63, 94, 0.08) 0px, transparent 50%);
-            background-attachment: fixed;
+        .dual-pane-height { height: calc(100vh - 205px); min-height: 500px; }
+
+        /* Phông nền 2 lớp cố định chuẩn Skill /web v1.2.2 — Sáng trong, chữ rõ nét, không độ bóng */
+        .bg-stage {
+            position: fixed; inset: 0; z-index: -2;
+            background: url('../bg_cyber_port.jpg') center/cover no-repeat;
         }
-        .dark .bg-mesh-default {
-            background-color: #0b0f19;
-            background-image: 
-                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.18) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.12) 0px, transparent 50%),
-                radial-gradient(at 50% 0%, rgba(56, 189, 248, 0.12) 0px, transparent 50%);
-            background-attachment: fixed;
+        .bg-veil { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+        html:not(.dark) body { background-color: #e6ecf2; color: #111827; }
+        html:not(.dark) .bg-stage { filter: blur(1.5px) saturate(0.85) brightness(0.98); transform: scale(1.015); }
+        html:not(.dark) .bg-veil {
+            background: linear-gradient(90deg,
+                rgba(226, 232, 240, 0.48) 0%,
+                rgba(235, 240, 246, 0.86) 12%,
+                rgba(239, 243, 248, 0.90) 50%,
+                rgba(235, 240, 246, 0.86) 88%,
+                rgba(226, 232, 240, 0.48) 100%);
+        }
+        html.dark body { background-color: #0f172a; color: #d6e0ec; }
+        html.dark .bg-stage { filter: blur(1.5px) brightness(0.78); transform: scale(1.01); }
+        html.dark .bg-veil {
+            background: linear-gradient(90deg,
+                rgba(10, 16, 30, 0.78) 0%,
+                rgba(13, 20, 36, 0.90) 10%,
+                rgba(15, 23, 42, 0.91) 50%,
+                rgba(13, 20, 36, 0.90) 90%,
+                rgba(10, 16, 30, 0.78) 100%);
         }
 
-        /* Phông nền Cảng Biển Thông Minh 4.0 - Trong suốt cao cấp chuẩn Glassmorphism */
-        .bg-custom-port {
-            background: linear-gradient(to bottom, rgba(241, 245, 249, 0.60), rgba(248, 250, 252, 0.78)), url('./bg_cyber_port.jpg') center/cover no-repeat fixed;
+        /* Ô nhập liệu phẳng dịu mắt (không trắng gắt, không đổ bóng nhòe) */
+        .float-input {
+            background: rgba(241, 245, 249, 0.94);
+            border: 1px solid rgba(148, 163, 184, 0.42);
+            box-shadow: none !important;
         }
-        .dark .bg-custom-port {
-            background: linear-gradient(to bottom, rgba(11, 15, 25, 0.85), rgba(11, 15, 25, 0.92)), url('./bg_cyber_port.jpg') center/cover no-repeat fixed;
+        html.dark .float-input {
+            background: rgba(22, 31, 48, 0.92);
+            border-color: rgba(148, 163, 184, 0.22);
+            box-shadow: none !important;
+        }
+        .float-input:focus {
+            outline: 2px solid rgba(95, 63, 192, 0.24);
+            outline-offset: 0;
+            background: #f6f8fb;
+            border-color: #5f3fc0;
+            box-shadow: none !important;
+        }
+        html.dark .float-input:focus {
+            background: rgba(26, 36, 54, 0.96);
+            box-shadow: none !important;
         }
 
-        /* Phông nền Sapphire Lục Giác */
-        .bg-custom-sapphire {
-            background: linear-gradient(to bottom, rgba(241, 245, 249, 0.62), rgba(248, 250, 252, 0.80)), url('./chem_abstract_bg.jpg') center/cover no-repeat fixed;
+        /* Bề mặt KHÔNG VIỀN KHUNG (True Frameless — không hộp trắng, không border bao ngoài) */
+        .float-surface {
+            background: transparent;
+            border: none;
+            box-shadow: none;
         }
-        .dark .bg-custom-sapphire {
-            background: linear-gradient(to bottom, rgba(11, 15, 25, 0.88), rgba(11, 15, 25, 0.94)), url('./chem_abstract_bg.jpg') center/cover no-repeat fixed;
+        /* Thẻ phụ phẳng dịu mắt (không chói trắng #fff, không bóng mờ) */
+        .matte-card {
+            background: rgba(241, 245, 249, 0.92);
+            border-bottom: 1px solid rgba(100, 116, 139, 0.22);
+            box-shadow: none !important;
         }
-
-        /* Phông nền Vi Mạch Công Nghệ */
-        .bg-custom-nexus {
-            background: linear-gradient(to bottom, rgba(241, 245, 249, 0.62), rgba(248, 250, 252, 0.80)), url('./chem_hero_bg.jpg') center/cover no-repeat fixed;
+        html.dark .matte-card {
+            background: rgba(22, 31, 48, 0.90);
+            border-bottom-color: rgba(148, 163, 184, 0.18);
+            box-shadow: none !important;
         }
-        .dark .bg-custom-nexus {
-            background: linear-gradient(to bottom, rgba(11, 15, 25, 0.88), rgba(11, 15, 25, 0.94)), url('./chem_hero_bg.jpg') center/cover no-repeat fixed;
-        }
+        html:not(.dark) main h1, html:not(.dark) main h2, html:not(.dark) main h3, html:not(.dark) main h4, html:not(.dark) main strong { color: #111827; }
+        html:not(.dark) main p, html:not(.dark) main td, html:not(.dark) main li { color: #1f2937; }
+        html.dark main h1, html.dark main h2, html.dark main h3, html.dark main h4, html.dark main strong { color: #d6e0ec; }
+        html.dark main p, html.dark main td, html.dark main li { color: #bcc8d8; }
     </style>
     <link rel="stylesheet" href="../portal-tabs.css">
 </head>
-<body id="app-body" class="has-portal-rail bg-custom-port text-slate-800 dark:text-slate-100 min-h-screen flex flex-col antialiased transition-colors duration-200" style="--portal-max:1380px">
+<body id="app-body" class="has-portal-rail text-slate-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200" style="--portal-max:1380px">
+    <div class="bg-stage" aria-hidden="true"></div>
+    <div class="bg-veil" aria-hidden="true"></div>
     <!-- Thanh chuyển cổng dùng chung 4 web -->
-    <nav class="portal-bar" style="--portal-max:1380px" aria-label="Chuyển cổng tra cứu"><div class="portal-inner"><a class="portal-tab pt-hs" href="../" title="Cổng Tra Cứu &amp; Đề Xuất Mã HS Code AI"><span class="pt-ico">🔍</span><span class="pt-full">HS Code AI</span><span class="pt-short">HS Code AI</span><span class="pt-now">ĐANG MỞ</span></a><a class="portal-tab pt-hc" href="../hoa-chat/" title="Cổng Nghiệp Vụ Hóa Chất 2026 &amp; Quét MSDS"><span class="pt-ico">🧪</span><span class="pt-full">Hóa Chất &amp; MSDS</span><span class="pt-short">Hóa Chất</span><span class="pt-now">ĐANG MỞ</span></a><a class="portal-tab pt-kt" href="../chuyen-nganh/" aria-current="page" title="Cổng Tra Cứu Kiểm Tra Chuyên Ngành 2026 (Nghị định 37/2026/NĐ-CP)"><span class="pt-ico">⚖️</span><span class="pt-full">KTCN 4 Bộ 2026</span><span class="pt-short">KTCN</span><span class="pt-now">ĐANG MỞ</span></a><a class="portal-tab pt-pl" href="../law_inbox/" title="Cổng Tra Cứu Pháp Luật Hải Quan"><span class="pt-ico">📜</span><span class="pt-full">Pháp luật HQ</span><span class="pt-short">Pháp luật</span><span class="pt-now">ĐANG MỞ</span></a></div></nav>
+    <nav class="portal-bar" style="--portal-max:1380px" aria-label="Chuyển cổng tra cứu"><div class="portal-inner"><a class="portal-tab pt-hs" href="../" title="Cổng Tra Cứu &amp; Đề Xuất Mã HS Code AI"><span class="pt-ico">🔍</span><span class="pt-full">HS Code AI</span><span class="pt-short">HS Code AI</span><span class="pt-now">ĐANG MỞ</span></a><a class="portal-tab pt-hc" href="../hoa-chat/" title="Cổng Nghiệp Vụ Hóa Chất 2026 &amp; Quét MSDS"><span class="pt-ico">🧪</span><span class="pt-full">Hóa Chất &amp; MSDS</span><span class="pt-short">Hóa Chất</span><span class="pt-now">ĐANG MỞ</span></a><a class="portal-tab pt-kt" href="../chuyen-nganh/" aria-current="page" title="Cổng Tra Cứu Kiểm Tra Chuyên Ngành 2026 (Nghị định 37/2026/NĐ-CP)"><span class="pt-ico">⚖️</span><span class="pt-full">KTCN 7 Bộ 2026</span><span class="pt-short">KTCN</span><span class="pt-now">ĐANG MỞ</span></a><a class="portal-tab pt-pl" href="../law_inbox/" title="Cổng Tra Cứu Pháp Luật Hải Quan"><span class="pt-ico">📜</span><span class="pt-full">Pháp luật HQ</span><span class="pt-short">Pháp luật</span><span class="pt-now">ĐANG MỞ</span></a></div></nav>
     <aside class="portal-rail" style="--rail-top:84px" aria-label="Cổng tra cứu (lề trái)"><a class="portal-block pt-hs" href="../" title="Cổng Tra Cứu &amp; Đề Xuất Mã HS Code AI"><span class="pb-ico">🔍</span><span class="pb-txt"><span class="pb-sub">Mở cổng</span><span class="pb-main">HS Code AI</span></span></a><a class="portal-block pt-hc" href="../hoa-chat/" title="Cổng Nghiệp Vụ Hóa Chất 2026 &amp; Quét MSDS"><span class="pb-ico">🧪</span><span class="pb-txt"><span class="pb-sub">Mở cổng</span><span class="pb-main">Hóa chất</span></span></a><a class="portal-block pt-kt" href="../chuyen-nganh/" aria-current="page" title="Cổng Tra Cứu Kiểm Tra Chuyên Ngành 2026 (Nghị định 37/2026/NĐ-CP)"><span class="pb-ico">⚖️</span><span class="pb-txt"><span class="pb-sub">ĐANG MỞ</span><span class="pb-main">KTCN 2026</span></span></a><a class="portal-block pt-pl" href="../law_inbox/" title="Cổng Tra Cứu Pháp Luật Hải Quan"><span class="pb-ico">📜</span><span class="pb-txt"><span class="pb-sub">Mở cổng</span><span class="pb-main">Pháp luật</span></span></a></aside>
 
 
@@ -118,7 +155,7 @@
                             </span>
                             
                         </div>
-                        <p class="text-[11px] text-purple-200/90 hidden sm:block">
+                        <p class="text-xs text-purple-200/95 hidden sm:block">
                             Cổng Tra Cứu Kiểm Tra Chuyên Ngành 7 Bộ Quản Lý (Nghị định 37/2026/NĐ-CP)
                         </p>
                     </div>
@@ -177,7 +214,7 @@
                 <input 
                     type="text" 
                     id="search-input" 
-                    class="w-full pl-7 pr-12 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 text-xs font-medium shadow-xs focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/20 transition"
+                    class="float-input w-full pl-7 pr-12 py-1.5 rounded-lg text-slate-950 dark:text-white placeholder-slate-500 text-[13px] font-medium transition"
                     placeholder="Tìm mã HS, tên hàng..."
                     autofocus
                 >
@@ -193,26 +230,26 @@
 
             <!-- 2. Cụm 5 Nút Lọc Trạng Thái (Thẳng hàng) -->
             <div class="flex items-center gap-1 shrink-0 whitespace-nowrap" id="category-pills">
-                <button onclick="setFilterMode('ALL')" data-mode="ALL" class="pill-mode px-2.5 py-1.5 rounded-lg font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-xs text-xs transition">
+                <button onclick="setFilterMode('ALL')" data-mode="ALL" class="pill-mode px-2.5 py-1.5 rounded-lg font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-xs text-[13px] transition">
                     Tất Cả (1149)
                 </button>
-                <button onclick="setFilterMode('RISK_HIGH')" data-mode="RISK_HIGH" class="pill-mode px-2.5 py-1.5 rounded-lg font-semibold text-rose-700 dark:text-rose-400 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 shadow-xs text-xs transition">
+                <button onclick="setFilterMode('RISK_HIGH')" data-mode="RISK_HIGH" class="pill-mode px-2.5 py-1.5 rounded-lg font-semibold text-rose-700 dark:text-rose-400 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 shadow-xs text-[13px] transition">
                     <i class="fa-solid fa-shield-halved mr-1 text-rose-600 text-[11px]"></i>Rủi Ro Cao (242)
                 </button>
-                <button onclick="setFilterMode('RISK_MEDIUM')" data-mode="RISK_MEDIUM" class="pill-mode px-2.5 py-1.5 rounded-lg font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 shadow-xs text-xs transition">
+                <button onclick="setFilterMode('RISK_MEDIUM')" data-mode="RISK_MEDIUM" class="pill-mode px-2.5 py-1.5 rounded-lg font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 shadow-xs text-[13px] transition">
                     <i class="fa-solid fa-circle-check mr-1 text-emerald-600 text-[11px]"></i>Thông Quan Ngay (846)
                 </button>
-                <button onclick="setFilterMode('MEPS')" data-mode="MEPS" class="pill-mode px-2.5 py-1.5 rounded-lg font-semibold text-purple-700 dark:text-purple-300 bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800 shadow-xs text-xs transition">
+                <button onclick="setFilterMode('MEPS')" data-mode="MEPS" class="pill-mode px-2.5 py-1.5 rounded-lg font-semibold text-purple-700 dark:text-purple-300 bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800 shadow-xs text-[13px] transition">
                     <i class="fa-solid fa-bolt mr-1 text-purple-500 text-[11px]"></i>Dán Nhãn NL (20)
                 </button>
-                <button onclick="setFilterMode('MAY_CU')" data-mode="MAY_CU" class="pill-mode px-2.5 py-1.5 rounded-lg font-semibold text-amber-700 dark:text-amber-300 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 shadow-xs text-xs transition">
+                <button onclick="setFilterMode('MAY_CU')" data-mode="MAY_CU" class="pill-mode px-2.5 py-1.5 rounded-lg font-semibold text-amber-700 dark:text-amber-300 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 shadow-xs text-[13px] transition">
                     <i class="fa-solid fa-gear mr-1 text-amber-500 text-[11px]"></i>Máy Cũ (41)
                 </button>
             </div>
 
             <!-- 3. Dropdown Chọn Bộ Quản Lý Tinh Gọn (Nền trắng riêng biệt, bo góc đổ bóng nhẹ) -->
             <div class="relative shrink-0">
-                <select id="select-ministry" onchange="onMinistryChange(this.value)" class="appearance-none pl-2.5 pr-6 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-slate-500 shadow-xs cursor-pointer focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                <select id="select-ministry" onchange="onMinistryChange(this.value)" class="float-input appearance-none pl-2.5 pr-7 py-1.5 rounded-lg text-[13px] font-semibold text-slate-900 dark:text-slate-100 cursor-pointer transition">
                     <option value="ALL">🏛️ Tất Cả 7 Bộ Quản Lý (1149)</option>
                     <option value="Bộ Nông nghiệp và Môi trường">🏛️ Bộ NN & Môi trường (458)</option>
                     <option value="Bộ Khoa học và Công nghệ">🏛️ Bộ Khoa học & CN (409)</option>
@@ -231,41 +268,41 @@
         <!-- ======================================================== -->
         <!-- GIAO DIỆN CHÍNH: 2 CỘT CHUYÊN NGHIỆP (DUAL-PANE OPS) -->
         <!-- ======================================================== -->
-        <div id="layout-dual-view" class="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
-            <!-- CỘT TRÁI (40%): DANH SÁCH MẶT HÀNG -->
-            <div class="lg:col-span-5 bg-white/95 dark:bg-slate-900/95 rounded-2xl border border-white/80 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none p-3.5 flex flex-col dual-pane-height relative">
-                <!-- Header Cột Trái: Banner Đồ Họa Tinh Gọn Hiện Đại -->
-                <div class="relative overflow-hidden rounded-lg bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-600 text-white px-3 py-1.5 mb-1.5 shadow-sm shrink-0 flex items-center justify-between">
+        <div id="layout-dual-view" class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1">
+            <!-- CỘT TRÁI (40%): DANH SÁCH MẶT HÀNG (KHÔNG VIỀN KHUNG) -->
+            <div class="lg:col-span-5 float-surface py-1 flex flex-col dual-pane-height relative">
+                <!-- Header Cột Trái: Banner Đồ Họa Tinh Gọn Đồng Bộ Tông Tím Chàm Cổng KTCN -->
+                <div class="relative overflow-hidden rounded-lg text-white px-3 py-1.5 mb-2 shadow-sm shrink-0 flex items-center justify-between" style="background: linear-gradient(135deg, #2b1565 0%, #5f3fc0 100%);">
                     <div class="flex items-center space-x-2">
-                        <span class="text-sm">🏛️</span>
+                        <span class="text-sm">⚖️</span>
                         <div>
-                            <span class="text-xs font-black tracking-tight text-white drop-shadow-xs">DANH MỤC PHÁP QUY KTCN 2026</span>
-                            <span class="text-[10px] text-blue-100 font-medium ml-1.5 hidden sm:inline">• NĐ 37/2026</span>
+                            <span class="text-[13px] font-black tracking-tight text-white drop-shadow-xs">DANH MỤC PHÁP QUY KTCN 2026</span>
+                            <span class="text-xs text-purple-200 font-medium ml-1.5 hidden sm:inline">• 7 Bộ • NĐ 37/2026</span>
                         </div>
                     </div>
-                    <div class="px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-[10px] font-black border border-white/30 text-white shrink-0">
+                    <div class="px-2 py-0.5 rounded-full bg-white/20 text-xs font-black border border-white/30 text-white shrink-0">
                         <span id="dual-list-stat-count">0</span> dòng
                     </div>
                 </div>
 
                 <!-- Thanh phụ đếm và phím tắt -->
-                <div class="flex items-center justify-between px-2 pb-1.5 border-b border-slate-100 dark:border-slate-800/80 text-xs shrink-0">
-                    <span class="font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[11px]">
-                        Danh Sách Hàng Hóa (<span id="dual-list-count" class="text-indigo-600 dark:text-indigo-400 font-extrabold">0</span>)
+                <div class="flex items-center justify-between px-1 pb-1.5 border-b border-slate-400/35 dark:border-slate-700/60 text-xs shrink-0">
+                    <span class="font-extrabold text-slate-800 dark:text-slate-200 uppercase tracking-wider text-xs">
+                        Danh Sách Hàng Hóa (<span id="dual-list-count" class="text-indigo-700 dark:text-indigo-300 font-black">0</span>)
                     </span>
-                    <span class="text-xs text-slate-400 font-medium hidden sm:inline">
-                        Dùng phím <kbd class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-[10px]">↑</kbd> <kbd class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-[10px]">↓</kbd> để duyệt
+                    <span class="text-xs text-slate-700 dark:text-slate-300 font-semibold hidden sm:inline">
+                        Dùng phím <kbd class="px-1 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-[10px]">↑</kbd> <kbd class="px-1 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-[10px]">↓</kbd> để duyệt
                     </span>
                 </div>
 
                 <!-- Danh sách cuộn -->
-                <div id="dual-list-container" class="overflow-y-auto flex-1 space-y-1.5 pr-1.5 pt-2">
+                <div id="dual-list-container" class="overflow-y-auto flex-1 space-y-1 pr-1.5 pt-1.5">
                     <!-- Dynamic List Item -->
                 </div>
             </div>
 
-            <!-- CỘT PHẢI (60%): HỒ SƠ THẨM ĐỊNH CHUYÊN SÂU -->
-            <div class="lg:col-span-7 bg-white/95 dark:bg-slate-900/95 rounded-2xl border border-white/80 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none p-5 sm:p-6 flex flex-col justify-between dual-pane-height overflow-y-auto relative" id="dual-detail-pane">
+            <!-- CỘT PHẢI (60%): HỒ SƠ THẨM ĐỊNH CHUYÊN SÂU (KHÔNG VIỀN KHUNG, CHỈ NGĂN CÁCH MẢNH) -->
+            <div class="lg:col-span-7 float-surface py-1 lg:pl-5 lg:border-l lg:border-slate-400/35 dark:lg:border-slate-700/60 flex flex-col justify-between dual-pane-height overflow-y-auto relative" id="dual-detail-pane">
                 <!-- SVG Watermark Dấu Bản Quyền Hải Quan Số -->
                 <div class="absolute right-4 bottom-4 w-64 h-64 opacity-[0.035] dark:opacity-[0.05] pointer-events-none select-none z-0">
                     <svg viewBox="0 0 200 200" fill="currentColor" class="w-full h-full text-indigo-900 dark:text-white">
@@ -284,11 +321,11 @@
         </div>
 
         <!-- GIAO DIỆN PHỤ 2: BẢNG TOÀN CẢNH (KHI NGƯỜI DÙNG MUỐN ĐỔI) -->
-        <div id="layout-table-view" class="bg-white/95 dark:bg-slate-900/95 rounded-2xl border border-white/80 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none overflow-hidden hidden">
+        <div id="layout-table-view" class="float-surface rounded-2xl overflow-hidden hidden">
             <div class="overflow-x-auto">
-                <table class="w-full text-left text-xs">
+                <table class="w-full text-left text-sm">
                     <thead>
-                        <tr class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 font-bold uppercase tracking-wider text-[11px] border-b border-slate-200/80 dark:border-slate-700">
+                        <tr class="bg-slate-200/75 dark:bg-slate-800/70 text-slate-900 dark:text-slate-100 font-extrabold uppercase tracking-wider text-xs border-b-2 border-slate-400/45 dark:border-slate-700">
                             <th class="py-3.5 px-4 w-12 text-center">STT</th>
                             <th class="py-3.5 px-4 w-32">Mã HS</th>
                             <th class="py-3.5 px-4">Tên Hàng Hóa</th>
@@ -309,7 +346,7 @@
         <div id="layout-docs-view" class="hidden"></div>
 
         <!-- EMPTY STATE -->
-        <div id="empty-state" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-12 text-center space-y-3 hidden">
+        <div id="empty-state" class="float-surface rounded-2xl p-12 text-center space-y-3 hidden">
             <div class="w-12 h-12 mx-auto rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">
                 <i class="fa-solid fa-magnifying-glass text-lg"></i>
             </div>
@@ -324,14 +361,15 @@
 
     </main>
 
-    <!-- FOOTER LƯU HÀNH NỘI BỘ (MẪU 1) -->
-    <footer class="mt-auto py-2 px-4 text-center text-xs text-slate-500 dark:text-slate-400 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border-t border-slate-200/60 dark:border-slate-800/80 shrink-0">
-        <div class="max-w-[1380px] mx-auto flex items-center justify-center space-x-2 flex-wrap gap-y-1">
-            <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-black bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 shadow-xs">
-                🔒 LƯU HÀNH NỘI BỘ
+    <!-- FOOTER KHÔNG KHUNG CHUẨN SKILL WEB v1.1 (CHỮ LỚN DỄ ĐỌC) -->
+    <footer class="mt-auto py-3 px-4 text-center border-t border-slate-300/60 dark:border-slate-700/60 shrink-0">
+        <div class="max-w-[1380px] mx-auto flex items-center justify-center gap-2.5 flex-wrap">
+            <span class="text-sm sm:text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">
+                ⚖️ KTCN 2026 • LƯU HÀNH NỘI BỘ
             </span>
-            <span class="font-medium text-[11px] sm:text-xs">
-                Dữ liệu chỉ dùng cho mục đích tham khảo nghiệp vụ, vui lòng đối chiếu văn bản pháp luật hiện hành khi làm thủ tục Hải quan.
+            <span class="hidden sm:inline text-slate-400 dark:text-slate-600">•</span>
+            <span class="text-[13px] sm:text-sm font-semibold text-slate-800 dark:text-slate-300">
+                Dữ liệu tham khảo nghiệp vụ — vui lòng đối chiếu văn bản pháp luật hiện hành khi làm thủ tục Hải quan.
             </span>
         </div>
     </footer>
@@ -356,15 +394,13 @@
         function toggleDarkMode() {
             const html = document.documentElement;
             const isDark = html.classList.toggle('dark');
+            localStorage.setItem('hscoder_theme', isDark ? 'dark' : 'light');
             localStorage.setItem('ktcn_theme', isDark ? 'dark' : 'light');
             showToast(isDark ? '🌙 Đã bật Giao diện Tối' : '☀️ Đã bật Giao diện Sáng');
         }
 
         function initBackground() {
-            const body = document.getElementById('app-body');
-            if (body && !body.classList.contains('bg-custom-port')) {
-                body.classList.add('bg-custom-port');
-            }
+            // Nền 2 lớp .bg-stage + .bg-veil chuẩn Skill web v1.1 tự đồng bộ Sáng/Tối qua CSS
         }
 
         // Helper: bỏ dấu tiếng Việt để tìm kiếm không dấu siêu tốc
@@ -551,19 +587,19 @@
                     riskBadge = '<span class="px-2.5 py-1 rounded text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-300 shrink-0">🟢 Thông Quan Ngay</span>';
                 }
 
-                // Phong cách Glassmorphic cho Light Mode với thanh viền điểm nhấn Luminous Indigo
+                // Phong cách Không viền khung dịu mắt, rõ chữ
                 const activeClass = isSelected 
-                    ? 'bg-gradient-to-r from-indigo-50/95 via-sky-50/40 to-white dark:from-indigo-950/80 dark:to-slate-900 border-indigo-400 dark:border-indigo-600 border-l-[4px] border-l-indigo-600 shadow-sm ring-1 ring-indigo-500/20' 
-                    : 'bg-white/85 dark:bg-slate-800/40 border-slate-200/70 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/80';
+                    ? 'bg-indigo-100/80 dark:bg-indigo-950/65 border-l-[3px] border-l-indigo-600 dark:border-l-indigo-400' 
+                    : 'bg-transparent hover:bg-slate-200/60 dark:hover:bg-slate-800/50 border-b border-slate-300/55 dark:border-slate-700/50';
 
                 return `
-                    <div id="dual-item-${idx}" onclick="selectDualItem(${idx})" class="p-3.5 rounded-xl border ${activeClass} cursor-pointer transition flex items-start justify-between space-x-3">
-                        <div class="space-y-1.5 min-w-0 flex-1">
+                    <div id="dual-item-${idx}" onclick="selectDualItem(${idx})" class="px-3 py-2.5 rounded-lg ${activeClass} cursor-pointer transition flex items-start justify-between space-x-3">
+                        <div class="space-y-1 min-w-0 flex-1">
                             <div class="flex items-center space-x-2">
-                                <span class="font-mono font-extrabold text-sm text-slate-800 dark:text-slate-200">${item.hs}</span>
-                                <span class="text-xs text-slate-400 truncate">• ${item.ministry}</span>
+                                <span class="font-mono font-black text-[15px] text-slate-950 dark:text-white">${item.hs}</span>
+                                <span class="text-[13px] font-semibold text-slate-700 dark:text-slate-300 truncate">• ${item.ministry}</span>
                             </div>
-                            <h4 class="text-sm font-semibold text-slate-900 dark:text-white line-clamp-2 leading-relaxed">
+                            <h4 class="text-[15px] font-bold text-slate-950 dark:text-slate-100 line-clamp-2 leading-snug">
                                 ${item.name}
                             </h4>
                         </div>
@@ -588,10 +624,10 @@
             const data = currentFilteredList;
             document.querySelectorAll('#dual-list-container > div').forEach((el, i) => {
                 if (i === idx) {
-                    el.className = "p-3 rounded-xl border bg-gradient-to-r from-indigo-50/95 via-sky-50/40 to-white dark:from-indigo-950/80 dark:to-slate-900 border-indigo-400 dark:border-indigo-600 border-l-[4px] border-l-indigo-600 shadow-sm ring-1 ring-indigo-500/20 cursor-pointer transition flex items-start justify-between space-x-2";
+                    el.className = "px-3 py-2.5 rounded-lg bg-indigo-100/80 dark:bg-indigo-950/65 border-l-[3px] border-l-indigo-600 dark:border-l-indigo-400 cursor-pointer transition flex items-start justify-between space-x-3";
                     el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
                 } else {
-                    el.className = "p-3 rounded-xl border bg-white/85 dark:bg-slate-800/40 border-slate-200/70 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/80 cursor-pointer transition flex items-start justify-between space-x-2";
+                    el.className = "px-3 py-2.5 rounded-lg bg-transparent hover:bg-slate-200/60 dark:hover:bg-slate-800/50 border-b border-slate-300/55 dark:border-slate-700/50 cursor-pointer transition flex items-start justify-between space-x-3";
                 }
             });
             renderDualDetail(data[idx]);
@@ -623,139 +659,139 @@
                     <div class="rounded-lg bg-gradient-to-r from-slate-900 via-rose-950 to-slate-900 text-white px-3 py-1.5 border border-rose-800/60 shadow-xs flex items-center justify-between">
                         <div class="flex items-center space-x-2">
                             <i class="fa-solid fa-ban text-rose-400 text-xs"></i>
-                            <span class="text-xs font-black uppercase tracking-wider text-rose-300">BỘ KHOA HỌC VÀ CÔNG NGHỆ • TT 63/2026/TT-BKHCN</span>
+                            <span class="text-[13px] font-black uppercase tracking-wider text-rose-300">BỘ KHOA HỌC VÀ CÔNG NGHỆ • TT 63/2026/TT-BKHCN</span>
                         </div>
-                        <span class="px-2 py-0.5 rounded text-[10px] font-black bg-rose-600 text-white">⛔ CẤM NHẬP KHẨU</span>
+                        <span class="px-2.5 py-0.5 rounded text-xs font-black bg-rose-600 text-white">⛔ CẤM NHẬP KHẨU</span>
                     </div>
                 `;
-                digitalStampBadge = `<span class="px-2 py-0.5 rounded-md bg-rose-500/10 border border-rose-500/80 text-rose-700 dark:text-rose-400 text-[11px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-xmark"></i>CẤM NHẬP KHẨU</span>`;
+                digitalStampBadge = `<span class="px-2 py-0.5 rounded-md bg-rose-500/10 border border-rose-500/80 text-rose-700 dark:text-rose-400 text-xs font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-xmark"></i>CẤM NHẬP KHẨU</span>`;
             } else if (regime === 'MAY_CU') {
                 ministryBannerHtml = `
                     <div class="rounded-lg bg-gradient-to-r from-amber-900 via-amber-800 to-amber-950 text-white px-3 py-1.5 border border-amber-600/50 shadow-xs flex items-center justify-between">
                         <div class="flex items-center space-x-2">
                             <i class="fa-solid fa-gear text-amber-300 text-xs"></i>
-                            <span class="text-xs font-black uppercase tracking-wider text-amber-200">BỘ KHOA HỌC VÀ CÔNG NGHỆ • TT 56/2026/TT-BKHCN</span>
+                            <span class="text-[13px] font-black uppercase tracking-wider text-amber-200">BỘ KHOA HỌC VÀ CÔNG NGHỆ • TT 56/2026/TT-BKHCN</span>
                         </div>
-                        <span class="px-2 py-0.5 rounded text-[10px] font-black bg-amber-500 text-amber-950">⚙️ TUỔI MÁY ≤ 10 NĂM</span>
+                        <span class="px-2.5 py-0.5 rounded text-xs font-black bg-amber-500 text-amber-950">⚙️ TUỔI MÁY ≤ 10 NĂM</span>
                     </div>
                 `;
-                digitalStampBadge = `<span class="px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/80 text-amber-800 dark:text-amber-400 text-[11px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-gears"></i>MÁY CŨ ≤ 10 NĂM</span>`;
+                digitalStampBadge = `<span class="px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/80 text-amber-800 dark:text-amber-400 text-xs font-extrabold flex items-center gap-1"><i class="fa-solid fa-gears"></i>MÁY CŨ ≤ 10 NĂM</span>`;
             } else if (regime === 'MEPS') {
                 ministryBannerHtml = `
                     <div class="rounded-lg bg-gradient-to-r from-purple-900 via-indigo-900 to-purple-950 text-white px-3 py-1.5 border border-purple-600/50 shadow-xs flex items-center justify-between">
                         <div class="flex items-center space-x-2">
                             <i class="fa-solid fa-bolt text-purple-300 text-xs"></i>
-                            <span class="text-xs font-black uppercase tracking-wider text-purple-200">BỘ CÔNG THƯƠNG • CHƯƠNG TRÌNH VNEEP MEPS (QĐ 1428/QĐ-BCT)</span>
+                            <span class="text-[13px] font-black uppercase tracking-wider text-purple-200">BỘ CÔNG THƯƠNG • CHƯƠNG TRÌNH VNEEP MEPS (QĐ 1428/QĐ-BCT)</span>
                         </div>
-                        <span class="px-2 py-0.5 rounded text-[10px] font-black bg-purple-500 text-white">⚡ DÁN NHÃN NĂNG LƯỢNG</span>
+                        <span class="px-2.5 py-0.5 rounded text-xs font-black bg-purple-500 text-white">⚡ DÁN NHÃN NĂNG LƯỢNG</span>
                     </div>
                 `;
-                digitalStampBadge = `<span class="px-2 py-0.5 rounded-md bg-purple-500/10 border border-purple-500/80 text-purple-800 dark:text-purple-400 text-[11px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-bolt"></i>DÁN NHÃN NĂNG LƯỢNG</span>`;
+                digitalStampBadge = `<span class="px-2 py-0.5 rounded-md bg-purple-500/10 border border-purple-500/80 text-purple-800 dark:text-purple-400 text-xs font-extrabold flex items-center gap-1"><i class="fa-solid fa-bolt"></i>DÁN NHÃN NĂNG LƯỢNG</span>`;
             } else if (item.ministry && (item.ministry.includes('Khoa học') || item.ministry.includes('BKHCN'))) {
                 ministryBannerHtml = `
                     <div class="rounded-lg bg-gradient-to-r from-blue-700 via-indigo-700 to-sky-800 text-white px-3 py-1.5 border border-blue-400/40 shadow-xs flex items-center justify-between">
                         <div class="flex items-center space-x-2">
                             <i class="fa-solid fa-microscope text-white text-xs"></i>
-                            <span class="text-xs font-black uppercase tracking-wider text-blue-100">BỘ KHOA HỌC VÀ CÔNG NGHỆ • TT 36/2026/TT-BKHCN</span>
+                            <span class="text-[13px] font-black uppercase tracking-wider text-blue-100">BỘ KHOA HỌC VÀ CÔNG NGHỆ • TT 36/2026/TT-BKHCN</span>
                         </div>
-                        <span class="px-2 py-0.5 rounded text-[10px] font-black ${regime === 'RISK_HIGH' ? 'bg-rose-500 text-white' : 'bg-emerald-500 text-white'}">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-black ${regime === 'RISK_HIGH' ? 'bg-rose-500 text-white' : 'bg-emerald-500 text-white'}">
                             ${regime === 'RISK_HIGH' ? '🔴 TIỀN KIỂM (TRƯỚC TQ)' : '🟢 HẬU KIỂM (THÔNG QUAN NGAY)'}
                         </span>
                     </div>
                 `;
                 digitalStampBadge = regime === 'RISK_HIGH'
-                    ? `<span class="px-2 py-0.5 rounded-md bg-rose-500/10 border border-rose-500/80 text-rose-700 dark:text-rose-400 text-[11px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-halved"></i>TRƯỚC THÔNG QUAN</span>`
-                    : `<span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/80 text-emerald-700 dark:text-emerald-400 text-[11px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-check"></i>THÔNG QUAN NGAY</span>`;
+                    ? `<span class="px-2 py-0.5 rounded-md bg-rose-500/10 border border-rose-500/80 text-rose-700 dark:text-rose-400 text-xs font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-halved"></i>TRƯỚC THÔNG QUAN</span>`
+                    : `<span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/80 text-emerald-700 dark:text-emerald-400 text-xs font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-check"></i>THÔNG QUAN NGAY</span>`;
             } else if (item.ministry && item.ministry.includes('Công Thương')) {
                 ministryBannerHtml = `
                     <div class="rounded-lg bg-gradient-to-r from-emerald-800 via-teal-800 to-slate-900 text-white px-3 py-1.5 border border-emerald-400/40 shadow-xs flex items-center justify-between">
                         <div class="flex items-center space-x-2">
                             <i class="fa-solid fa-industry text-white text-xs"></i>
-                            <span class="text-xs font-black uppercase tracking-wider text-emerald-100">BỘ CÔNG THƯƠNG • TT 33/2026/TT-BCT</span>
+                            <span class="text-[13px] font-black uppercase tracking-wider text-emerald-100">BỘ CÔNG THƯƠNG • TT 33/2026/TT-BCT</span>
                         </div>
-                        <span class="px-2 py-0.5 rounded text-[10px] font-black ${regime === 'RISK_HIGH' ? 'bg-rose-500 text-white' : 'bg-emerald-500 text-white'}">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-black ${regime === 'RISK_HIGH' ? 'bg-rose-500 text-white' : 'bg-emerald-500 text-white'}">
                             ${regime === 'RISK_HIGH' ? '🔴 TIỀN KIỂM (TRƯỚC TQ)' : '🟢 HẬU KIỂM (THÔNG QUAN NGAY)'}
                         </span>
                     </div>
                 `;
                 digitalStampBadge = regime === 'RISK_HIGH'
-                    ? `<span class="px-2 py-0.5 rounded-md bg-rose-500/10 border border-rose-500/80 text-rose-700 dark:text-rose-400 text-[11px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-halved"></i>TRƯỚC THÔNG QUAN</span>`
-                    : `<span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/80 text-emerald-700 dark:text-emerald-400 text-[11px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-check"></i>THÔNG QUAN NGAY</span>`;
+                    ? `<span class="px-2 py-0.5 rounded-md bg-rose-500/10 border border-rose-500/80 text-rose-700 dark:text-rose-400 text-xs font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-halved"></i>TRƯỚC THÔNG QUAN</span>`
+                    : `<span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/80 text-emerald-700 dark:text-emerald-400 text-xs font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-check"></i>THÔNG QUAN NGAY</span>`;
             } else if (item.ministry && item.ministry.includes('Xây dựng')) {
                 ministryBannerHtml = `
                     <div class="rounded-lg bg-gradient-to-r from-sky-800 via-cyan-800 to-slate-900 text-white px-3 py-1.5 border border-sky-400/40 shadow-xs flex items-center justify-between">
                         <div class="flex items-center space-x-2">
                             <i class="fa-solid fa-trowel-bricks text-white text-xs"></i>
-                            <span class="text-xs font-black uppercase tracking-wider text-sky-100">BỘ XÂY DỰNG • ${item.doc || "TT 41/2026/TT-BXD"}</span>
+                            <span class="text-[13px] font-black uppercase tracking-wider text-sky-100">BỘ XÂY DỰNG • ${item.doc || "TT 41/2026/TT-BXD"}</span>
                         </div>
-                        <span class="px-2 py-0.5 rounded text-[10px] font-black ${regime === 'RISK_HIGH' ? 'bg-rose-500 text-white' : 'bg-emerald-500 text-white'}">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-black ${regime === 'RISK_HIGH' ? 'bg-rose-500 text-white' : 'bg-emerald-500 text-white'}">
                             ${regime === 'RISK_HIGH' ? '🔴 TIỀN KIỂM (TRƯỚC TQ)' : '🟢 HẬU KIỂM (THÔNG QUAN NGAY)'}
                         </span>
                     </div>
                 `;
                 digitalStampBadge = regime === 'RISK_HIGH'
-                    ? `<span class="px-2 py-0.5 rounded-md bg-rose-500/10 border border-rose-500/80 text-rose-700 dark:text-rose-400 text-[11px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-halved"></i>TRƯỚC THÔNG QUAN</span>`
-                    : `<span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/80 text-emerald-700 dark:text-emerald-400 text-[11px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-check"></i>THÔNG QUAN NGAY</span>`;
+                    ? `<span class="px-2 py-0.5 rounded-md bg-rose-500/10 border border-rose-500/80 text-rose-700 dark:text-rose-400 text-xs font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-halved"></i>TRƯỚC THÔNG QUAN</span>`
+                    : `<span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/80 text-emerald-700 dark:text-emerald-400 text-xs font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-check"></i>THÔNG QUAN NGAY</span>`;
             } else if (item.ministry && item.ministry.includes('Nông nghiệp')) {
                 ministryBannerHtml = `
                     <div class="rounded-lg bg-gradient-to-r from-lime-800 via-emerald-800 to-slate-900 text-white px-3 py-1.5 border border-lime-400/40 shadow-xs flex items-center justify-between">
                         <div class="flex items-center space-x-2">
                             <i class="fa-solid fa-seedling text-lime-300 text-xs"></i>
-                            <span class="text-xs font-black uppercase tracking-wider text-lime-100">BỘ NÔNG NGHIỆP & MÔI TRƯỜNG • TT 27 & 44/2026/TT-BNNMT</span>
+                            <span class="text-[13px] font-black uppercase tracking-wider text-lime-100">BỘ NÔNG NGHIỆP & MÔI TRƯỜNG • TT 27 & 44/2026/TT-BNNMT</span>
                         </div>
-                        <span class="px-2 py-0.5 rounded text-[10px] font-black ${regime === 'RISK_HIGH' ? 'bg-rose-500 text-white' : 'bg-emerald-500 text-white'}">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-black ${regime === 'RISK_HIGH' ? 'bg-rose-500 text-white' : 'bg-emerald-500 text-white'}">
                             ${regime === 'RISK_HIGH' ? '🔴 TIỀN KIỂM (TRƯỚC TQ)' : '🟢 HẬU KIỂM (THÔNG QUAN NGAY)'}
                         </span>
                     </div>
                 `;
                 digitalStampBadge = regime === 'RISK_HIGH'
-                    ? `<span class="px-2 py-0.5 rounded-md bg-rose-500/10 border border-rose-500/80 text-rose-700 dark:text-rose-400 text-[11px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-halved"></i>TRƯỚC THÔNG QUAN</span>`
-                    : `<span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/80 text-emerald-700 dark:text-emerald-400 text-[11px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-check"></i>THÔNG QUAN NGAY</span>`;
+                    ? `<span class="px-2 py-0.5 rounded-md bg-rose-500/10 border border-rose-500/80 text-rose-700 dark:text-rose-400 text-xs font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-halved"></i>TRƯỚC THÔNG QUAN</span>`
+                    : `<span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/80 text-emerald-700 dark:text-emerald-400 text-xs font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-check"></i>THÔNG QUAN NGAY</span>`;
             } else if (item.ministry && item.ministry.includes('Y tế')) {
                 ministryBannerHtml = `
                     <div class="rounded-lg bg-gradient-to-r from-rose-800 via-pink-800 to-slate-900 text-white px-3 py-1.5 border border-rose-400/40 shadow-xs flex items-center justify-between">
                         <div class="flex items-center space-x-2">
                             <i class="fa-solid fa-kit-medical text-rose-200 text-xs"></i>
-                            <span class="text-xs font-black uppercase tracking-wider text-rose-100">BỘ Y TẾ • ${item.doc || 'TT 27 & 28/2026/TT-BYT'}</span>
+                            <span class="text-[13px] font-black uppercase tracking-wider text-rose-100">BỘ Y TẾ • ${item.doc || 'TT 27 & 28/2026/TT-BYT'}</span>
                         </div>
-                        <span class="px-2 py-0.5 rounded text-[10px] font-black ${regime === 'RISK_HIGH' ? 'bg-rose-500 text-white' : 'bg-emerald-500 text-white'}">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-black ${regime === 'RISK_HIGH' ? 'bg-rose-500 text-white' : 'bg-emerald-500 text-white'}">
                             ${regime === 'RISK_HIGH' ? '🔴 TIỀN KIỂM (TRƯỚC TQ)' : '🟢 HẬU KIỂM (THÔNG QUAN NGAY)'}
                         </span>
                     </div>
                 `;
                 digitalStampBadge = regime === 'RISK_HIGH'
-                    ? `<span class="px-2 py-0.5 rounded-md bg-rose-500/10 border border-rose-500/80 text-rose-700 dark:text-rose-400 text-[11px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-halved"></i>TRƯỚC THÔNG QUAN</span>`
-                    : `<span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/80 text-emerald-700 dark:text-emerald-400 text-[11px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-check"></i>THÔNG QUAN NGAY</span>`;
+                    ? `<span class="px-2 py-0.5 rounded-md bg-rose-500/10 border border-rose-500/80 text-rose-700 dark:text-rose-400 text-xs font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-halved"></i>TRƯỚC THÔNG QUAN</span>`
+                    : `<span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/80 text-emerald-700 dark:text-emerald-400 text-xs font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-check"></i>THÔNG QUAN NGAY</span>`;
             } else if (item.ministry && item.ministry.includes('Công an')) {
                 ministryBannerHtml = `
                     <div class="rounded-lg bg-gradient-to-r from-amber-800 via-red-900 to-slate-900 text-white px-3 py-1.5 border border-amber-400/40 shadow-xs flex items-center justify-between">
                         <div class="flex items-center space-x-2">
                             <i class="fa-solid fa-shield-halved text-amber-300 text-xs"></i>
-                            <span class="text-xs font-black uppercase tracking-wider text-amber-100">BỘ CÔNG AN • TT 125/2026/TT-BCA</span>
+                            <span class="text-[13px] font-black uppercase tracking-wider text-amber-100">BỘ CÔNG AN • TT 125/2026/TT-BCA</span>
                         </div>
-                        <span class="px-2 py-0.5 rounded text-[10px] font-black ${regime === 'RISK_HIGH' ? 'bg-rose-500 text-white' : 'bg-emerald-500 text-white'}">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-black ${regime === 'RISK_HIGH' ? 'bg-rose-500 text-white' : 'bg-emerald-500 text-white'}">
                             ${regime === 'RISK_HIGH' ? '🔴 TIỀN KIỂM (TRƯỚC TQ)' : '🟢 HẬU KIỂM (THÔNG QUAN NGAY)'}
                         </span>
                     </div>
                 `;
                 digitalStampBadge = regime === 'RISK_HIGH'
-                    ? `<span class="px-2 py-0.5 rounded-md bg-rose-500/10 border border-rose-500/80 text-rose-700 dark:text-rose-400 text-[11px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-halved"></i>TRƯỚC THÔNG QUAN</span>`
-                    : `<span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/80 text-emerald-700 dark:text-emerald-400 text-[11px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-check"></i>THÔNG QUAN NGAY</span>`;
+                    ? `<span class="px-2 py-0.5 rounded-md bg-rose-500/10 border border-rose-500/80 text-rose-700 dark:text-rose-400 text-xs font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-halved"></i>TRƯỚC THÔNG QUAN</span>`
+                    : `<span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/80 text-emerald-700 dark:text-emerald-400 text-xs font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-check"></i>THÔNG QUAN NGAY</span>`;
             } else {
                 ministryBannerHtml = `
                     <div class="rounded-lg bg-gradient-to-r from-violet-800 via-purple-800 to-slate-900 text-white px-3 py-1.5 border border-violet-400/40 shadow-xs flex items-center justify-between">
                         <div class="flex items-center space-x-2">
                             <i class="fa-solid fa-helmet-safety text-white text-xs"></i>
-                            <span class="text-xs font-black uppercase tracking-wider text-violet-100">BỘ NỘI VỤ • TT 16/2026/TT-BNV</span>
+                            <span class="text-[13px] font-black uppercase tracking-wider text-violet-100">BỘ NỘI VỤ • TT 16/2026/TT-BNV</span>
                         </div>
-                        <span class="px-2 py-0.5 rounded text-[10px] font-black ${regime === 'RISK_HIGH' ? 'bg-rose-500 text-white' : 'bg-emerald-500 text-white'}">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-black ${regime === 'RISK_HIGH' ? 'bg-rose-500 text-white' : 'bg-emerald-500 text-white'}">
                             ${regime === 'RISK_HIGH' ? '🔴 TIỀN KIỂM (TRƯỚC TQ)' : '🟢 HẬU KIỂM (THÔNG QUAN NGAY)'}
                         </span>
                     </div>
                 `;
                 digitalStampBadge = regime === 'RISK_HIGH'
-                    ? `<span class="px-2 py-0.5 rounded-md bg-rose-500/10 border border-rose-500/80 text-rose-700 dark:text-rose-400 text-[11px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-halved"></i>TRƯỚC THÔNG QUAN</span>`
-                    : `<span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/80 text-emerald-700 dark:text-emerald-400 text-[11px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-check"></i>THÔNG QUAN NGAY</span>`;
+                    ? `<span class="px-2 py-0.5 rounded-md bg-rose-500/10 border border-rose-500/80 text-rose-700 dark:text-rose-400 text-xs font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-halved"></i>TRƯỚC THÔNG QUAN</span>`
+                    : `<span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/80 text-emerald-700 dark:text-emerald-400 text-xs font-extrabold flex items-center gap-1"><i class="fa-solid fa-shield-check"></i>THÔNG QUAN NGAY</span>`;
             }
 
             // 2. PHÁN QUYẾT & SƠ ĐỒ LUỒNG HÀNG 1 DÒNG SIÊU GỌN (COMPACT HORIZONTAL WORKFLOW CHIPS)
@@ -771,7 +807,7 @@
                                 <i class="fa-solid fa-ban text-rose-500"></i>
                                 <span>⛔ CẤM NHẬP KHẨU TUYỆT ĐỐI (HÀNG CNTT ĐÃ QUA SỬ DỤNG)</span>
                             </span>
-                            <span class="text-[10px] font-bold text-slate-300 bg-slate-800 px-2 py-0.5 rounded border border-slate-700">
+                            <span class="text-xs font-bold text-slate-200 bg-slate-800 px-2 py-0.5 rounded border border-slate-700">
                                 TT 63/2026/TT-BKHCN
                             </span>
                         </div>
@@ -783,7 +819,7 @@
                 `;
                 riskDetailHtml = `
                     <div class="font-extrabold text-rose-600 text-sm">⛔ CẤM NHẬP KHẨU THƯƠNG MẠI</div>
-                    <div class="text-xs text-slate-500 font-medium">Danh mục CNTT cũ cấm nhập khẩu</div>
+                    <div class="text-[13px] text-slate-700 dark:text-slate-300 font-semibold">Danh mục CNTT cũ cấm nhập khẩu</div>
                 `;
                 procedureDetailHtml = `
                     <div class="text-rose-600 font-semibold mb-0.5">Không được phép nhập khẩu thương mại dưới mọi hình thức.</div>
@@ -797,12 +833,12 @@
                                 <i class="fa-solid fa-gear text-amber-600"></i>
                                 <span>⚙️ QUẢN LÝ ĐIỀU KIỆN MÁY CŨ (TUỔI MÁY ≤ 10 NĂM)</span>
                             </span>
-                            <span class="text-[10px] font-bold text-amber-800 bg-amber-200/80 dark:bg-amber-900/70 px-2 py-0.5 rounded">
+                            <span class="text-xs font-bold text-amber-900 bg-amber-200/80 dark:bg-amber-900/70 px-2 py-0.5 rounded">
                                 TT 56/2026 & QĐ 18/2019
                             </span>
                         </div>
                         <!-- SƠ ĐỒ 1 HÀNG NGANG SIÊU GỌN -->
-                        <div class="flex items-center space-x-1.5 text-xs overflow-x-auto py-0.5">
+                        <div class="flex items-center space-x-1.5 text-[13px] overflow-x-auto py-0.5">
                             <div class="px-2 py-1 rounded-lg bg-white/90 dark:bg-slate-800 border border-amber-200 dark:border-amber-800 font-bold text-amber-900 dark:text-amber-200 shadow-xs flex items-center gap-1 shrink-0">
                                 <span class="w-4 h-4 rounded-full bg-amber-600 text-white flex items-center justify-center text-[10px]">1</span> Xác nhận Năm SX / GĐ
                             </div>
@@ -819,7 +855,7 @@
                 `;
                 riskDetailHtml = `
                     <div class="font-extrabold text-amber-700 text-sm">⚙️ TUỔI THIẾT BỊ ≤ 10 NĂM</div>
-                    <div class="text-xs text-slate-500 font-medium">Theo QĐ 18/2019/QĐ-TTg (Độc lập với NĐ 37)</div>
+                    <div class="text-[13px] text-slate-700 dark:text-slate-300 font-semibold">Theo QĐ 18/2019/QĐ-TTg (Độc lập với NĐ 37)</div>
                 `;
                 procedureDetailHtml = `
                     <div>${item.procedure}</div>
@@ -832,12 +868,12 @@
                                 <i class="fa-solid fa-bolt text-purple-600"></i>
                                 <span>⚡ DÁN NHÃN NĂNG LƯỢNG & HIỆU SUẤT TỐI THIỂU (MEPS)</span>
                             </span>
-                            <span class="text-[10px] font-bold text-purple-800 bg-purple-200/80 dark:bg-purple-900/70 px-2 py-0.5 rounded">
+                            <span class="text-xs font-bold text-purple-900 bg-purple-200/80 dark:bg-purple-900/70 px-2 py-0.5 rounded">
                                 QĐ 1428 & VBHN 49
                             </span>
                         </div>
                         <!-- SƠ ĐỒ 1 HÀNG NGANG SIÊU GỌN -->
-                        <div class="flex items-center space-x-1.5 text-xs overflow-x-auto py-0.5">
+                        <div class="flex items-center space-x-1.5 text-[13px] overflow-x-auto py-0.5">
                             <div class="px-2 py-1 rounded-lg bg-white/90 dark:bg-slate-800 border border-purple-200 dark:border-purple-800 font-bold text-purple-900 dark:text-purple-200 shadow-xs flex items-center gap-1 shrink-0">
                                 <span class="w-4 h-4 rounded-full bg-purple-600 text-white flex items-center justify-center text-[10px]">1</span> ĐK Thử MEPS
                             </div>
@@ -858,7 +894,7 @@
                 `;
                 riskDetailHtml = `
                     <div class="font-extrabold text-purple-700 text-sm">⚡ HIỆU SUẤT TỐI THIỂU (MEPS)</div>
-                    <div class="text-xs text-slate-500 font-medium">Bắt buộc thử nghiệm MEPS để thông quan</div>
+                    <div class="text-[13px] text-slate-700 dark:text-slate-300 font-semibold">Bắt buộc thử nghiệm MEPS để thông quan</div>
                 `;
                 procedureDetailHtml = `
                     <div>${item.procedure}</div>
@@ -871,12 +907,12 @@
                                 <i class="fa-solid fa-shield-halved text-rose-600"></i>
                                 <span>🔴 RỦI RO CAO — KIỂM TRA CHẤT LƯỢNG TRƯỚC THÔNG QUAN</span>
                             </span>
-                            <span class="text-[10px] font-bold text-rose-700 bg-rose-200/80 dark:bg-rose-900/70 px-2 py-0.5 rounded">
+                            <span class="text-xs font-bold text-rose-800 bg-rose-200/80 dark:bg-rose-900/70 px-2 py-0.5 rounded">
                                 Điều 83 NĐ 37/2026/NĐ-CP
                             </span>
                         </div>
                         <!-- SƠ ĐỒ 1 HÀNG NGANG SIÊU GỌN -->
-                        <div class="flex items-center space-x-1.5 text-xs overflow-x-auto py-0.5">
+                        <div class="flex items-center space-x-1.5 text-[13px] overflow-x-auto py-0.5">
                             <div class="px-2 py-1 rounded-lg bg-white/90 dark:bg-slate-800 border border-rose-200 dark:border-rose-800 font-bold text-rose-800 dark:text-rose-300 shadow-xs flex items-center gap-1 shrink-0">
                                 <span class="w-4 h-4 rounded-full bg-rose-600 text-white flex items-center justify-center text-[10px]">1</span> ĐK Mẫu 1 (HQ)
                             </div>
@@ -897,7 +933,7 @@
                 `;
                 riskDetailHtml = `
                     <div class="font-extrabold text-rose-600 text-sm">🔴 RỦI RO CAO (PHỤ LỤC I)</div>
-                    <div class="text-xs text-slate-500 font-medium">Bắt buộc KTCL đạt mới được thông quan</div>
+                    <div class="text-[13px] text-slate-700 dark:text-slate-300 font-semibold">Bắt buộc KTCL đạt mới được thông quan</div>
                 `;
                 procedureDetailHtml = `
                     <div>${item.procedure}</div>
@@ -910,12 +946,12 @@
                                 <i class="fa-solid fa-circle-check text-emerald-600"></i>
                                 <span>🟢 RỦI RO TRUNG BÌNH — THÔNG QUAN NGAY TẠI CỬA KHẨU (HẬU KIỂM)</span>
                             </span>
-                            <span class="text-[10px] font-bold text-emerald-800 bg-emerald-200/80 dark:bg-emerald-900/70 px-2 py-0.5 rounded">
+                            <span class="text-xs font-bold text-emerald-900 bg-emerald-200/80 dark:bg-emerald-900/70 px-2 py-0.5 rounded">
                                 K1 Điều 82 NĐ 37/2026/NĐ-CP
                             </span>
                         </div>
                         <!-- SƠ ĐỒ 1 HÀNG NGANG SIÊU GỌN -->
-                        <div class="flex items-center space-x-1.5 text-xs overflow-x-auto py-0.5">
+                        <div class="flex items-center space-x-1.5 text-[13px] overflow-x-auto py-0.5">
                             <div class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold shadow-xs flex items-center gap-1 shrink-0">
                                 <span class="w-4 h-4 rounded-full bg-white text-emerald-700 flex items-center justify-center text-[10px]">1</span> 🟢 HQ THÔNG QUAN NGAY (Không KTCL khi nhập)
                             </div>
@@ -932,7 +968,7 @@
                 `;
                 riskDetailHtml = `
                     <div class="font-extrabold text-emerald-600 text-sm">🟢 RỦI RO TRUNG BÌNH (PHỤ LỤC II)</div>
-                    <div class="text-xs text-slate-500 font-medium">Hải quan thông quan ngay, công bố trước khi bán</div>
+                    <div class="text-[13px] text-slate-700 dark:text-slate-300 font-semibold">Hải quan thông quan ngay, công bố trước khi bán</div>
                 `;
                 procedureDetailHtml = `
                     <div>${item.procedure}</div>
@@ -948,7 +984,7 @@
                     <div class="border-b border-slate-200/80 dark:border-slate-800 pb-2 space-y-1">
                         <div class="flex items-center justify-between flex-wrap gap-1.5">
                             <div class="flex items-center space-x-1.5 flex-wrap">
-                                <span class="font-mono font-black text-base sm:text-lg text-slate-900 dark:text-white bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 rounded-lg border border-slate-300 dark:border-slate-700 shadow-xs">
+                                <span class="font-mono font-black text-lg sm:text-xl text-slate-950 dark:text-white bg-slate-200/80 dark:bg-slate-800 px-2.5 py-0.5 rounded-lg border border-slate-300 dark:border-slate-700 shadow-xs">
                                     ${item.hs}
                                 </span>
                                 <button onclick="copyHS('${item.hs}')" class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold text-xs transition shadow-xs" title="Sao chép mã HS">
@@ -960,7 +996,7 @@
                                 STT #${item.stt}
                             </span>
                         </div>
-                        <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug line-clamp-2">
+                        <h2 class="text-base sm:text-lg font-extrabold text-slate-950 dark:text-white leading-snug">
                             ${item.name}
                         </h2>
                     </div>
@@ -970,40 +1006,40 @@
                         ${verdictBanner}
                     </div>
 
-                    <!-- 4. 3 Thẻ Trọng Tâm Nghiệp Vụ - Bố Cục 2 Cột Song Song Tiết Kiệm Chiều Cao -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                        <!-- Card 1. Bộ quản lý & Văn bản căn cứ -->
-                        <div class="p-2.5 rounded-xl bg-gradient-to-br from-white/95 to-slate-50/80 dark:from-slate-800/60 dark:to-slate-900/60 border border-slate-200/80 dark:border-slate-700/80 shadow-xs space-y-0.5">
-                            <div class="font-bold text-slate-400 uppercase tracking-wider text-[10px] flex items-center gap-1">
-                                <i class="fa-solid fa-building-columns text-indigo-500"></i> 1. Bộ Quản Lý & Văn Bản:
+                    <!-- 4. 3 Mục Trọng Tâm Nghiệp Vụ — KHÔNG VIỀN KHUNG, CHỮ MỰC ĐẬM RÕ NÉT -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-3 text-xs pt-1">
+                        <!-- Mục 1. Bộ quản lý & Văn bản căn cứ -->
+                        <div class="pb-2.5 border-b border-slate-400/35 dark:border-slate-700/60 space-y-1">
+                            <div class="font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-xs flex items-center gap-1.5">
+                                <i class="fa-solid fa-building-columns text-indigo-700 dark:text-indigo-400"></i> 1. Bộ Quản Lý & Văn Bản
                             </div>
-                            <div class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">
+                            <div class="font-extrabold text-slate-950 dark:text-white text-[15px]">
                                 🏛️ ${item.ministry}
                             </div>
-                            <div class="text-slate-600 dark:text-slate-300 font-medium text-[11px] sm:text-xs">
+                            <div class="text-slate-800 dark:text-slate-200 font-semibold text-sm">
                                 📜 ${item.doc}
                             </div>
                         </div>
 
-                        <!-- Card 2. Mức độ rủi ro & Phụ lục & QCVN -->
-                        <div class="p-2.5 rounded-xl bg-gradient-to-br from-white/95 to-slate-50/80 dark:from-slate-800/60 dark:to-slate-900/60 border border-slate-200/80 dark:border-slate-700/80 shadow-xs space-y-0.5">
-                            <div class="font-bold text-slate-400 uppercase tracking-wider text-[10px] flex items-center gap-1">
-                                <i class="fa-solid fa-scale-balanced text-amber-500"></i> 2. Mức Độ Rủi Ro & Phụ Lục:
+                        <!-- Mục 2. Mức độ rủi ro & Phụ lục & QCVN -->
+                        <div class="pb-2.5 border-b border-slate-400/35 dark:border-slate-700/60 space-y-1">
+                            <div class="font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-xs flex items-center gap-1.5">
+                                <i class="fa-solid fa-scale-balanced text-amber-600 dark:text-amber-400"></i> 2. Mức Độ Rủi Ro & Phụ Lục
                             </div>
                             <div>
                                 ${riskDetailHtml}
                             </div>
-                            <div class="text-blue-600 dark:text-blue-400 font-mono font-semibold text-[11px]">
+                            <div class="text-indigo-900 dark:text-sky-300 font-mono font-bold text-[13px]">
                                 📐 ${item.standard || 'Chưa quy định QCVN'}
                             </div>
                         </div>
 
-                        <!-- Card 3. Thủ tục chuyên ngành bắt buộc (Full width) -->
-                        <div class="sm:col-span-2 p-2.5 rounded-xl bg-gradient-to-br from-white/95 to-slate-50/80 dark:from-slate-800/60 dark:to-slate-900/60 border border-slate-200/80 dark:border-slate-700/80 shadow-xs space-y-0.5">
-                            <div class="font-bold text-slate-400 uppercase tracking-wider text-[10px] flex items-center gap-1">
-                                <i class="fa-solid fa-list-check text-emerald-500"></i> 3. Thủ Tục Chuyên Ngành Bắt Buộc:
+                        <!-- Mục 3. Thủ tục chuyên ngành bắt buộc (Full width) -->
+                        <div class="sm:col-span-2 pt-0.5 space-y-1">
+                            <div class="font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-xs flex items-center gap-1.5">
+                                <i class="fa-solid fa-list-check text-emerald-700 dark:text-emerald-400"></i> 3. Thủ Tục Chuyên Ngành Bắt Buộc
                             </div>
-                            <div class="text-slate-700 dark:text-slate-300 leading-relaxed text-xs">
+                            <div class="text-slate-950 dark:text-slate-100 leading-relaxed text-[15px] font-semibold">
                                 ${procedureDetailHtml}
                             </div>
                         </div>
@@ -1011,12 +1047,12 @@
                 </div>
 
                 <!-- Footer Box: Lưu Ý Nghiệp Vụ Khai Hải Quan -->
-                <div class="pt-2 mt-2 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between flex-wrap gap-2 text-xs text-slate-500 relative z-10 shrink-0">
-                    <span class="flex items-center text-[11px] text-slate-500 dark:text-slate-400">
-                        <i class="fa-solid fa-circle-info mr-1 text-indigo-500"></i>
+                <div class="pt-2.5 mt-3 border-t border-slate-400/35 dark:border-slate-700/60 flex items-center justify-between flex-wrap gap-2 text-xs relative z-10 shrink-0">
+                    <span class="flex items-center text-[13px] font-semibold text-slate-800 dark:text-slate-300">
+                        <i class="fa-solid fa-circle-info mr-1.5 text-indigo-700 dark:text-indigo-400"></i>
                         Miễn KTCL với hàng Gia công, SXXK (K1 Đ86 NĐ 37)
                     </span>
-                    <button onclick="copyCurrentDeclaration()" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950 dark:hover:bg-indigo-900 text-indigo-700 dark:text-indigo-300 font-bold transition text-xs flex items-center space-x-1 shadow-xs">
+                    <button onclick="copyCurrentDeclaration()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition text-xs flex items-center space-x-1.5 shadow-xs">
                         <i class="fa-solid fa-clipboard-check"></i>
                         <span>Copy Khai Hải Quan</span>
                     </button>
@@ -1051,7 +1087,7 @@
                 }
 
                 return `
-                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-subtle p-5 space-y-3">
+                    <div class="matte-card rounded-xl p-4 space-y-2.5">
                         <div class="flex items-start justify-between flex-wrap gap-2">
                             <div>
                                 <span class="font-mono font-bold text-xs bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded border border-slate-300 dark:border-slate-700">${item.hs}</span>
@@ -1059,17 +1095,17 @@
                             </div>
                             ${badgeHtml}
                         </div>
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs bg-slate-50 dark:bg-slate-800/40 p-3 rounded-xl">
-                            <div><strong class="text-slate-400">Bộ & VB:</strong><br><span class="font-bold">${item.ministry}</span><br>${item.doc}</div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm pt-2 border-t border-slate-300/60 dark:border-slate-700/60">
+                            <div><strong class="text-slate-700 dark:text-slate-300 uppercase text-xs">Bộ &amp; VB:</strong><br><span class="font-extrabold text-slate-950 dark:text-white">${item.ministry}</span><br><span class="font-semibold text-slate-800 dark:text-slate-200">${item.doc}</span></div>
                             <div>
-                                <strong class="text-slate-400 text-[11px] uppercase tracking-wide">Phân loại & Tiêu chuẩn:</strong><br>
+                                <strong class="text-slate-700 dark:text-slate-300 text-xs uppercase tracking-wide">Phân loại &amp; Tiêu chuẩn:</strong><br>
                                 <div class="mt-0.5">
                                     ${riskTextHtml}
-                                    <span class="text-slate-500 font-medium ml-1">(${item.appendix || 'Chuyên ngành'})</span>
+                                    <span class="text-slate-700 dark:text-slate-300 font-semibold ml-1">(${item.appendix || 'Chuyên ngành'})</span>
                                 </div>
-                                <div class="font-mono text-blue-600 dark:text-blue-400 mt-1 text-[11px] font-semibold">${item.standard || 'Chưa có QCVN'}</div>
+                                <div class="font-mono text-indigo-900 dark:text-sky-300 mt-1 text-[13px] font-bold">${item.standard || 'Chưa có QCVN'}</div>
                             </div>
-                            <div><strong class="text-slate-400">Thủ tục:</strong><br>${item.procedure}</div>
+                            <div><strong class="text-slate-700 dark:text-slate-300 uppercase text-xs">Thủ tục:</strong><br><span class="font-semibold text-slate-950 dark:text-slate-100 leading-relaxed">${item.procedure}</span></div>
                         </div>
                     </div>
                 `;
@@ -1093,30 +1129,30 @@
 
                 if (regime === 'PROHIBITED') {
                     riskCell = '<span class="font-bold text-rose-600">CẤM NHẬP KHẨU</span>';
-                    timingCell = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-900 text-rose-400">Cấm nhập khẩu</span>';
+                    timingCell = '<span class="px-2.5 py-1 rounded text-xs font-bold whitespace-nowrap bg-slate-900 text-rose-400">Cấm nhập khẩu</span>';
                 } else if (regime === 'MAY_CU') {
                     riskCell = '<span class="font-bold text-amber-700">Tuổi máy ≤10N</span>';
-                    timingCell = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">Giám định trước TQ</span>';
+                    timingCell = '<span class="px-2.5 py-1 rounded text-xs font-bold whitespace-nowrap bg-amber-100 text-amber-900 border border-amber-300">Giám định trước TQ</span>';
                 } else if (regime === 'MEPS') {
                     riskCell = '<span class="font-bold text-purple-700">Dán nhãn năng lượng</span>';
-                    timingCell = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-100 text-purple-900 border border-purple-300">Thử nghiệm MEPS</span>';
+                    timingCell = '<span class="px-2.5 py-1 rounded text-xs font-bold whitespace-nowrap bg-purple-100 text-purple-900 border border-purple-300">Thử nghiệm MEPS</span>';
                 } else if (regime === 'RISK_HIGH') {
                     riskCell = '<span class="font-extrabold text-rose-600">RỦI RO CAO</span>';
-                    timingCell = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-300">Trước thông quan</span>';
+                    timingCell = '<span class="px-2.5 py-1 rounded text-xs font-bold whitespace-nowrap bg-rose-100 text-rose-800 border border-rose-300">Trước thông quan</span>';
                 } else {
                     riskCell = '<span class="font-bold text-emerald-600">RỦI RO TRUNG BÌNH</span>';
-                    timingCell = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Thông quan ngay</span>';
+                    timingCell = '<span class="px-2.5 py-1 rounded text-xs font-bold whitespace-nowrap bg-emerald-100 text-emerald-800 border border-emerald-300">Thông quan ngay</span>';
                 }
 
                 return `
-                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
-                        <td class="py-3 px-4 text-center font-mono text-slate-400">${item.stt}</td>
-                        <td class="py-3 px-4 font-mono font-bold text-slate-900 dark:text-white">${item.hs}</td>
-                        <td class="py-3 px-4 font-bold text-slate-900 dark:text-white">${item.name}</td>
-                        <td class="py-3 px-4"><div class="font-bold">${item.ministry}</div><div class="text-[10px] text-slate-400">${item.doc}</div></td>
+                    <tr class="hover:bg-slate-200/50 dark:hover:bg-slate-800/45 transition">
+                        <td class="py-3 px-3 text-center font-mono text-[13px] font-semibold text-slate-700 dark:text-slate-300">${item.stt}</td>
+                        <td class="py-3 px-4 font-mono font-extrabold text-slate-950 dark:text-white">${item.hs}</td>
+                        <td class="py-3 px-4 font-bold text-slate-950 dark:text-white">${item.name}</td>
+                        <td class="py-3 px-4"><div class="font-extrabold text-slate-950 dark:text-white">${item.ministry}</div><div class="text-xs font-semibold text-slate-700 dark:text-slate-300 mt-0.5">${item.doc}</div></td>
                         <td class="py-3 px-4">${riskCell}</td>
                         <td class="py-3 px-4">${timingCell}</td>
-                        <td class="py-3 px-4 text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">${item.procedure}</td>
+                        <td class="py-3 px-4 text-sm font-semibold text-slate-950 dark:text-slate-100 leading-relaxed">${item.procedure}</td>
                     </tr>
                 `;
             }).join('') + (data.length > renderLimit ? `
@@ -1138,7 +1174,7 @@
             currentFilterMode = mode;
             document.querySelectorAll('#category-pills .pill-mode').forEach(btn => {
                 if (btn.getAttribute('data-mode') === mode) {
-                    btn.className = "pill-mode px-2.5 py-1 rounded-lg font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-xs text-xs transition";
+                    btn.className = "pill-mode px-2.5 py-1 rounded-lg font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-xs text-[13px] transition";
                 } else {
                     let borderClass = "border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800";
                     if (btn.getAttribute('data-mode') === 'RISK_HIGH') {
@@ -1150,7 +1186,7 @@
                     } else if (btn.getAttribute('data-mode') === 'MAY_CU') {
                         borderClass = "border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40";
                     }
-                    btn.className = `pill-mode px-2.5 py-1 rounded-lg font-semibold text-xs transition ${borderClass}`;
+                    btn.className = `pill-mode px-2.5 py-1 rounded-lg font-semibold text-[13px] transition ${borderClass}`;
                 }
             });
             selectedItemIndex = 0;

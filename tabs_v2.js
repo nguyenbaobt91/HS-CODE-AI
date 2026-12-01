@@ -691,8 +691,8 @@ const CASE_STUDY_SAMPLES = {
             const rotateClass = filter ? 'rotate-180' : '';
 
             html += `
-                <div class="border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden bg-white dark:bg-slate-900/90 hover:border-sky-400 transition-all shadow-sm">
-                    <div class="p-4 flex items-center justify-between cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/80" onclick="toggleTreeChap('${chapCode}')">
+                <div class="float-input rounded-2xl overflow-hidden hover:border-cyan-500/60 transition-all">
+                    <div class="p-4 flex items-center justify-between cursor-pointer hover:bg-slate-900/5 dark:hover:bg-white/5 transition-colors" onclick="toggleTreeChap('${chapCode}')">
                         <div class="flex items-center space-x-3.5 flex-1 pr-3">
                             <span class="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-400 font-mono font-extrabold text-sm flex items-center justify-center border border-sky-200 dark:border-sky-500/30 flex-shrink-0">${chapCode}</span>
                             <div class="flex-1">
