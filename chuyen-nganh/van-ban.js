@@ -9,20 +9,20 @@
 
     // ---------- 1. DANH MỤC VĂN BẢN HỆ THỐNG (14 VĂN BẢN PHÁP QUY TRONG THƯ MỤC TT CAC BO) ----------
     const SYSTEM_DOCS = [
-        { id: 'tt33',     so: '33/2026/TT-BCT',   loai: 'Thông tư',         bo: 'BCT',   title: 'Danh mục hàng hóa kiểm tra chuyên ngành thuộc Bộ Công Thương', file: 'TT CAC BO/33_2026_TT-BCT_710258.doc', size: 371896 },
-        { id: 'vbhn49',   so: '49/VBHN-BCT',      loai: 'Văn bản hợp nhất', bo: 'BCT',   title: 'Quy định dán nhãn năng lượng cho phương tiện, thiết bị sử dụng năng lượng (Bộ Công Thương)', file: 'TT CAC BO/49_VBHN-BCT_678911 (dan nhan nang luong).doc', size: 704000 },
-        { id: 'qd1428',   so: '1428/QĐ-BCT',      loai: 'Quyết định',       bo: 'BCT',   title: 'Danh mục phương tiện, thiết bị phải dán nhãn năng lượng và áp dụng hiệu suất tối thiểu (MEPS)', file: 'TT CAC BO/Quyet_Dinh_1428_Qd_ DAN NHAN NANG LUONG.pdf', size: 189610 },
-        { id: 'tt36',     so: '36/2026/TT-BKHCN', loai: 'Thông tư',         bo: 'BKHCN', title: 'Danh mục hàng hóa kiểm tra chuyên ngành thuộc Bộ Khoa học và Công nghệ', file: 'TT CAC BO/36_2026_TT-BKHCN_710259.doc', size: 891225 },
-        { id: 'tt56',     so: '56/2026/TT-BKHCN', loai: 'Thông tư',         bo: 'BKHCN', title: 'Quy định nhập khẩu máy móc, thiết bị, dây chuyền công nghệ đã qua sử dụng (tuổi máy ≤ 10 năm)', file: 'TT CAC BO/56_2026_TT-BKHCN_724099.doc', size: 297472 },
-        { id: 'tt63',     so: '63/2026/TT-BKHCN', loai: 'Thông tư',         bo: 'BKHCN', title: 'Danh mục sản phẩm công nghệ thông tin đã qua sử dụng cấm nhập khẩu', file: 'TT CAC BO/63_2026_TT-BKHCN DANH MỤC  HÀNG CỦ CẤM NHẬP KHẨU.pdf', size: 642354 },
-        { id: 'tt41',     so: '41/2026/TT-BXD',   loai: 'Thông tư',         bo: 'BXD',   title: 'Danh mục hàng hóa kiểm tra chuyên ngành thuộc Bộ Xây dựng (vật liệu xây dựng)', file: 'TT CAC BO/41_2026_TT-BXD_697288.doc', size: 228123 },
-        { id: 'tt49bxd',  so: '49/2026/TT-BXD',   loai: 'Thông tư',         bo: 'BXD',   title: 'Danh mục sản phẩm, hàng hóa có khả năng gây mất an toàn thuộc Bộ Xây dựng (GTVT & XD)', file: 'TT CAC BO/49-2026_TT - BXD.pdf', size: 1919044 },
-        { id: 'tt16',     so: '16/2026/TT-BNV',   loai: 'Thông tư',         bo: 'BNV',   title: 'Danh mục máy, thiết bị, vật tư có yêu cầu nghiêm ngặt về ATVSLĐ (Bộ Nội vụ)', file: 'TT CAC BO/16_2026_TT-BNV_716907.doc', size: 70502 },
-        { id: 'tt27byt',  so: '27/2026/TT-BYT',   loai: 'Thông tư',         bo: 'BYT',   title: 'Danh mục thực phẩm, dụng cụ chứa đựng, bao gói tiếp xúc thực phẩm rủi ro trung bình (Bộ Y tế)', file: 'TT CAC BO/27_2026_TT-BYT_713076.doc', size: 29236 },
-        { id: 'tt28byt',  so: '28/2026/TT-BYT',   loai: 'Thông tư',         bo: 'BYT',   title: 'Danh mục thuốc, vắc xin, sinh phẩm, nguyên liệu làm thuốc rủi ro cao & trung bình (Bộ Y tế)', file: 'TT CAC BO/28_2026_TT-BYT_713077.doc', size: 52193 },
-        { id: 'tt27bnn',  so: '27/2026/TT-BNNMT', loai: 'Thông tư',         bo: 'BNNMT', title: 'Danh mục sản phẩm, hàng hóa rủi ro trung bình & rủi ro cao thuộc Bộ Nông nghiệp và Môi trường', file: 'TT CAC BO/27_2026_TT-BNNMT_713419.doc', size: 889456 },
-        { id: 'tt44bnn',  so: '44/2026/TT-BNNMT', loai: 'Thông tư',         bo: 'BNNMT', title: 'Sửa đổi, bổ sung một số điều của Thông tư 27/2026/TT-BNNMT (Bộ NN&MT)', file: 'TT CAC BO/44_2026_TT-BNNMT_728749.doc', size: 27411 },
-        { id: 'tt125bca', so: '125/2026/TT-BCA',  loai: 'Thông tư',         bo: 'BCA',   title: 'Danh mục sản phẩm, hàng hóa rủi ro trung bình & rủi ro cao thuộc Bộ Công an', file: 'TT CAC BO/125_2026_TT-BCA_713293.doc', size: 58288 }
+        { id: 'tt33',     so: '33/2026/TT-BCT',   loai: 'Thông tư',         date: '30/06/2026', bo: 'BCT',   title: 'Thông tư số 33/2026/TT-BCT',   desc: 'Danh mục sản phẩm, hàng hóa kiểm tra chuyên ngành (rủi ro cao & trung bình) thuộc Bộ Công Thương', file: 'TT CAC BO/33_2026_TT-BCT_710258.doc', size: 371896 },
+        { id: 'vbhn49',   so: '49/VBHN-BCT',      loai: 'Văn bản hợp nhất', date: '2025',       bo: 'BCT',   title: 'Văn bản hợp nhất 49/VBHN-BCT', desc: 'Quy định dán nhãn năng lượng cho phương tiện, thiết bị sử dụng năng lượng thuộc Bộ Công Thương', file: 'TT CAC BO/49_VBHN-BCT_678911 (dan nhan nang luong).doc', size: 704000 },
+        { id: 'qd1428',   so: '1428/QĐ-BCT',      loai: 'Quyết định',       date: '2025',       bo: 'BCT',   title: 'Quyết định số 1428/QĐ-BCT',    desc: 'Danh mục phương tiện, thiết bị phải dán nhãn năng lượng và áp dụng hiệu suất tối thiểu (MEPS)', file: 'TT CAC BO/Quyet_Dinh_1428_Qd_ DAN NHAN NANG LUONG.pdf', size: 189610 },
+        { id: 'tt36',     so: '36/2026/TT-BKHCN', loai: 'Thông tư',         date: '30/06/2026', bo: 'BKHCN', title: 'Thông tư số 36/2026/TT-BKHCN', desc: 'Danh mục sản phẩm, hàng hóa kiểm tra chuyên ngành (xăng dầu, điện-điện tử, CNTT, viễn thông) thuộc Bộ KH&CN', file: 'TT CAC BO/36_2026_TT-BKHCN_710259.doc', size: 891225 },
+        { id: 'tt56',     so: '56/2026/TT-BKHCN', loai: 'Thông tư',         date: '2026',       bo: 'BKHCN', title: 'Thông tư số 56/2026/TT-BKHCN', desc: 'Quy định nhập khẩu máy móc, thiết bị, dây chuyền công nghệ đã qua sử dụng (tuổi máy ≤ 10 năm)', file: 'TT CAC BO/56_2026_TT-BKHCN_724099.doc', size: 297472 },
+        { id: 'tt63',     so: '63/2026/TT-BKHCN', loai: 'Thông tư',         date: '2026',       bo: 'BKHCN', title: 'Thông tư số 63/2026/TT-BKHCN', desc: 'Danh mục sản phẩm công nghệ thông tin đã qua sử dụng cấm nhập khẩu', file: 'TT CAC BO/63_2026_TT-BKHCN DANH MỤC  HÀNG CỦ CẤM NHẬP KHẨU.pdf', size: 642354 },
+        { id: 'tt41',     so: '41/2026/TT-BXD',   loai: 'Thông tư',         date: '30/06/2026', bo: 'BXD',   title: 'Thông tư số 41/2026/TT-BXD',   desc: 'Danh mục sản phẩm, hàng hóa vật liệu xây dựng kiểm tra chuyên ngành thuộc Bộ Xây dựng', file: 'TT CAC BO/41_2026_TT-BXD_697288.doc', size: 228123 },
+        { id: 'tt49bxd',  so: '49/2026/TT-BXD',   loai: 'Thông tư',         date: '2026',       bo: 'BXD',   title: 'Thông tư số 49/2026/TT-BXD',   desc: 'Danh mục sản phẩm, hàng hóa có khả năng gây mất an toàn thuộc Bộ Xây dựng (GTVT & Xây dựng)', file: 'TT CAC BO/49-2026_TT - BXD.pdf', size: 1919044 },
+        { id: 'tt16',     so: '16/2026/TT-BNV',   loai: 'Thông tư',         date: '30/06/2026', bo: 'BNV',   title: 'Thông tư số 16/2026/TT-BNV',   desc: 'Danh mục máy, thiết bị, vật tư có yêu cầu nghiêm ngặt về an toàn, vệ sinh lao động (ATVSLĐ)', file: 'TT CAC BO/16_2026_TT-BNV_716907.doc', size: 70502 },
+        { id: 'tt27byt',  so: '27/2026/TT-BYT',   loai: 'Thông tư',         date: '01/07/2026', bo: 'BYT',   title: 'Thông tư số 27/2026/TT-BYT',   desc: 'Danh mục thực phẩm; dụng cụ chứa đựng, vật liệu bao gói tiếp xúc trực tiếp với thực phẩm rủi ro trung bình', file: 'TT CAC BO/27_2026_TT-BYT_713076.doc', size: 29236 },
+        { id: 'tt28byt',  so: '28/2026/TT-BYT',   loai: 'Thông tư',         date: '01/07/2026', bo: 'BYT',   title: 'Thông tư số 28/2026/TT-BYT',   desc: 'Danh mục thuốc hóa dược, dược liệu, vắc xin, sinh phẩm, nguyên liệu làm thuốc rủi ro cao & trung bình', file: 'TT CAC BO/28_2026_TT-BYT_713077.doc', size: 52193 },
+        { id: 'tt27bnn',  so: '27/2026/TT-BNNMT', loai: 'Thông tư',         date: '30/06/2026', bo: 'BNNMT', title: 'Thông tư số 27/2026/TT-BNNMT', desc: 'Danh mục sản phẩm, hàng hóa rủi ro trung bình & cao (giống, phân bón, TĂCN, thú y, thủy sản, BVTV, keo, máy NN)', file: 'TT CAC BO/27_2026_TT-BNNMT_713419.doc', size: 889456 },
+        { id: 'tt44bnn',  so: '44/2026/TT-BNNMT', loai: 'Thông tư',         date: '09/10/2026', bo: 'BNNMT', title: 'Thông tư số 44/2026/TT-BNNMT', desc: 'Sửa đổi, bổ sung Thông tư 27/2026/TT-BNNMT (thuốc thú y chứa chất ma túy, vắc xin nhược độc, miễn KTCL)', file: 'TT CAC BO/44_2026_TT-BNNMT_728749.doc', size: 27411 },
+        { id: 'tt125bca', so: '125/2026/TT-BCA',  loai: 'Thông tư',         date: '30/06/2026', bo: 'BCA',   title: 'Thông tư số 125/2026/TT-BCA',  desc: 'Danh mục sản phẩm, hàng hóa rủi ro cao & trung bình (pháo hoa, phương tiện PCCC, thiết bị/camera giám sát GT)', file: 'TT CAC BO/125_2026_TT-BCA_713293.doc', size: 58288 }
     ];
 
     const BO = {
@@ -137,44 +137,52 @@
     function renderShell() {
         const el = ensureContainer();
         el.innerHTML = `
-        <div class="flex flex-col gap-2.5">
-            <!-- Thanh công cụ floating 1 hàng -->
-            <div class="flex items-center gap-2 py-0.5 whitespace-nowrap">
-                <div class="relative flex items-center w-52 sm:w-60 lg:w-64 shrink-0">
-                    <i class="fa-solid fa-magnifying-glass absolute left-2.5 text-slate-400 text-xs pointer-events-none"></i>
-                    <input id="docs-search" type="text" placeholder="Tìm số hiệu, tên văn bản..." class="w-full pl-7 pr-3 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 text-xs font-medium shadow-xs focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/20 transition">
+        <div id="docs-dropzone" class="flex flex-col gap-3 transition rounded-xl">
+            <!-- Đầu mục giống Thư viện Văn bản web Hóa chất (Chuẩn cỡ chữ ISO) -->
+            <div class="flex items-center justify-between gap-2 flex-wrap pb-2.5 border-b border-slate-400/35 dark:border-slate-700/60">
+                <div class="flex items-baseline gap-2.5 flex-wrap min-w-0">
+                    <h2 class="text-base font-extrabold text-slate-950 dark:text-white tracking-tight">
+                        🏛️ Thư viện Văn bản Pháp quy Gốc 2026 &amp; Kho Tài liệu KTCN
+                    </h2>
+                    <span class="text-[13px] font-medium text-slate-700 dark:text-slate-300">
+                        Đồng bộ từ thư mục TT CAC BO (7 Bộ) • Kéo thả file vào trang để đính kèm thêm
+                    </span>
                 </div>
-                <div id="docs-bo-pills" class="flex items-center gap-1 flex-1 min-w-0 overflow-x-auto no-scrollbar"></div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                    <button id="docs-btn-attach" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-white shadow-xs transition hover:brightness-110" style="background: linear-gradient(135deg, #2b1565 0%, #5f3fc0 100%);">
-                        <i class="fa-solid fa-paperclip"></i><span>Đính kèm văn bản</span>
+                <div class="flex items-center gap-2 shrink-0">
+                    <span id="docs-visible-pill" class="px-3 py-1 rounded-full text-[13px] font-bold bg-emerald-100/90 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-300/70 dark:border-emerald-800">
+                        0 Văn bản hiển thị
+                    </span>
+                    <button id="docs-btn-attach" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[13px] font-bold text-white shadow-xs transition hover:brightness-110" style="background: linear-gradient(135deg, #2b1565 0%, #5f3fc0 100%);" title="Đính kèm văn bản cá nhân (lưu trong trình duyệt)">
+                        <i class="fa-solid fa-paperclip"></i><span>Đính kèm thêm</span>
                     </button>
                     <input id="docs-file-input" type="file" multiple class="hidden" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.png,.jpg,.jpeg,.webp,.zip,.rar,.7z">
                 </div>
             </div>
 
-            <div class="bg-white/90 dark:bg-slate-900/85 backdrop-blur-xl rounded-2xl border border-white/80 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none p-4 sm:p-5 docs-scroll overflow-y-auto" style="height: calc(100vh - 150px); min-height: 520px;">
-                <!-- Vùng kéo thả -->
-                <label id="docs-dropzone" for="docs-file-input" class="flex items-center justify-center gap-3 px-4 py-3 mb-4 rounded-xl border-2 border-dashed border-purple-300/70 dark:border-purple-800/70 text-slate-500 dark:text-slate-400 cursor-pointer hover:border-purple-500 hover:bg-purple-50/40 dark:hover:bg-purple-950/20 transition">
-                    <span class="w-9 h-9 rounded-full bg-purple-100 dark:bg-purple-950/60 text-purple-600 dark:text-purple-300 flex items-center justify-center"><i class="fa-solid fa-cloud-arrow-up"></i></span>
-                    <span class="text-xs leading-relaxed">
-                        <b class="text-slate-700 dark:text-slate-200">Kéo thả file vào đây</b> hoặc bấm để chọn (PDF, Word, Excel, ảnh...)<br>
-                        <span class="text-[11px] text-slate-400">File đính kèm được lưu an toàn trong trình duyệt của máy này, không tải lên máy chủ.</span>
-                    </span>
-                </label>
-
-                <!-- Văn bản đính kèm của tôi -->
-                <div class="flex items-center justify-between mb-2">
-                    <h3 class="text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400"><i class="fa-solid fa-paperclip text-purple-500 mr-1.5"></i>Văn bản đính kèm của tôi (<span id="docs-user-count">0</span>)</h3>
-                    <span id="docs-storage" class="text-[10px] text-slate-400"></span>
+            <!-- Thanh công cụ gọn 1 hàng giống Hóa chất (ô tìm bo tròn + chip lọc theo Bộ) -->
+            <div class="flex items-center gap-2.5 flex-wrap">
+                <div class="relative flex items-center w-64 max-w-full shrink-0">
+                    <span class="absolute left-3 text-xs pointer-events-none">🔎</span>
+                    <input id="docs-search" type="text" placeholder="Tìm văn bản (số hiệu, tên, từ khóa...)" class="float-input w-full pl-8 pr-3 py-1.5 rounded-full text-slate-950 dark:text-white placeholder-slate-500 text-[13px] font-medium transition">
                 </div>
-                <div id="docs-user-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5 mb-5"></div>
+                <div id="docs-bo-pills" class="flex items-center gap-1.5 flex-wrap flex-1 min-w-0"></div>
+            </div>
 
-                <!-- Văn bản pháp quy hệ thống -->
-                <div class="flex items-center justify-between mb-2">
-                    <h3 class="text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400"><i class="fa-solid fa-scale-balanced text-indigo-500 mr-1.5"></i>Văn bản pháp quy KTCN 2026 (<span id="docs-sys-count">0</span>)</h3>
-                </div>
-                <div id="docs-sys-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5"></div>
+            <!-- Bảng danh mục văn bản 6 cột chuẩn web Hóa chất & ISO 14px -->
+            <div class="overflow-x-auto docs-scroll" style="max-height: calc(100vh - 265px); min-height: 420px;">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-slate-200/75 dark:bg-slate-800/70 border-b-2 border-slate-400/45 dark:border-slate-700 text-slate-900 dark:text-slate-100 font-extrabold uppercase tracking-wider text-xs">
+                            <th class="py-3 px-3 w-[145px]">Phân loại</th>
+                            <th class="py-3 px-3 w-[250px]">Tên Văn Bản / Pháp Quy</th>
+                            <th class="py-3 px-3">Nội dung Tóm tắt &amp; Căn cứ Pháp lý</th>
+                            <th class="py-3 px-3 w-[115px]">Ban hành</th>
+                            <th class="py-3 px-3 w-[95px]">Dung lượng</th>
+                            <th class="py-3 px-3 w-[155px] text-center">Tải tệp</th>
+                        </tr>
+                    </thead>
+                    <tbody id="docs-table-body" class="divide-y divide-slate-300/60 dark:divide-slate-700/60"></tbody>
+                </table>
             </div>
         </div>
 
@@ -233,7 +241,7 @@
         if (boFilter !== 'ALL' && d.bo !== boFilter) return false;
         if (!query.trim()) return true;
         const q = noTone(query.trim());
-        return noTone([d.so, d.title, d.file || d.name, d.note, d.loai, (BO[d.bo] || {}).label].join(' ')).includes(q);
+        return noTone([d.so, d.title, d.desc, d.file || d.name, d.note, d.loai, (BO[d.bo] || {}).label].join(' ')).includes(q);
     }
 
     function renderPills() {
@@ -246,56 +254,67 @@
             const active = boFilter === k;
             const cls = active
                 ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 border-transparent font-bold'
-                : (BO[k].pill || 'text-slate-700 bg-white border-slate-200 dark:text-slate-200 dark:bg-slate-900 dark:border-slate-700') + ' font-semibold hover:brightness-95';
-            return `<button data-bo="${k}" class="docs-bo shrink-0 px-2.5 py-1.5 rounded-lg border text-xs shadow-xs transition ${cls}">${esc(BO[k].label)} (${n})</button>`;
+                : (BO[k].pill || 'text-slate-800 bg-slate-100/80 border-slate-300/70 dark:text-slate-200 dark:bg-slate-800/70 dark:border-slate-700') + ' font-semibold hover:brightness-95';
+            return `<button data-bo="${k}" class="docs-bo shrink-0 px-3 py-1 rounded-full border text-[13px] transition ${cls}">${esc(BO[k].label)} (${n})</button>`;
         }).join('');
     }
 
-    function cardHtml(d, isUser) {
+    function rowHtml(d, isUser) {
         const name = isUser ? d.name : d.file;
         const ext = extOf(name);
-        const ic = fileIcon(ext);
         const bo = BO[d.bo] || BO.KHAC;
         const missing = !isUser && availability[d.id] === false;
-        const meta = [fmtSize(d.size), ext.toUpperCase(), isUser && d.added ? 'Thêm ' + fmtDate(d.added) : (d.loai || '')].filter(Boolean).join(' • ');
-        const btn = 'inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold border transition';
-        const actions = missing
-            ? `<span class="text-[10px] font-semibold text-amber-600 dark:text-amber-400"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Chưa đăng tải lên web</span>`
-            : `${canPreview(ext) ? `<button data-act="view" data-id="${esc(d.id)}" data-user="${isUser ? 1 : 0}" class="${btn} text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-900/60 hover:bg-indigo-100"><i class="fa-solid fa-eye"></i>Xem</button>` : ''}
-               <button data-act="dl" data-id="${esc(d.id)}" data-user="${isUser ? 1 : 0}" class="${btn} text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:bg-slate-50"><i class="fa-solid fa-download"></i>Tải</button>
-               ${isUser ? `<button data-act="edit" data-id="${esc(d.id)}" class="${btn} text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:bg-slate-50" title="Sửa thông tin"><i class="fa-solid fa-pen"></i></button>
-               <button data-act="del" data-id="${esc(d.id)}" class="${btn} text-rose-600 dark:text-rose-400 bg-white dark:bg-slate-800 border-rose-200 dark:border-rose-900/60 hover:bg-rose-50" title="Xóa"><i class="fa-solid fa-trash-can"></i></button>` : ''}`;
-        return `
-        <div class="doc-card group relative flex gap-3 p-3 rounded-xl bg-white/95 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 shadow-xs ${missing ? 'opacity-70' : ''}">
-            <div class="w-10 h-10 rounded-lg ${ic.c} flex items-center justify-center shrink-0"><i class="fa-solid ${ic.i} text-lg"></i></div>
-            <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                    ${d.so ? `<span class="px-1.5 py-0.5 rounded font-mono text-[10px] font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900/60">${esc(d.so)}</span>` : ''}
-                    <span class="px-1.5 py-0.5 rounded border text-[10px] font-semibold ${bo.pill}">${esc(bo.label)}</span>
-                    ${isUser ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-950/50"><i class="fa-solid fa-paperclip mr-0.5"></i>Đính kèm</span>' : ''}
-                </div>
-                <div class="mt-1 text-xs font-bold text-slate-800 dark:text-slate-100 leading-snug line-clamp-2" title="${esc(name)}">${esc(d.title)}</div>
-                ${d.note ? `<div class="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2">${esc(d.note)}</div>` : ''}
-                <div class="mt-1 text-[10px] text-slate-400 truncate">${esc(meta)}</div>
-                <div class="mt-2 flex items-center gap-1.5 flex-wrap">${actions}</div>
-            </div>
-        </div>`;
-    }
+        const descText = isUser ? (d.note || `Tệp đính kèm cá nhân (${esc(d.name)})`) : (d.desc || d.title);
+        const dateText = isUser ? (d.added ? fmtDate(d.added) : 'Đính kèm') : (d.date || '2026');
+        const dlLabel = ext === 'pdf' ? 'Tải PDF 📥' : (ext === 'doc' || ext === 'docx') ? 'Tải Word 📥' : (ext === 'xls' || ext === 'xlsx') ? 'Tải Excel 📊' : 'Tải tệp 📥';
+        const dlCls = ext === 'pdf'
+            ? 'bg-rose-600 hover:bg-rose-700 text-white'
+            : (ext === 'xls' || ext === 'xlsx')
+                ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                : 'bg-indigo-600 hover:bg-indigo-700 text-white';
 
-    function emptyHtml(text) {
-        return `<div class="col-span-full text-center text-xs text-slate-400 py-5 rounded-xl border border-dashed border-slate-200 dark:border-slate-800">${text}</div>`;
+        const actions = missing
+            ? `<span class="text-xs font-semibold text-amber-700 dark:text-amber-400">Chưa có tệp</span>`
+            : `<div class="inline-flex items-center justify-center gap-1.5 flex-wrap">
+                ${canPreview(ext) ? `<button data-act="view" data-id="${esc(d.id)}" data-user="${isUser ? 1 : 0}" class="px-2.5 py-1 rounded-md text-xs font-bold text-indigo-800 dark:text-indigo-200 bg-indigo-100/85 hover:bg-indigo-200/80 dark:bg-indigo-950/60 border border-indigo-300/70 dark:border-indigo-800 transition whitespace-nowrap" title="Xem nhanh">👁️ Xem</button>` : ''}
+                <button data-act="dl" data-id="${esc(d.id)}" data-user="${isUser ? 1 : 0}" class="px-3 py-1 rounded-md text-xs font-bold shadow-xs transition whitespace-nowrap ${dlCls}">${dlLabel}</button>
+                ${isUser ? `<button data-act="edit" data-id="${esc(d.id)}" class="p-1.5 rounded-md text-slate-700 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800" title="Sửa"><i class="fa-solid fa-pen text-xs"></i></button>
+                <button data-act="del" data-id="${esc(d.id)}" class="p-1.5 rounded-md text-rose-600 dark:text-rose-400 hover:bg-rose-100/70 dark:hover:bg-rose-950/50" title="Xóa"><i class="fa-solid fa-trash-can text-xs"></i></button>` : ''}
+               </div>`;
+
+        return `
+        <tr class="hover:bg-slate-200/50 dark:hover:bg-slate-800/45 transition ${missing ? 'opacity-65' : ''}">
+            <td class="py-3 px-3 align-top">
+                <div class="flex flex-col gap-1 items-start">
+                    <span class="inline-block px-2.5 py-0.5 rounded-full border text-xs font-bold whitespace-nowrap ${bo.pill}">${esc(bo.label)}</span>
+                    ${isUser ? '<span class="px-2 py-0.5 rounded text-xs font-bold text-purple-800 dark:text-purple-300 bg-purple-100/80 dark:bg-purple-950/60"><i class="fa-solid fa-paperclip mr-0.5"></i>Đính kèm</span>' : ''}
+                </div>
+            </td>
+            <td class="py-3 px-3 align-top">
+                <div class="font-extrabold text-[15px] text-slate-950 dark:text-white leading-snug">${esc(d.title)}</div>
+                ${d.so && d.so !== d.title ? `<div class="mt-0.5 font-mono text-xs font-semibold text-indigo-800 dark:text-indigo-300">${esc(d.so)}</div>` : ''}
+            </td>
+            <td class="py-3 px-3 align-top text-sm font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">${esc(descText)}</td>
+            <td class="py-3 px-3 align-top font-mono text-[13px] font-semibold text-slate-800 dark:text-slate-300 whitespace-nowrap">${esc(dateText)}</td>
+            <td class="py-3 px-3 align-top font-mono text-[13px] font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">${esc(fmtSize(d.size) || '—')}</td>
+            <td class="py-3 px-3 align-top text-center">${actions}</td>
+        </tr>`;
     }
 
     function renderLists() {
-        if (!document.getElementById('docs-user-grid')) return;
+        const tbody = document.getElementById('docs-table-body');
+        if (!tbody) return;
         renderPills();
         const u = userDocs.filter(matches).sort((a, b) => b.added - a.added);
         const s = SYSTEM_DOCS.filter(matches);
-        document.getElementById('docs-user-count').textContent = userDocs.length;
-        document.getElementById('docs-sys-count').textContent = SYSTEM_DOCS.length;
-        document.getElementById('docs-user-grid').innerHTML = u.length ? u.map(d => cardHtml(d, true)).join('')
-            : emptyHtml(userDocs.length ? 'Không có văn bản đính kèm phù hợp bộ lọc.' : 'Chưa có văn bản đính kèm. Bấm <b>Đính kèm văn bản</b> hoặc kéo thả file vào khung phía trên.');
-        document.getElementById('docs-sys-grid').innerHTML = s.length ? s.map(d => cardHtml(d, false)).join('') : emptyHtml('Không có văn bản phù hợp.');
+        const totalVisible = u.length + s.length;
+        const pill = document.getElementById('docs-visible-pill');
+        if (pill) pill.textContent = `${totalVisible} Văn bản hiển thị`;
+        if (!totalVisible) {
+            tbody.innerHTML = '<tr><td colspan="6" class="py-10 text-center text-xs font-semibold text-slate-700 dark:text-slate-300">Không có tài liệu nào phù hợp bộ lọc.</td></tr>';
+        } else {
+            tbody.innerHTML = u.map(d => rowHtml(d, true)).join('') + s.map(d => rowHtml(d, false)).join('');
+        }
         updateBadge();
     }
 
