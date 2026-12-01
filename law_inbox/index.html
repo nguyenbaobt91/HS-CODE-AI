@@ -30,9 +30,19 @@ header{position:sticky;top:0;z-index:40;height:65px;background:linear-gradient(1
 .theme-toggle-btn:hover{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.55);transform:translateY(-1px)}
 .theme-toggle-btn svg{width:17px;height:17px;fill:currentColor;display:block}
 .hero-head{margin:2px 0 12px}
-.hero-title{margin:0;font-size:21px;font-weight:800;color:#0f172a;letter-spacing:-.02em;text-shadow:0 1px 0 rgba(255,255,255,.65)}
+.hero-title{margin:0;font-size:20px;font-weight:800;color:#111827;letter-spacing:-.02em}
 .hero-title span{color:#065f46}
-.hero-sub{margin:4px 0 0;font-size:13.5px;font-weight:600;color:#1e293b;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.hero-sub{margin:4px 0 0;font-size:14px;font-weight:600;color:#334155}
+.sec-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;margin:2px 0 12px;padding-bottom:10px;border-bottom:1px solid rgba(100,116,139,.32)}
+.sec-head-l{display:flex;flex-direction:column;gap:2px}
+.sec-title{margin:0;font-size:19px;font-weight:800;color:#111827;letter-spacing:-.01em}
+.sec-sub{margin:0;font-size:13.5px;font-weight:600;color:#334155}
+.cnt-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(4,120,87,.12);border:1px solid rgba(4,120,87,.32);color:#065f46;font-size:13px;font-weight:700;white-space:nowrap}
+.fbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:0 0 14px}
+.fchips{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.fchip{padding:5px 12px;border-radius:999px;border:1px solid rgba(100,116,139,.38);background:rgba(241,245,249,.94);color:#1f2937;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.fchip:hover{background:#d1fae5;border-color:#059669;color:#065f46}
+.fchip.on{background:#047857;border-color:#047857;color:#f8fafc}
 .fsearch-bar{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
 .sbox{display:flex;gap:8px;align-items:stretch;width:100%;max-width:740px}
 .qwrap{position:relative;flex:1;display:flex}
@@ -55,20 +65,26 @@ textarea::placeholder,#dsearch::placeholder,#fsearch::placeholder{color:#475569;
 .card .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .cite{font-weight:800;color:#065f46;font-size:15.5px}
 .sub{font-size:13px;font-weight:500;color:#334155;margin:3px 0 7px}
-.chip{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;margin-right:4px;background:#d1fae5;color:#065f46}
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin:2px 4px 2px 0;background:#d1fae5;color:#065f46}
 .chip.sd{background:#fef3c7;color:#92400e}.chip.pl{background:#ede9fe;color:#5b21b6}.chip.hn{background:#dcfce7;color:#166534}
 .chip.bad{background:#fee2e2;color:#991b1b}.chip.warn{background:#ffedd5;color:#9a3412}.chip.ok{background:#dcfce7;color:#166534}
-.txt{white-space:pre-wrap;font-size:14.5px;color:#0f172a;margin-top:8px;background:#eef2f6;border-left:3px solid #059669;padding:10px 14px;border-radius:0 8px 8px 0;line-height:1.72}
-mark{background:#fde68a;color:#0f172a;border-radius:3px;padding:0 2px;font-weight:600}
+.txt{white-space:pre-wrap;font-size:14.5px;color:#1f2937;margin-top:8px;background:rgba(226,232,240,.55);border-left:3px solid #059669;padding:10px 14px;border-radius:0 8px 8px 0;line-height:1.72}
+mark{background:#fde68a;color:#111827;border-radius:3px;padding:0 2px;font-weight:600}
 .acts{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
-.a{font-size:12.5px;font-weight:600;border:1px solid #cbd5e1;background:#f1f5f9;border-radius:8px;padding:5px 11px;cursor:pointer;color:#0f172a;text-decoration:none;display:inline-flex;align-items:center;gap:4px;transition:background .15s}
+.a{font-size:13px;font-weight:600;border:1px solid rgba(100,116,139,.38);background:rgba(241,245,249,.94);border-radius:8px;padding:5px 11px;cursor:pointer;color:#111827;text-decoration:none;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;transition:background .15s,border-color .15s}
 .a:hover{background:#d1fae5;border-color:#059669;color:#065f46}
-.score{flex:0 0 auto;background:#e2e8f0;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:600;color:#334155}
-.num{display:inline-block;min-width:22px;text-align:center;background:#047857;color:#fff;border-radius:6px;font-size:11.5px;padding:0 5px;margin-right:6px}
-table{width:100%;border-collapse:collapse;background:rgba(248,250,252,.96);border-radius:10px;overflow:hidden;font-size:13.5px;color:#0f172a}
-th,td{padding:9px 11px;border-bottom:1px solid #cbd5e1;text-align:left;vertical-align:top}
-th{background:#dde5ee;color:#0f172a;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
-tr.cl{cursor:pointer}tr.cl:hover td{background:#e6f6ef}
+.a.pri{background:#047857;border-color:#047857;color:#f8fafc}.a.pri:hover{background:#065f46;color:#fff}
+.score{flex:0 0 auto;background:rgba(226,232,240,.85);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;color:#334155}
+.num{display:inline-block;min-width:22px;text-align:center;background:#047857;color:#fff;border-radius:6px;font-size:12px;padding:0 5px;margin-right:6px}
+/* Bảng True Frameless chuẩn /web v1.2.2 */
+.tw{overflow-x:auto;background:transparent;border:none;box-shadow:none !important;margin-bottom:16px}
+.tw table{width:100%;min-width:820px;border-collapse:collapse;background:transparent;font-size:14px;color:#1f2937;border-radius:0;overflow:visible}
+thead th,th{background:rgba(226,232,240,.75);color:#111827;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:10px 12px;border-bottom:1px solid rgba(100,116,139,.38);text-align:left;vertical-align:middle}
+td{padding:11px 12px;border-bottom:1px solid rgba(100,116,139,.26);text-align:left;vertical-align:top;line-height:1.55}
+tr.cl{cursor:pointer}tr.cl:hover td,tr.frow:hover td{background:rgba(4,120,87,.07)}
+.doc-code{font-weight:800;color:#065f46;font-size:14.5px}
+.doc-name{font-weight:600;color:#111827;font-size:14px}
+.doc-sub{font-size:12.5px;font-weight:600;color:#334155;margin-top:3px}
 .modal{position:fixed;inset:0;background:rgba(15,23,42,.72);display:none;align-items:flex-start;justify-content:center;padding:24px 14px;overflow:auto;z-index:100}
 .modal.on{display:flex}
 .mbox{background:#f4f7fa;color:#0f172a;border-radius:14px;max-width:1040px;width:100%;padding:20px 22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
@@ -84,11 +100,9 @@ tr.cl{cursor:pointer}tr.cl:hover td{background:#e6f6ef}
 .hist .hcl:hover{background:#fecaca;color:#991b1b}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:8px 16px;border-radius:8px;font-size:13px;display:none;z-index:70}
 .more{display:block;margin:14px auto 30px;padding:9px 22px;border:1px solid #047857;background:rgba(255,255,255,.92);color:#047857;border-radius:999px;font-weight:600;cursor:pointer}.more:hover{background:#047857;color:#fff}
-.tw{overflow-x:auto;border-radius:12px;box-shadow:0 4px 16px -6px rgba(15,23,42,.10)}.tw table{min-width:760px}
-h3{font-size:15px;font-weight:800;color:#065f46;margin:18px 2px 8px}
-#dsearch,#fsearch{width:100%;max-width:320px;border-radius:999px;padding:7px 14px;font-size:13px;margin:0 0 8px;outline:none}
-.fbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px}
-.fn{font-family:Consolas,monospace;font-size:11.5px;color:#475569;word-break:break-all}
+h3{font-size:15.5px;font-weight:800;color:#065f46;margin:18px 2px 8px;display:flex;align-items:center;gap:8px}
+#dsearch,#fsearch{width:260px;max-width:100%;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:500;margin:0;outline:none}
+.fn{font-family:Consolas,monospace;font-size:12.5px;color:#334155;word-break:break-all;font-weight:600}
 .law-footer{margin-top:auto;padding-top:20px;border-top:1px solid rgba(15,23,42,.14);display:flex;flex-direction:column;gap:4px}
 .law-footer .lf-brand{font-size:14.5px;font-weight:800;color:#0f172a;letter-spacing:-.01em}
 .law-footer .lf-brand span{color:#047857}
@@ -101,30 +115,39 @@ html.dark .bg-stage{filter:blur(1.5px) brightness(0.78);transform:scale(1.01)}
 html.dark .bg-veil{background:linear-gradient(90deg,rgba(10,16,30,.78) 0%,rgba(13,20,36,.90) 10%,rgba(15,23,42,.91) 50%,rgba(13,20,36,.90) 90%,rgba(10,16,30,.78) 100%)}
 html.dark header{background:linear-gradient(135deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,0) 42%),linear-gradient(135deg,rgba(6,58,45,.96) 0%,rgba(4,96,70,.93) 100%);border-bottom:1px solid rgba(110,231,183,.25);box-shadow:0 10px 28px rgba(0,0,0,.35)}
 html.dark .tab.on{background:#10b981;color:#022c22 !important}
-html.dark .hero-title{color:#d6e0ec;text-shadow:none}html.dark .hero-title span{color:#7eb89e}
-html.dark .hero-sub,html.dark .samples{color:#bcc8d8;text-shadow:none}
+html.dark .hero-title,html.dark .sec-title{color:#d6e0ec}html.dark .hero-title span{color:#7eb89e}
+html.dark .hero-sub,html.dark .sec-sub,html.dark .samples{color:#bcc8d8}
+html.dark .sec-head{border-bottom-color:rgba(148,163,184,.24)}
+html.dark .cnt-pill{background:rgba(16,185,129,.16);border-color:rgba(52,211,153,.35);color:#6ee7b7}
+html.dark .fchip{background:rgba(22,31,48,.92);border-color:rgba(148,163,184,.30);color:#d6e0ec}
+html.dark .fchip:hover{background:rgba(16,185,129,.22);border-color:#34d399;color:#a7f3d0}
+html.dark .fchip.on{background:#059669;border-color:#10b981;color:#f8fafc}
 html.dark .sample-chip{background:rgba(22,31,48,.90);border-color:rgba(148,163,184,.24);color:#d6e0ec}html.dark .sample-chip:hover{background:rgba(16,185,129,.22);border-color:#34d399;color:#a7f3d0}
 html.dark .float-input,html.dark textarea,html.dark #dsearch,html.dark #fsearch{background:rgba(22,31,48,.92);color:#d6e0ec;border-color:rgba(148,163,184,.28);box-shadow:none !important}
 html.dark textarea::placeholder,html.dark #dsearch::placeholder,html.dark #fsearch::placeholder{color:#8fa0b5}
 html.dark .float-input:focus,html.dark textarea:focus,html.dark #dsearch:focus,html.dark #fsearch:focus{background:rgba(26,36,54,.96);border-color:#34d399;box-shadow:none !important;outline:2px solid rgba(52,211,153,.24);outline-offset:0}
-html.dark .card,html.dark table{background:rgba(22,31,48,.92);border-color:rgba(148,163,184,.22);color:#d6e0ec;box-shadow:none !important}
+html.dark .card{background:rgba(22,31,48,.92);border-color:rgba(148,163,184,.22);color:#d6e0ec;box-shadow:none !important}
 html.dark .mbox{background:#162033;border:1px solid rgba(148,163,184,.26);color:#d6e0ec}
 html.dark .card:hover{border-color:#34d399;box-shadow:none !important}
-html.dark .cite,html.dark h3{color:#7eb89e}
-html.dark .sub,html.dark .meta,html.dark .fn,html.dark .empty,html.dark .hist{color:#bcc8d8}
+html.dark .cite,html.dark h3,html.dark .doc-code{color:#7eb89e}
+html.dark .doc-name{color:#d6e0ec}
+html.dark .sub,html.dark .doc-sub,html.dark .meta,html.dark .fn,html.dark .empty,html.dark .hist{color:#bcc8d8}
 html.dark .txt{background:rgba(15,23,42,.78);border-left-color:#10b981;color:#d6e0ec}
 html.dark mark{background:rgba(217,119,6,.42);color:#fef3c7}
 html.dark .law-footer{border-top-color:rgba(148,163,184,.24)}
-html.dark .law-footer .lf-brand{color:#e2e8f0}html.dark .law-footer .lf-brand span{color:#5eead4}
-html.dark .law-footer .lf-note{color:#cbd5e1}
-html.dark .hist a{background:rgba(15,23,42,.78);border-color:rgba(110,231,183,.25);color:#6ee7b7}
+html.dark .law-footer .lf-brand{color:#d6e0ec}html.dark .law-footer .lf-brand span{color:#7eb89e}
+html.dark .law-footer .lf-note{color:#bcc8d8}
+html.dark .hist a{background:rgba(22,31,48,.92);border-color:rgba(110,231,183,.25);color:#6ee7b7}
 html.dark .hist a:hover{background:rgba(6,78,59,.65);border-color:#34d399}
 html.dark .hist .hcl{background:rgba(127,29,29,.45);border-color:rgba(248,113,113,.45);color:#fca5a5}
 html.dark .hist .hcl:hover{background:rgba(153,27,27,.7)}
 html.dark .score{background:#1e293b;color:#cbd5e1}
-html.dark .a{background:#1e293b;border-color:#334155;color:#e2e8f0}html.dark .a:hover{background:#064e3b;border-color:#34d399}
-html.dark th{background:#1e293b;color:#e2e8f0}html.dark th,html.dark td{border-bottom-color:#263549}
-html.dark tr.cl:hover td{background:rgba(6,78,59,.35)}
+html.dark .a{background:rgba(22,31,48,.92);border-color:rgba(148,163,184,.30);color:#d6e0ec}html.dark .a:hover{background:#064e3b;border-color:#34d399;color:#a7f3d0}
+html.dark .a.pri{background:#059669;border-color:#10b981;color:#f8fafc}html.dark .a.pri:hover{background:#047857}
+html.dark .tw table{background:transparent;color:#bcc8d8}
+html.dark thead th,html.dark th{background:rgba(30,41,59,.72);color:#d6e0ec;border-bottom-color:rgba(148,163,184,.28)}
+html.dark td{border-bottom-color:rgba(148,163,184,.20)}
+html.dark tr.cl:hover td,html.dark tr.frow:hover td{background:rgba(16,185,129,.12)}
 html.dark .chip{background:rgba(16,185,129,.22);color:#6ee7b7}
 html.dark .chip.sd{background:rgba(217,119,6,.22);color:#fcd34d}
 html.dark .chip.pl{background:rgba(124,58,237,.22);color:#c4b5fd}
@@ -605,31 +628,63 @@ const MOON='<svg viewBox="0 0 384 512"><path d="M223.5 32C100 32 0 132.3 0 256S1
 const SUN='<svg viewBox="0 0 512 512"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></svg>';
 const tb=$('themeBtn'),syncT=()=>{const dk=document.documentElement.classList.contains('dark');tb.innerHTML=dk?SUN:MOON};
 syncT();tb.onclick=()=>{const dk=document.documentElement.classList.toggle('dark');try{localStorage.setItem('law_theme',dk?'dark':'light');localStorage.setItem('hscoder_theme',dk?'dark':'light')}catch(e){}syncT()};
-// danh mục
+const tpLabel=tp=>tp==='luat'?'Luật':tp==='nd'?'Nghị định':tp==='tt'?'Thông tư':tp==='qd'?'Quyết định':'VBHN';
+// danh mục (chuẩn True Frameless v1.2.2)
 (function(){
+  const mainDocs=docs.map((d,i)=>[d,i]).filter(x=>!x[0].vaitro.startsWith('Phụ'));
   const groups=['Văn bản gốc','Văn bản hợp nhất','Văn bản sửa đổi, bổ sung'];
-  const nDocs=docs.filter(d=>!d.vaitro.startsWith('Phụ')).length;
-  let h='<div class="meta">Bấm vào một dòng để tra cứu trong văn bản đó. Tổng <b>'+nDocs+'</b> văn bản, <b>'+chunks.length.toLocaleString('vi-VN')+'</b> đoạn.</div>';
+  const roleChips=[['all','Tất cả ('+mainDocs.length+')'],...groups.map(g=>[g,g+' ('+mainDocs.filter(x=>x[0].vaitro===g).length+')']).filter(x=>!x[1].endsWith('(0)'))];
+  let h='<div class="sec-head"><div class="sec-head-l"><h2 class="sec-title">📚 Danh mục Văn bản Pháp luật Hải quan</h2><p class="sec-sub">Bấm trực tiếp vào một dòng để lọc và tra cứu nhanh trong văn bản đó.</p></div><span class="cnt-pill" id="dCnt">'+mainDocs.length+' văn bản · '+chunks.length.toLocaleString('vi-VN')+' đoạn</span></div>'+
+    '<div class="fbar"><input id="dsearch" class="float-input" placeholder="Tìm số hiệu, tên văn bản, lĩnh vực..."><div class="fchips" id="dChips">'+
+    roleChips.map(([k,lb],idx)=>'<button type="button" class="fchip'+(idx===0?' on':'')+'" data-r="'+esc(k)+'">'+esc(lb)+'</button>').join('')+'</div></div>';
   groups.forEach(g=>{
-    const xs=docs.map((d,i)=>[d,i]).filter(x=>x[0].vaitro===g);if(!xs.length)return;
-    h+='<h3>'+g+' ('+xs.length+')</h3><div class="tw"><table><tr><th style="white-space:nowrap">Văn bản</th><th>Tên</th><th>Lĩnh vực</th><th style="white-space:nowrap">Ban hành</th><th>Tình trạng</th><th style="white-space:nowrap">Sửa đổi cho</th></tr>'+
-      xs.map(([d,i])=>'<tr class="cl" onclick="LAW.doc('+i+')"><td style="white-space:nowrap"><b>'+esc(d.nhan)+'</b></td><td>'+esc(d.ten)+'</td><td>'+d.nhom.join(', ')+'</td><td style="white-space:nowrap">'+esc(d.ngay)+'</td><td><span class="chip '+d._st[0]+'">'+d._st[1]+'</span><div class="sub">'+esc(d.hieu_luc)+'</div></td><td>'+esc(d.sua_doi||'-')+'</td></tr>').join('')+'</table></div>';
+    const xs=mainDocs.filter(x=>x[0].vaitro===g);if(!xs.length)return;
+    h+='<div class="dsec" data-g="'+esc(g)+'"><h3>'+esc(g)+' <span class="score">'+xs.length+'</span></h3><div class="tw"><table><thead><tr><th style="width:185px;white-space:nowrap">Văn bản</th><th>Tên văn bản</th><th style="width:170px">Lĩnh vực</th><th style="width:110px;white-space:nowrap">Ban hành</th><th style="width:230px">Tình trạng hiệu lực</th><th style="width:190px">Sửa đổi cho</th></tr></thead><tbody>'+
+      xs.map(([d,i])=>'<tr class="cl" data-r="'+esc(d.vaitro)+'" onclick="LAW.doc('+i+')"><td style="white-space:nowrap"><div class="doc-code">'+esc(d.nhan)+'</div><span class="chip">'+tpLabel(d._tp)+'</span></td><td><div class="doc-name">'+esc(d.ten)+'</div></td><td>'+esc(d.nhom.join(', '))+'</td><td style="white-space:nowrap">'+esc(d.ngay||'—')+'</td><td><span class="chip '+d._st[0]+'">'+esc(d._st[1])+'</span><div class="doc-sub">'+esc(d.hieu_luc)+'</div></td><td>'+esc(d.sua_doi||'—')+'</td></tr>').join('')+'</tbody></table></div></div>';
   });
-  $('pD').innerHTML='<input id="dsearch" placeholder="Lọc danh mục theo số hiệu / tên...">'+h;
+  $('pD').innerHTML=h;
   const rows=[...document.querySelectorAll('#pD tr.cl')];rows.forEach(r=>r.dataset.f=fold(r.textContent));
-  $('dsearch').oninput=function(){const v=fold(this.value);rows.forEach(r=>r.style.display=r.dataset.f.includes(v)?'':'none')};
+  const secs=[...document.querySelectorAll('#pD .dsec')];
+  let curRole='all';
+  const applyD=()=>{
+    const v=fold($('dsearch').value);let vis=0;
+    rows.forEach(r=>{const ok=(curRole==='all'||r.dataset.r===curRole)&&r.dataset.f.includes(v);r.style.display=ok?'':'none';if(ok)vis++});
+    secs.forEach(s=>{const has=[...s.querySelectorAll('tr.cl')].some(r=>r.style.display!=='none');s.style.display=has?'':'none'});
+    $('dCnt').textContent=vis+' / '+mainDocs.length+' văn bản · '+chunks.length.toLocaleString('vi-VN')+' đoạn';
+  };
+  $('dsearch').oninput=applyD;
+  document.querySelectorAll('#dChips .fchip').forEach(b=>b.onclick=()=>{document.querySelectorAll('#dChips .fchip').forEach(x=>x.classList.remove('on'));b.classList.add('on');curRole=b.dataset.r;applyD()});
 })();
-// văn bản đính kèm
+// văn bản đính kèm (chuẩn Thư viện Văn bản 6 cột v1.2.2)
 (function(){
   const withFile=docs.map((d,i)=>[d,i]).filter(x=>x[0].file&&!x[0].vaitro.startsWith('Phụ'));
-  const rows=withFile.map(([d,i],idx)=>'<tr class="frow"><td>'+(idx+1)+'</td><td><b>'+esc(d.nhan)+'</b><div class="sub">'+esc(d.ten)+'</div><div style="margin-top:3px">'+chips(d)+'</div></td>'+
-    '<td style="white-space:nowrap"><div>'+esc(d.ngay||'—')+'</div><div class="sub">Hiệu lực: '+esc(d.ngay_hl||d.ngay||'—')+'</div></td>'+
-    '<td><div class="fn">'+esc(d.file)+'</div></td>'+
-    '<td style="white-space:nowrap"><div style="display:flex;gap:6px;flex-wrap:wrap"><a class="a" href="'+encodeURIComponent(d.file)+'" target="_blank">📂 Mở file gốc</a><button class="a" onclick="LAW.readDoc('+i+')">📖 Đọc nhanh</button></div></td></tr>').join('');
-  $('pF').innerHTML='<div class="fbar"><input id="fsearch" placeholder="Tìm văn bản đính kèm theo số hiệu, tên, tên file..."><div class="meta" style="margin:0">Tổng <b>'+withFile.length+'</b> văn bản gốc đính kèm (bấm <b>Mở file gốc</b> để tải/mở bằng Word đối chiếu).</div></div>'+
-    '<div class="tw"><table><tr><th style="width:42px">#</th><th>Văn bản</th><th style="width:130px;white-space:nowrap">Ban hành / HL</th><th style="width:230px">Tên file trong thư mục</th><th style="width:210px">Đối chiếu</th></tr>'+rows+'</table></div>';
+  const tps=['luat','nd','tt','qd','vbhn'].map(k=>[k,tpLabel(k),withFile.filter(x=>x[0]._tp===k).length]).filter(x=>x[2]>0);
+  const rows=withFile.map(([d,i])=>{
+    const ext=(d.file.split('.').pop()||'').toUpperCase();
+    const dlLabel=ext==='PDF'?'Tải PDF 📥':(ext==='DOC'||ext==='DOCX')?'Tải Word 📥':'Mở tệp 📥';
+    const vc=d.vaitro==='Văn bản gốc'?'':d.vaitro==='Văn bản hợp nhất'?'hn':'sd';
+    return '<tr class="frow" data-tp="'+esc(d._tp)+'">'+
+      '<td style="white-space:nowrap"><span class="chip">'+tpLabel(d._tp)+'</span><div style="margin-top:4px"><span class="chip '+vc+'">'+esc(d.vaitro)+'</span></div></td>'+
+      '<td style="white-space:nowrap"><div class="doc-code">'+esc(d.nhan)+'</div><div style="margin-top:4px"><span class="chip '+d._st[0]+'">'+esc(d._st[1])+'</span></div></td>'+
+      '<td><div class="doc-name">'+esc(d.ten)+'</div><div class="doc-sub">'+esc(d.nhom.join(', '))+(d.sua_doi?' · Sửa đổi: '+esc(d.sua_doi):'')+'</div></td>'+
+      '<td style="white-space:nowrap"><div class="doc-name">'+esc(d.ngay||'—')+'</div><div class="doc-sub">HL: '+esc(d.ngay_hl||d.ngay||'—')+'</div></td>'+
+      '<td><div class="fn">'+esc(d.file)+'</div></td>'+
+      '<td style="white-space:nowrap"><div style="display:flex;gap:6px;flex-wrap:wrap"><a class="a pri" href="'+encodeURIComponent(d.file)+'" target="_blank">'+dlLabel+'</a><button class="a" onclick="LAW.readDoc('+i+')">👁️ Xem</button></div></td></tr>';
+  }).join('');
+  $('pF').innerHTML='<div class="sec-head"><div class="sec-head-l"><h2 class="sec-title">📎 Thư viện Văn bản Đính kèm</h2><p class="sec-sub">Đối chiếu toàn văn bản gốc (.docx / .pdf) hoặc đọc nhanh trực tiếp trên trình duyệt.</p></div><span class="cnt-pill" id="fCnt">'+withFile.length+' văn bản đính kèm</span></div>'+
+    '<div class="fbar"><input id="fsearch" class="float-input" placeholder="Tìm số hiệu, tên văn bản, tên tệp..."><div class="fchips" id="fChips">'+
+    '<button type="button" class="fchip on" data-tp="all">Tất cả ('+withFile.length+')</button>'+
+    tps.map(([k,lb,n])=>'<button type="button" class="fchip" data-tp="'+k+'">'+esc(lb)+' ('+n+')</button>').join('')+'</div></div>'+
+    '<div class="tw"><table><thead><tr><th style="width:155px;white-space:nowrap">Phân loại</th><th style="width:185px;white-space:nowrap">Tên Văn Bản / Pháp Quy</th><th>Nội dung Tóm tắt &amp; Căn cứ Pháp lý</th><th style="width:125px;white-space:nowrap">Ban hành</th><th style="width:210px">Tệp gốc</th><th style="width:195px;white-space:nowrap">Tải tệp</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
   const frows=[...document.querySelectorAll('#pF tr.frow')];frows.forEach(r=>r.dataset.f=fold(r.textContent));
-  $('fsearch').oninput=function(){const v=fold(this.value);frows.forEach(r=>r.style.display=r.dataset.f.includes(v)?'':'none')};
+  let curTp='all';
+  const applyF=()=>{
+    const v=fold($('fsearch').value);let vis=0;
+    frows.forEach(r=>{const ok=(curTp==='all'||r.dataset.tp===curTp)&&r.dataset.f.includes(v);r.style.display=ok?'':'none';if(ok)vis++});
+    $('fCnt').textContent=vis+' / '+withFile.length+' văn bản đính kèm';
+  };
+  $('fsearch').oninput=applyF;
+  document.querySelectorAll('#fChips .fchip').forEach(b=>b.onclick=()=>{document.querySelectorAll('#fChips .fchip').forEach(x=>x.classList.remove('on'));b.classList.add('on');curTp=b.dataset.tp;applyF()});
 })();
 drawH();
 const hm=location.hash.match(/^#q=(.+)/);if(hm){$('q').value=decodeURIComponent(hm[1]);run()}
