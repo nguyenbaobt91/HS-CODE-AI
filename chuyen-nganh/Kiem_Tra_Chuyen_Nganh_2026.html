@@ -206,15 +206,15 @@
 
         <!-- SEARCH BAR & FILTER ROW (TRONG SUỐT, TỰ NHIÊN, KHÔNG NỀN KÉO DÀI) -->
         <div class="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar shrink-0 py-0.5" id="filter-bar">
-            <!-- 1. Ô Tìm Kiếm Ngắn Gọn (Nền trắng riêng biệt, bo góc đổ bóng nhẹ) -->
-            <div class="relative flex items-center w-52 sm:w-60 lg:w-64 shrink-0">
+            <!-- 1. Ô Tìm Kiếm Ngắn Gọn (Vừa khít 1 hàng cùng 6 nút + Dropdown 7 Bộ) -->
+            <div class="relative flex items-center w-44 sm:w-48 lg:w-52 shrink-0">
                 <div class="absolute left-2.5 text-slate-400 text-xs pointer-events-none">
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </div>
                 <input 
                     type="text" 
                     id="search-input" 
-                    class="float-input w-full pl-7 pr-12 py-1.5 rounded-lg text-slate-950 dark:text-white placeholder-slate-500 text-[13px] font-medium transition"
+                    class="float-input w-full pl-7 pr-10 py-1.5 rounded-lg text-slate-950 dark:text-white placeholder-slate-500 text-[13px] font-medium transition"
                     placeholder="Tìm mã HS, tên hàng..."
                     autofocus
                 >
@@ -228,29 +228,32 @@
                 </div>
             </div>
 
-            <!-- 2. Cụm 5 Nút Lọc Trạng Thái (Thẳng hàng) -->
+            <!-- 2. Cụm 6 Nút Lọc Trạng Thái (Thẳng gọn 1 hàng) -->
             <div class="flex items-center gap-1 shrink-0 whitespace-nowrap" id="category-pills">
-                <button onclick="setFilterMode('ALL')" data-mode="ALL" class="pill-mode px-2.5 py-1.5 rounded-lg font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-xs text-[13px] transition">
+                <button onclick="setFilterMode('ALL')" data-mode="ALL" class="pill-mode px-2 py-1.5 rounded-lg font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-xs text-[12.5px] transition">
                     Tất Cả (1149)
                 </button>
-                <button onclick="setFilterMode('RISK_HIGH')" data-mode="RISK_HIGH" class="pill-mode px-2.5 py-1.5 rounded-lg font-semibold text-rose-700 dark:text-rose-400 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 shadow-xs text-[13px] transition">
+                <button onclick="setFilterMode('RISK_HIGH')" data-mode="RISK_HIGH" class="pill-mode px-2 py-1.5 rounded-lg font-semibold text-rose-700 dark:text-rose-400 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 shadow-xs text-[12.5px] transition">
                     <i class="fa-solid fa-shield-halved mr-1 text-rose-600 text-[11px]"></i>Rủi Ro Cao (242)
                 </button>
-                <button onclick="setFilterMode('RISK_MEDIUM')" data-mode="RISK_MEDIUM" class="pill-mode px-2.5 py-1.5 rounded-lg font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 shadow-xs text-[13px] transition">
+                <button onclick="setFilterMode('RISK_MEDIUM')" data-mode="RISK_MEDIUM" class="pill-mode px-2 py-1.5 rounded-lg font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 shadow-xs text-[12.5px] transition">
                     <i class="fa-solid fa-circle-check mr-1 text-emerald-600 text-[11px]"></i>Thông Quan Ngay (846)
                 </button>
-                <button onclick="setFilterMode('MEPS')" data-mode="MEPS" class="pill-mode px-2.5 py-1.5 rounded-lg font-semibold text-purple-700 dark:text-purple-300 bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800 shadow-xs text-[13px] transition">
+                <button onclick="setFilterMode('MEPS')" data-mode="MEPS" class="pill-mode px-2 py-1.5 rounded-lg font-semibold text-purple-700 dark:text-purple-300 bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800 shadow-xs text-[12.5px] transition">
                     <i class="fa-solid fa-bolt mr-1 text-purple-500 text-[11px]"></i>Dán Nhãn NL (20)
                 </button>
-                <button onclick="setFilterMode('MAY_CU')" data-mode="MAY_CU" class="pill-mode px-2.5 py-1.5 rounded-lg font-semibold text-amber-700 dark:text-amber-300 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 shadow-xs text-[13px] transition">
-                    <i class="fa-solid fa-gear mr-1 text-amber-500 text-[11px]"></i>Máy Cũ (41)
+                <button onclick="setFilterMode('MAY_CU')" data-mode="MAY_CU" class="pill-mode px-2 py-1.5 rounded-lg font-semibold text-rose-800 dark:text-rose-300 bg-rose-100/80 hover:bg-rose-200/80 dark:bg-rose-950/50 border border-rose-300 dark:border-rose-800 shadow-xs text-[12.5px] transition" title="Danh mục CNTT cũ cấm nhập khẩu (TT 63/2026/TT-BKHCN)">
+                    <i class="fa-solid fa-ban mr-1 text-rose-600 text-[11px]"></i>Máy Cũ Cấm Nhập (39)
+                </button>
+                <button onclick="setFilterMode('TT56')" data-mode="TT56" class="pill-mode px-2 py-1.5 rounded-lg font-semibold text-amber-800 dark:text-amber-300 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 shadow-xs text-[12.5px] transition" title="Tra cứu điều kiện nhập khẩu máy móc, thiết bị đã qua sử dụng (TT 56/2026/TT-BKHCN)">
+                    <i class="fa-solid fa-gear mr-1 text-amber-600 text-[11px]"></i>Nhập Khẩu Máy Cũ
                 </button>
             </div>
 
-            <!-- 3. Dropdown Chọn Bộ Quản Lý Tinh Gọn (Nền trắng riêng biệt, bo góc đổ bóng nhẹ) -->
+            <!-- 3. Dropdown Chọn Bộ Quản Lý Tinh Gọn -->
             <div class="relative shrink-0">
-                <select id="select-ministry" onchange="onMinistryChange(this.value)" class="float-input appearance-none pl-2.5 pr-7 py-1.5 rounded-lg text-[13px] font-semibold text-slate-900 dark:text-slate-100 cursor-pointer transition">
-                    <option value="ALL">🏛️ Tất Cả 7 Bộ Quản Lý (1149)</option>
+                <select id="select-ministry" onchange="onMinistryChange(this.value)" class="float-input appearance-none pl-2.5 pr-6 py-1.5 rounded-lg text-[12.5px] font-semibold text-slate-900 dark:text-slate-100 cursor-pointer transition">
+                    <option value="ALL">🏛️ 7 Bộ Quản Lý (1149)</option>
                     <option value="Bộ Nông nghiệp và Môi trường">🏛️ Bộ NN & Môi trường (458)</option>
                     <option value="Bộ Khoa học và Công nghệ">🏛️ Bộ Khoa học & CN (409)</option>
                     <option value="Bộ Công Thương">🏛️ Bộ Công Thương (102)</option>
@@ -344,6 +347,9 @@
 
         <!-- TAB VĂN BẢN: THƯ VIỆN PHÁP QUY & ĐÍNH KÈM (render bởi van-ban.js) -->
         <div id="layout-docs-view" class="hidden"></div>
+
+        <!-- TAB TRA CỨU TT 56/2026/TT-BKHCN: MÁY MÓC THIẾT BỊ CŨ (render bởi tt56.js) -->
+        <div id="layout-tt56-view" class="hidden"></div>
 
         <!-- EMPTY STATE -->
         <div id="empty-state" class="float-surface rounded-2xl p-12 text-center space-y-3 hidden">
@@ -448,7 +454,7 @@
                 if (currentFilterMode === 'RISK_HIGH' && regime !== 'RISK_HIGH') return false;
                 if (currentFilterMode === 'RISK_MEDIUM' && regime !== 'RISK_MEDIUM') return false;
                 if (currentFilterMode === 'MEPS' && regime !== 'MEPS') return false;
-                if (currentFilterMode === 'MAY_CU' && regime !== 'MAY_CU' && regime !== 'PROHIBITED') return false;
+                if (currentFilterMode === 'MAY_CU' && regime !== 'PROHIBITED') return false;
 
                 // 2. Lọc theo Bộ Quản Lý (Dropdown)
                 if (selectedMinistry !== 'ALL' && item.ministry !== selectedMinistry) return false;
@@ -1174,7 +1180,7 @@
             currentFilterMode = mode;
             document.querySelectorAll('#category-pills .pill-mode').forEach(btn => {
                 if (btn.getAttribute('data-mode') === mode) {
-                    btn.className = "pill-mode px-2.5 py-1 rounded-lg font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-xs text-[13px] transition";
+                    btn.className = "pill-mode px-2 py-1.5 rounded-lg font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-xs text-[12.5px] transition";
                 } else {
                     let borderClass = "border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800";
                     if (btn.getAttribute('data-mode') === 'RISK_HIGH') {
@@ -1184,17 +1190,27 @@
                     } else if (btn.getAttribute('data-mode') === 'MEPS') {
                         borderClass = "border border-purple-200 dark:border-purple-800 text-purple-700 dark:text-purple-300 bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/40";
                     } else if (btn.getAttribute('data-mode') === 'MAY_CU') {
-                        borderClass = "border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40";
+                        borderClass = "border border-rose-300 dark:border-rose-800 text-rose-800 dark:text-rose-300 bg-rose-100/80 hover:bg-rose-200/80 dark:bg-rose-950/50";
+                    } else if (btn.getAttribute('data-mode') === 'TT56') {
+                        borderClass = "border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40";
                     }
-                    btn.className = `pill-mode px-2.5 py-1 rounded-lg font-semibold text-[13px] transition ${borderClass}`;
+                    btn.className = `pill-mode px-2 py-1.5 rounded-lg font-semibold text-[12.5px] transition ${borderClass}`;
                 }
             });
+            if (mode === 'TT56') {
+                if (typeof window.openTT56View === 'function') window.openTT56View();
+                return;
+            }
+            if (typeof window.closeTT56View === 'function') window.closeTT56View();
             selectedItemIndex = 0;
             renderLimit = RENDER_PAGE_SIZE;
             render();
         }
 
         function onMinistryChange(val) {
+            if (currentFilterMode === 'TT56') {
+                setFilterMode('ALL');
+            }
             selectedMinistry = val;
             selectedItemIndex = 0;
             renderLimit = RENDER_PAGE_SIZE;
@@ -1333,5 +1349,7 @@
 </script>
 <!-- Tab Văn bản: thư viện pháp quy & đính kèm tài liệu -->
 <script src="./van-ban.js"></script>
+<!-- Tab Tra cứu Thông tư 56/2026/TT-BKHCN (máy móc, thiết bị đã qua sử dụng) -->
+<script src="./tt56.js"></script>
 </body>
 </html>

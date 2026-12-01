@@ -464,9 +464,10 @@
         if (btn) btn.className = docsMode ? BTN_ACTIVE : BTN_IDLE;
         const ids = ['btn-layout-dual', 'btn-layout-cards', 'btn-layout-table'];
         if (docsMode) {
+            if (window.closeTT56View) window.closeTT56View();
             savedLayoutClasses = ids.map(id => { const b = document.getElementById(id); return b ? b.className : ''; });
             ids.forEach(id => { const b = document.getElementById(id); if (b) b.className = LAYOUT_IDLE; });
-            if (!document.getElementById('docs-user-grid')) { renderShell(); loadUserDocs(); checkAvailability(); }
+            if (!document.getElementById('docs-table-body')) { renderShell(); loadUserDocs(); checkAvailability(); }
             else renderLists();
             try { history.replaceState(null, '', '#van-ban'); } catch (e) { }
         } else {
@@ -477,6 +478,7 @@
     }
 
     window.toggleDocsView = () => setDocsMode(!docsMode);
+    window.closeDocsView = () => { if (docsMode) setDocsMode(false); };
     window.showDocsView = () => setDocsMode(true);
 
     // Khi bấm chuyển layout (2 cột / thẻ / bảng) thì tự thoát tab Văn bản
