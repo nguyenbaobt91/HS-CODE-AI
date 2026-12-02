@@ -346,7 +346,8 @@
     <script defer src="hs_classifier_v2.js?v=20261130"></script>
     <script defer src="report_renderer_v2.js?v=20261130"></script>
     <script defer src="tabs_v2.js?v=20261130"></script>
-    <script defer src="app_ui_v2.js?v=20261130"></script>
+    <script defer src="sen_tab_v2.js?v=20261202"></script>
+    <script defer src="app_ui_v2.js?v=20261202"></script>
 </head>
 <body class="has-portal-rail text-slate-900 dark:text-slate-100 min-h-screen" style="--portal-max:1280px">
     <!-- 2 lớp nền cố định (Cảng Biển Thông Minh + Sương mù tâm điểm) -->
@@ -397,12 +398,12 @@
                 <button onclick="AppUIv2.switchTab('notes')" id="tab-btn-notes" class="tab-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white/12 text-slate-100 border border-white/20 hover:bg-white/22 hover:border-cyan-300/60 hover:text-white transition-all duration-150 flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
                     <i class="fa-solid fa-book-open text-amber-300"></i><span>Chú Giải WCO 2022</span>
                 </button>
+                <button onclick="AppUIv2.switchTab('sen')" id="tab-btn-sen" class="tab-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white/12 text-slate-100 border border-white/20 hover:bg-white/22 hover:border-cyan-300/60 hover:text-white transition-all duration-150 flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+                    <i class="fa-solid fa-book-bookmark text-teal-300"></i><span>Chú Giải SEN 2022</span>
+                </button>
             </nav>
 
             <div class="flex items-center space-x-2 shrink-0">
-                <button type="button" onclick="AppUIv2.openGuideModal()" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-400/20 text-amber-100 hover:bg-amber-400/30 border border-amber-300/45 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shrink-0">
-                    <i class="fa-solid fa-circle-question text-amber-300 text-sm"></i><span class="hidden md:inline">Hướng Dẫn</span>
-                </button>
                 <button type="button" onclick="AppUIv2.toggleDarkMode()" class="w-9 h-9 rounded-full bg-white/15 text-amber-200 hover:bg-white/25 flex items-center justify-center transition-all cursor-pointer border border-white/30 shrink-0" title="Chuyển chế độ Sáng / Tối">
                     <svg class="w-4 h-4 dark:hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
                     <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -1175,6 +1176,64 @@
                     </div>
                 </div>
 
+            </div>
+        </div>
+
+        <!-- ==================== TAB 6: CHÚ GIẢI BỔ SUNG SEN AHTN 2022 ==================== -->
+        <div id="tab-sen" class="hidden space-y-4">
+            <!-- Header gọn 1 hàng ngang -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-900/15 dark:border-white/15">
+                <div class="space-y-0.5">
+                    <h2 class="text-lg sm:text-xl font-black text-slate-950 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-book-bookmark text-teal-700 dark:text-teal-300"></i>
+                        <span>Chú Giải Bổ Sung SEN AHTN 2022 (Song Ngữ Việt – Anh)</span>
+                    </h2>
+                    <p id="sen-meta-info" class="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        Ban hành kèm Công văn 3866/TCHQ-TXNK ngày 24/07/2023 của Tổng cục Hải quan
+                    </p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="./sen_ahtn_2022.pdf" target="_blank" rel="noopener"
+                       class="float-input inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-rose-800 dark:text-rose-200 hover:border-rose-500/60 transition-all whitespace-nowrap">
+                        <i class="fa-solid fa-file-pdf text-rose-600 dark:text-rose-400"></i><span>Xem PDF gốc (5.3 MB)</span>
+                    </a>
+                    <a href="./sen_ahtn_2022.pdf" download="Chu_giai_SEN_AHTN_2022_Light.pdf"
+                       class="float-input inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-cyan-900 dark:text-cyan-200 hover:border-cyan-500/60 transition-all whitespace-nowrap">
+                        <i class="fa-solid fa-download text-cyan-700 dark:text-cyan-300"></i><span>Tải PDF nén</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left Sidebar: Search + Chapter Filter + Entries List -->
+                <div class="lg:col-span-4 xl:col-span-3 space-y-2.5 lg:sticky lg:top-20">
+                    <div class="space-y-2">
+                        <div class="relative w-full">
+                            <input type="text" id="sen-search-input" oninput="SenTabV2.handleSearchInput()"
+                                   placeholder="Nhập mã HS (0901, 0301.99.34), từ khóa..."
+                                   class="float-input w-full pl-8 pr-3 py-2 rounded-full text-[13px] font-semibold text-slate-950 dark:text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition-all">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <select id="sen-chapter-filter" onchange="SenTabV2.filterEntries()"
+                                    class="float-input flex-1 min-w-0 px-3 py-2 rounded-full text-[13px] font-bold text-slate-950 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-500 cursor-pointer">
+                                <option value="all">Tất cả 96 Chương</option>
+                            </select>
+                            <span id="sen-result-count" class="text-[11px] font-extrabold text-slate-700 dark:text-slate-300 whitespace-nowrap px-1">418 mục</span>
+                        </div>
+                    </div>
+
+                    <div id="sen-entries-list" class="space-y-1.5 max-h-[calc(100vh-290px)] min-h-[420px] overflow-y-auto custom-scrollbar pr-1.5 pt-1">
+                        <!-- Rendered by SenTabV2 -->
+                    </div>
+                </div>
+
+                <!-- Right Main Panel: Detailed Bilingual SEN View -->
+                <div class="lg:col-span-8 xl:col-span-9 lg:border-l border-slate-900/15 dark:border-white/15 lg:pl-6 space-y-2">
+                    <div class="float-surface min-h-[600px] space-y-4" id="sen-detail-panel">
+                        <!-- Rendered by SenTabV2 -->
+                    </div>
+                </div>
             </div>
         </div>
 

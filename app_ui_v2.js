@@ -54,7 +54,7 @@
     }
 
     function switchTab(tabKey) {
-        const tabs = ['propose', 'batch', 'tree', 'rules', 'notes'];
+        const tabs = ['propose', 'batch', 'tree', 'rules', 'notes', 'sen'];
         tabs.forEach(t => {
             const pane = document.getElementById(`tab-${t}`);
             const btn = document.getElementById(`tab-btn-${t}`);
@@ -83,6 +83,8 @@
                 wcoInp.addEventListener('input', window.handleWcoSearchInput);
             }
             if (typeof window.filterWCONotes === 'function') window.filterWCONotes();
+        } else if (tabKey === 'sen') {
+            if (window.SenTabV2 && typeof window.SenTabV2.init === 'function') window.SenTabV2.init();
         } else if (tabKey === 'batch') {
             if (typeof window.setupExcelDropzone === 'function') window.setupExcelDropzone();
         }
