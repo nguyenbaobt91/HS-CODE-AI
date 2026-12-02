@@ -1964,6 +1964,317 @@ textarea.search-input,
 .hc-footer-badges { font-size: 13px !important; }
 .hc-footer-legal { font-size: 14px !important; }
 
+/* ============================================================================
+   TAB 1 (TỔNG QUAN) — TRUE FRAMELESS KHÔNG VIỀN KHUNG (CHUẨN SKILL /WEB v1.2.2)
+   Bỏ hoàn toàn hộp trắng lồng hộp, giữ vạch nhấn màu & đường kẻ mảnh sắc nét
+   ============================================================================ */
+#tab-overview .infog-auth-grid {
+  gap: 24px !important;
+}
+#tab-overview .infog-auth-col,
+html.dark #tab-overview .infog-auth-col {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 12px 4px 4px !important;
+}
+#tab-overview .infog-auth-col:first-child {
+  border-top: 3px solid #0284c7 !important;
+}
+#tab-overview .infog-auth-col:last-child {
+  border-top: 3px solid #7c3aed !important;
+}
+#tab-overview .infog-auth-head {
+  padding-bottom: 10px !important;
+  margin-bottom: 4px !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.14) !important;
+}
+html.dark #tab-overview .infog-auth-head {
+  border-bottom-color: rgba(255, 255, 255, 0.14) !important;
+}
+#tab-overview .infog-node,
+html.dark #tab-overview .infog-node {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.11) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 10px 6px !important;
+  transition: background 0.15s ease;
+}
+html.dark #tab-overview .infog-node {
+  border-bottom-color: rgba(255, 255, 255, 0.10) !important;
+}
+#tab-overview .infog-node:last-child {
+  border-bottom: none !important;
+}
+#tab-overview .infog-node:hover {
+  background: rgba(194, 97, 15, 0.06) !important;
+}
+html.dark #tab-overview .infog-node:hover {
+  background: rgba(251, 146, 60, 0.09) !important;
+}
+html:not(.dark) #tab-overview .infog-node-text {
+  color: #111827 !important;
+  font-weight: 600 !important;
+}
+
+/* Khối 2: Bộ 3 Nghị định cốt lõi — Không hộp trắng, 3 cột phân tách bằng đường kẻ mảnh */
+#tab-overview .decree-grid {
+  gap: 20px !important;
+}
+#tab-overview .decree-card,
+html.dark #tab-overview .decree-card {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 12px 10px 6px 4px !important;
+}
+#tab-overview .decree-card:nth-child(1) { border-top: 3px solid #0284c7 !important; }
+#tab-overview .decree-card:nth-child(2) { border-top: 3px solid #dc2626 !important; }
+#tab-overview .decree-card:nth-child(3) { border-top: 3px solid #059669 !important; }
+@media (min-width: 901px) {
+  #tab-overview .decree-card:not(:last-child) {
+    border-right: 1px solid rgba(15, 23, 42, 0.12) !important;
+    padding-right: 18px !important;
+  }
+  html.dark #tab-overview .decree-card:not(:last-child) {
+    border-right-color: rgba(255, 255, 255, 0.12) !important;
+  }
+}
+html:not(.dark) #tab-overview .decree-card-head { color: #111827 !important; }
+html:not(.dark) #tab-overview .decree-card ul { color: #1f2937 !important; font-weight: 500 !important; }
+
+/* Khối 3: 3 Thủ tục Nhập khẩu Trọng tâm — Timeline & 3 cột không hộp trắng */
+#tab-overview .infog-timeline,
+html.dark #tab-overview .infog-timeline {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid rgba(15, 23, 42, 0.14) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.14) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 11px 4px !important;
+}
+html.dark #tab-overview .infog-timeline {
+  border-top-color: rgba(255, 255, 255, 0.14) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.14) !important;
+}
+html:not(.dark) #tab-overview .infog-tl-step { color: #111827 !important; }
+#tab-overview .infog-proc-grid {
+  gap: 20px !important;
+}
+#tab-overview .infog-proc-card,
+html.dark #tab-overview .infog-proc-card {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+#tab-overview .infog-proc-banner {
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+#tab-overview .infog-proc-body {
+  padding: 12px 4px 4px !important;
+}
+#tab-overview .infog-row {
+  border-bottom: 1px solid rgba(15, 23, 42, 0.11) !important;
+}
+html.dark #tab-overview .infog-row {
+  border-bottom-color: rgba(255, 255, 255, 0.10) !important;
+}
+#tab-overview .infog-row-ico {
+  background: rgba(15, 23, 42, 0.06) !important;
+}
+html.dark #tab-overview .infog-row-ico {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+html:not(.dark) #tab-overview .infog-row-lbl { color: #334155 !important; font-weight: 800 !important; }
+html:not(.dark) #tab-overview .infog-row-val { color: #111827 !important; font-weight: 600 !important; }
+
+/* ============================================================================
+   TAB 5 (TIỆN ÍCH) — TRUE FRAMELESS KHÔNG VIỀN KHUNG (CHUẨN SKILL /WEB v1.2.2)
+   Bỏ hộp trắng bảng cộng dồn, Ma trận Miễn trừ & 3 cột An toàn NĐ 25/2026
+   ============================================================================ */
+#tab-tools > .grid-2 {
+  gap: 28px !important;
+}
+@media (min-width: 901px) {
+  #tab-tools > .grid-2 > .card:first-child {
+    border-right: 1px solid rgba(15, 23, 42, 0.12) !important;
+    padding-right: 24px !important;
+  }
+  html.dark #tab-tools > .grid-2 > .card:first-child {
+    border-right-color: rgba(255, 255, 255, 0.12) !important;
+  }
+}
+
+/* Radio mục đích sử dụng & khung kết quả phẳng dịu mắt */
+#tab-tools [style*="var(--gray-50)"] {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.14) !important;
+  border-radius: 0 !important;
+  padding: 6px 2px 10px !important;
+}
+html.dark #tab-tools [style*="var(--gray-50)"] {
+  border-bottom-color: rgba(255, 255, 255, 0.14) !important;
+}
+html:not(.dark) #tab-tools .res-box-success {
+  background: rgba(16, 185, 129, 0.09) !important;
+  border: none !important;
+  border-left: 4px solid #10b981 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+html:not(.dark) #tab-tools .res-box-warning {
+  background: rgba(245, 158, 11, 0.10) !important;
+  border: none !important;
+  border-left: 4px solid #f59e0b !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+html:not(.dark) #tab-tools .res-box-danger {
+  background: rgba(239, 68, 68, 0.09) !important;
+  border: none !important;
+  border-left: 4px solid #ef4444 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+html:not(.dark) #tab-tools #accident-summary {
+  background: rgba(16, 185, 129, 0.10) !important;
+  border: none !important;
+  border-left: 4px solid #10b981 !important;
+  border-radius: 8px !important;
+  color: #065f46 !important;
+}
+
+/* Bảng tính cộng dồn & Ma trận Miễn trừ 3 cột — 100% Không khung */
+#tab-tools .table-responsive,
+html.dark #tab-tools .table-responsive {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+#tab-tools table,
+html.dark #tab-tools table {
+  background: transparent !important;
+  border-collapse: collapse;
+}
+#tab-tools tbody tr {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.11) !important;
+  transition: background 0.15s ease;
+}
+html:not(.dark) #tab-tools tbody tr:nth-child(even) {
+  background: rgba(15, 23, 42, 0.032) !important;
+}
+html.dark #tab-tools tbody tr {
+  border-bottom-color: rgba(255, 255, 255, 0.10) !important;
+}
+#tab-tools tbody tr:hover {
+  background: rgba(194, 97, 15, 0.07) !important;
+}
+html.dark #tab-tools tbody tr:hover {
+  background: rgba(251, 146, 60, 0.10) !important;
+}
+#tab-tools tbody td {
+  background: transparent !important;
+  border: none !important;
+  color: #111827 !important;
+  font-weight: 500;
+}
+html.dark #tab-tools tbody td {
+  color: #e2e8f0 !important;
+}
+
+/* 3 cột Tóm tắt An toàn NĐ 25/2026 — Không hộp trắng, vạch màu nhấn trên đầu */
+#tab-tools .decree-grid {
+  gap: 20px !important;
+}
+#tab-tools .decree-card,
+html.dark #tab-tools .decree-card {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 12px 10px 6px 4px !important;
+}
+#tab-tools .decree-card:nth-child(1) { border-top: 3px solid #0284c7 !important; }
+#tab-tools .decree-card:nth-child(2) { border-top: 3px solid #d97706 !important; }
+#tab-tools .decree-card:nth-child(3) { border-top: 3px solid #dc2626 !important; }
+@media (min-width: 901px) {
+  #tab-tools .decree-card:not(:last-child) {
+    border-right: 1px solid rgba(15, 23, 42, 0.12) !important;
+    padding-right: 18px !important;
+  }
+  html.dark #tab-tools .decree-card:not(:last-child) {
+    border-right-color: rgba(255, 255, 255, 0.12) !important;
+  }
+}
+html:not(.dark) #tab-tools .decree-card-head { color: #111827 !important; }
+html:not(.dark) #tab-tools .decree-card ul { color: #1f2937 !important; font-weight: 500 !important; }
+
+/* ============================================================================
+   TAB 7 (MIỄN TRỪ NĐ 26) — TRUE FRAMELESS KHÔNG VIỀN KHUNG (SKILL /WEB v1.2.2)
+   Bỏ hoàn toàn hộp trắng .ex-item-card, giữ nguyên vạch màu nhấn & kẻ mảnh
+   ============================================================================ */
+#tab-exemptions .ex-item-grid,
+#tab-exemptions .grid-2 {
+  gap: 18px 22px !important;
+}
+#tab-exemptions .ex-item-card,
+html.dark #tab-exemptions .ex-item-card {
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border-right: none !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.12) !important;
+  padding: 12px 6px 14px !important;
+  transition: background 0.15s ease !important;
+}
+html.dark #tab-exemptions .ex-item-card {
+  border-bottom-color: rgba(255, 255, 255, 0.11) !important;
+}
+/* Mục 1, 2, 4 dùng vạch nhấn trên đầu (inline border-top) -> bỏ viền trái thừa */
+#ex-sec-1 .ex-item-card,
+#ex-sec-2 .ex-item-card,
+#ex-sec-4 .ex-item-card {
+  border-left: none !important;
+}
+/* Mục 3, 5 dùng vạch nhấn bên trái (inline border-left) -> bỏ viền trên thừa & đệm trái gọn */
+#ex-sec-3 .ex-item-card,
+#ex-sec-5 .ex-item-card {
+  border-top: none !important;
+  padding-left: 14px !important;
+}
+#tab-exemptions .ex-item-card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  background: rgba(194, 97, 15, 0.055) !important;
+}
+html.dark #tab-exemptions .ex-item-card:hover {
+  background: rgba(251, 146, 60, 0.085) !important;
+}
+html:not(.dark) #tab-exemptions .ex-item-title {
+  color: #111827 !important;
+  font-weight: 800 !important;
+}
+html:not(.dark) #tab-exemptions .ex-item-desc {
+  color: #1f2937 !important;
+  font-weight: 500 !important;
+}
+html:not(.dark) #tab-exemptions .ex-item-ex {
+  color: #065f46 !important;
+  font-weight: 600 !important;
+  background: rgba(16, 185, 129, 0.09) !important;
+}
+
 </style>
 
 
