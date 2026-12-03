@@ -854,9 +854,14 @@
         if (scrollBtn) {
             const toggleScrollBtn = () => {
                 const show = window.scrollY > 120;
-                scrollBtn.classList.toggle('opacity-0', !show);
-                scrollBtn.classList.toggle('pointer-events-none', !show);
+                scrollBtn.dataset.shown = show ? '1' : '0';
+                scrollBtn.style.opacity = show ? '1' : '0';
+                scrollBtn.style.pointerEvents = show ? 'auto' : 'none';
+                scrollBtn.style.transform = show ? 'translateY(0)' : 'translateY(10px)';
             };
+            scrollBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
             window.addEventListener('scroll', toggleScrollBtn, { passive: true });
             toggleScrollBtn();
         }
