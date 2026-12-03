@@ -515,7 +515,7 @@ const CASE_STUDY_SAMPLES = {
         const container = document.getElementById('inline-pdf-container');
         const btn = document.getElementById('btn-load-pdf');
         if (container) {
-            container.innerHTML = `<iframe src="pdf_docs/hqkv8.pdf#page=${pageNum}&zoom=105" class="w-full h-[600px] rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950" title="HQKV8 PDF Viewer" loading="lazy"></iframe>`;
+            container.innerHTML = `<iframe src="pdf_docs/hqkv8.pdf#page=${pageNum}&navpanes=0&view=FitH" class="w-full h-[600px] rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950" title="HQKV8 PDF Viewer" loading="lazy"></iframe>`;
             if (btn) btn.classList.add('hidden');
         }
     }
@@ -540,8 +540,8 @@ const CASE_STUDY_SAMPLES = {
         const chMeta = (root.WCO_CHAPTERS_DATA && root.WCO_CHAPTERS_DATA[`CH_${padChapter}`]) || {};
         const chStartPage = chMeta.page_hqkv8 || item.chapter_page || 1;
         const relChapterPage = Math.max(1, pageNumHQKV8 - chStartPage + 1);
-        const chapterPdfUrl = `pdf_docs/chapters/ch_${padChapter}.pdf#page=${relChapterPage}&zoom=110`;
-        const chapterOpenUrl = `pdf_docs/chapters/ch_${padChapter}.pdf#page=${relChapterPage}`;
+        const chapterPdfUrl = `pdf_docs/chapters/ch_${padChapter}.pdf#page=${relChapterPage}&navpanes=0&view=FitH`;
+        const chapterOpenUrl = `pdf_docs/chapters/ch_${padChapter}.pdf#page=${relChapterPage}&navpanes=0&view=FitH`;
 
         const rightContainer = document.getElementById('wco-detail-panel');
         if (rightContainer) {
@@ -554,7 +554,7 @@ const CASE_STUDY_SAMPLES = {
                                 <h3 class="text-sm font-bold text-slate-900 dark:text-white truncate" title="${item.title || ''}">${item.title || 'Chú giải HS 2022 Nhóm ' + formattedHead}</h3>
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0 flex-wrap sm:flex-nowrap">
-                                <a href="pdf_docs/hqkv8.pdf#page=${pageNumHQKV8}" target="_blank" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-bold text-[11px] flex items-center gap-1 shadow-sm whitespace-nowrap"><i class="fa-solid fa-book-open text-[10px]"></i><span>Đến Trang ${pageNumHQKV8}</span></a>
+                                <a href="pdf_docs/hqkv8.pdf#page=${pageNumHQKV8}&navpanes=0&view=FitH" target="_blank" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-bold text-[11px] flex items-center gap-1 shadow-sm whitespace-nowrap"><i class="fa-solid fa-book-open text-[10px]"></i><span>Đến Trang ${pageNumHQKV8}</span></a>
                                 <a href="${chapterOpenUrl}" target="_blank" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-[11px] flex items-center gap-1 shadow-sm whitespace-nowrap"><i class="fa-solid fa-bolt text-yellow-300 text-[10px]"></i><span>Mở Chương ${chapterNum}</span></a>
                                 <a href="pdf_docs/hqkv8.pdf" target="_blank" class="px-2 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 font-semibold text-[11px] border border-amber-500/30 flex items-center gap-1 whitespace-nowrap"><i class="fa-solid fa-file-pdf text-[10px] text-rose-500"></i><span>2.409 Trang</span></a>
                                 <button onclick="copyWCOCitation('${key}')" class="px-2 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-[11px] font-semibold flex items-center gap-1 cursor-pointer"><i class="fa-solid fa-copy text-[10px]"></i><span>Copy</span></button>

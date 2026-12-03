@@ -194,7 +194,7 @@
         const detailEl = document.getElementById('sen-detail-panel');
         if (!detailEl) return;
 
-        const pdfPageUrl = `./sen_ahtn_2022.pdf#page=${e.p}`;
+        const pdfPageUrl = `./sen_ahtn_2022.pdf#page=${e.p}&navpanes=0&view=FitH`;
         const codeBadges = (e.codes || []).map(c =>
             `<span class="inline-flex items-center px-2 py-0.5 rounded-md font-mono text-xs font-extrabold bg-cyan-700/12 dark:bg-cyan-500/20 text-cyan-900 dark:text-cyan-200 border border-cyan-700/25 dark:border-cyan-400/30">${esc(c)}</span>`
         ).join(' ');
