@@ -814,22 +814,26 @@
                                 <span>⛔ CẤM NHẬP KHẨU TUYỆT ĐỐI (HÀNG CNTT ĐÃ QUA SỬ DỤNG)</span>
                             </span>
                             <span class="text-xs font-bold text-slate-200 bg-slate-800 px-2 py-0.5 rounded border border-slate-700">
-                                TT 63/2026/TT-BKHCN
+                                TT 63/2026 &amp; TT 71/2026/TT-BKHCN
                             </span>
                         </div>
-                        <div class="flex items-center space-x-2 text-xs py-1 px-2 rounded-lg bg-rose-950/60 border border-rose-800/80 text-rose-200">
+                        <div class="flex items-center space-x-2 text-[13px] py-1 px-2 rounded-lg bg-rose-950/60 border border-rose-800/80 text-rose-200">
                             <i class="fa-solid fa-triangle-exclamation text-rose-400 shrink-0"></i>
-                            <span>Hải quan từ chối tiếp nhận mở tờ khai. Không cho phép nhập khẩu thương mại dưới mọi hình thức.</span>
+                            <span>Cấm nhập khẩu thương mại. Ngoại lệ đặc dụng, NCKH &amp; gia công xuất khẩu thực hiện theo <b>TT 71/2026/TT-BKHCN</b> (hiệu lực 01/01/2027).</span>
                         </div>
                     </div>
                 `;
                 riskDetailHtml = `
                     <div class="font-extrabold text-rose-600 text-sm">⛔ CẤM NHẬP KHẨU THƯƠNG MẠI</div>
-                    <div class="text-[13px] text-slate-700 dark:text-slate-300 font-semibold">Danh mục CNTT cũ cấm nhập khẩu</div>
+                    <div class="text-[13px] text-slate-700 dark:text-slate-300 font-semibold">Danh mục sản phẩm công nghệ số cũ cấm NK</div>
                 `;
                 procedureDetailHtml = `
-                    <div class="text-rose-600 font-semibold mb-0.5">Không được phép nhập khẩu thương mại dưới mọi hình thức.</div>
-                    <div>Chỉ được xem xét trong các trường hợp đặc biệt (nghiên cứu khoa học, làm mẫu...) khi có văn bản chấp thuận của Bộ KH&CN.</div>
+                    <div class="text-rose-700 dark:text-rose-400 font-extrabold mb-1.5">Không được phép nhập khẩu thương mại. Các trường hợp ngoại lệ theo TT 71/2026/TT-BKHCN (hiệu lực 01/01/2027, NĐ 292/2026/NĐ-CP):</div>
+                    <ul class="list-disc pl-5 space-y-1 text-sm font-semibold text-slate-950 dark:text-slate-100">
+                        <li><b>Miễn áp dụng (K3 Đ1):</b> Sản phẩm mẫu đang trong quá trình nghiên cứu, phát triển (R&amp;D) để hoàn thiện sản phẩm.</li>
+                        <li><b>6 trường hợp được cấp phép NK (Đ4 &amp; Đ5):</b> (a) Di chuyển phương tiện SX trong cùng tổ chức; (b) Thiết bị điều khiển, vận hành, kiểm tra dây chuyền SX; (c) Phục vụ trực tiếp SX phần mềm / dịch vụ công nghệ số cho đối tác nước ngoài; (d) Sản phẩm công nghệ số <b>chuyên dùng</b> (SX chuyên môn, phòng thí nghiệm/đo kiểm — <b>tuổi ≤ 3 năm</b>); (đ) Sản phẩm/linh kiện <b>tân trang</b> bảo hành, thay thế khi hãng đã ngừng SX (không bán lại, thu hồi phải tái xuất/tiêu hủy); (2) Phục vụ <b>nghiên cứu khoa học</b>.</li>
+                        <li><b>Gia công xuất khẩu (Đ6):</b> Cấp Giấy phép gia công cho thương nhân nước ngoài để tiêu thụ ở nước ngoài theo Điều 30 NĐ 292/2026/NĐ-CP (phân cấp UBND cấp tỉnh / cơ quan được ủy quyền).</li>
+                    </ul>
                 `;
             } else if (regime === 'MAY_CU') {
                 verdictBanner = `

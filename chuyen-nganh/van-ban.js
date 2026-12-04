@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    // ---------- 1. DANH MỤC VĂN BẢN HỆ THỐNG (14 VĂN BẢN PHÁP QUY TRONG THƯ MỤC TT CAC BO) ----------
+    // ---------- 1. DANH MỤC VĂN BẢN HỆ THỐNG (15 VĂN BẢN PHÁP QUY TRONG THƯ MỤC TT CAC BO) ----------
     const SYSTEM_DOCS = [
         { id: 'tt33',     so: '33/2026/TT-BCT',   loai: 'Thông tư',         date: '30/06/2026', bo: 'BCT',   title: 'Thông tư số 33/2026/TT-BCT',   desc: 'Danh mục sản phẩm, hàng hóa kiểm tra chuyên ngành (rủi ro cao & trung bình) thuộc Bộ Công Thương', file: 'TT CAC BO/33_2026_TT-BCT_710258.doc', size: 371896 },
         { id: 'vbhn49',   so: '49/VBHN-BCT',      loai: 'Văn bản hợp nhất', date: '2025',       bo: 'BCT',   title: 'Văn bản hợp nhất 49/VBHN-BCT', desc: 'Quy định dán nhãn năng lượng cho phương tiện, thiết bị sử dụng năng lượng thuộc Bộ Công Thương', file: 'TT CAC BO/49_VBHN-BCT_678911 (dan nhan nang luong).doc', size: 704000 },
@@ -15,6 +15,7 @@
         { id: 'tt36',     so: '36/2026/TT-BKHCN', loai: 'Thông tư',         date: '30/06/2026', bo: 'BKHCN', title: 'Thông tư số 36/2026/TT-BKHCN', desc: 'Danh mục sản phẩm, hàng hóa kiểm tra chuyên ngành (xăng dầu, điện-điện tử, CNTT, viễn thông) thuộc Bộ KH&CN', file: 'TT CAC BO/36_2026_TT-BKHCN_710259.doc', size: 891225 },
         { id: 'tt56',     so: '56/2026/TT-BKHCN', loai: 'Thông tư',         date: '2026',       bo: 'BKHCN', title: 'Thông tư số 56/2026/TT-BKHCN', desc: 'Quy định nhập khẩu máy móc, thiết bị, dây chuyền công nghệ đã qua sử dụng (tuổi máy ≤ 10 năm)', file: 'TT CAC BO/56_2026_TT-BKHCN_724099.doc', size: 297472 },
         { id: 'tt63',     so: '63/2026/TT-BKHCN', loai: 'Thông tư',         date: '2026',       bo: 'BKHCN', title: 'Thông tư số 63/2026/TT-BKHCN', desc: 'Danh mục sản phẩm công nghệ thông tin đã qua sử dụng cấm nhập khẩu', file: 'TT CAC BO/63_2026_TT-BKHCN DANH MỤC  HÀNG CỦ CẤM NHẬP KHẨU.pdf', size: 642354 },
+        { id: 'tt71',     so: '71/2026/TT-BKHCN', loai: 'Thông tư',         date: '15/11/2026', bo: 'BKHCN', title: 'Thông tư số 71/2026/TT-BKHCN', desc: 'Quy định việc nhập khẩu và gia công cho thương nhân nước ngoài đối với sản phẩm công nghệ số đã qua sử dụng cấm nhập khẩu', file: 'TT CAC BO/71_2026_TT-BKHCN_736160.doc', size: 42660 },
         { id: 'tt41',     so: '41/2026/TT-BXD',   loai: 'Thông tư',         date: '30/06/2026', bo: 'BXD',   title: 'Thông tư số 41/2026/TT-BXD',   desc: 'Danh mục sản phẩm, hàng hóa vật liệu xây dựng kiểm tra chuyên ngành thuộc Bộ Xây dựng', file: 'TT CAC BO/41_2026_TT-BXD_697288.doc', size: 228123 },
         { id: 'tt49bxd',  so: '49/2026/TT-BXD',   loai: 'Thông tư',         date: '2026',       bo: 'BXD',   title: 'Thông tư số 49/2026/TT-BXD',   desc: 'Danh mục sản phẩm, hàng hóa có khả năng gây mất an toàn thuộc Bộ Xây dựng (GTVT & Xây dựng)', file: 'TT CAC BO/49-2026_TT - BXD.pdf', size: 1919044 },
         { id: 'tt16',     so: '16/2026/TT-BNV',   loai: 'Thông tư',         date: '30/06/2026', bo: 'BNV',   title: 'Thông tư số 16/2026/TT-BNV',   desc: 'Danh mục máy, thiết bị, vật tư có yêu cầu nghiêm ngặt về an toàn, vệ sinh lao động (ATVSLĐ)', file: 'TT CAC BO/16_2026_TT-BNV_716907.doc', size: 70502 },
