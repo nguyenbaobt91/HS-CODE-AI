@@ -1249,27 +1249,6 @@ html.dark .decree-card { background: rgba(30, 41, 59, 0.7); border-color: rgba(1
 .decree-card ul { margin: 4px 0 0 0; padding-left: 17px; font-size: 12.8px; line-height: 1.6; color: var(--gray-700); }
 html.dark .decree-card ul { color: #cbd5e1; }
 
-/* Collapsible Step-by-Step Image Gallery in Tab 3 */
-.guide-gallery-details { margin-top: 18px; border: 1px solid var(--gray-200); border-radius: var(--radius-md); background: var(--gray-50); overflow: hidden; }
-html.dark .guide-gallery-details { background: rgba(15, 23, 42, 0.55); border-color: rgba(148, 163, 184, 0.22); }
-.guide-gallery-details > summary { padding: 11px 16px; cursor: pointer; font-weight: 700; font-size: 13.5px; color: var(--primary); display: flex; align-items: center; justify-content: space-between; user-select: none; list-style: none; }
-.guide-gallery-details > summary::-webkit-details-marker { display: none; }
-.guide-gallery-details[open] > summary { border-bottom: 1px solid var(--gray-200); }
-html.dark .guide-gallery-details[open] > summary { border-bottom-color: rgba(148, 163, 184, 0.2); }
-.guide-gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; padding: 14px; }
-.guide-img-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: 8px; overflow: hidden; cursor: zoom-in; transition: transform 0.18s ease, box-shadow 0.18s ease; }
-.guide-img-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12); }
-html.dark .guide-img-card { background: rgba(30, 41, 59, 0.85); border-color: rgba(148, 163, 184, 0.22); }
-.guide-img-card img { width: 100%; height: 140px; object-fit: cover; display: block; background: #0f172a; }
-.guide-img-cap { padding: 7px 10px; font-size: 12px; font-weight: 600; color: var(--gray-700); line-height: 1.35; }
-html.dark .guide-img-cap { color: #cbd5e1; }
-
-/* Lightbox */
-#img-lightbox { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(2, 6, 23, 0.88); align-items: center; justify-content: center; flex-direction: column; padding: 24px; cursor: zoom-out; }
-#img-lightbox.open { display: flex; }
-#img-lightbox img { max-width: 94vw; max-height: 82vh; border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); border: 2px solid rgba(255,255,255,0.2); }
-#img-lightbox-caption { color: #f8fafc; font-size: 14px; font-weight: 600; margin-top: 12px; text-align: center; }
-
 /* Exemption Matrix Table */
 .exempt-matrix th, .exempt-matrix td { font-size: 12.8px; padding: 9px 10px; }
 .btn-word-sec { background: #0f766e; color: #ffffff !important; border: none; }
@@ -1977,7 +1956,8 @@ html.dark #tab-overview .infog-auth-col {
   border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  padding: 12px 4px 4px !important;
+  padding: 8px 4px 2px !important;
+  gap: 0 !important;
 }
 #tab-overview .infog-auth-col:first-child {
   border-top: 3px solid #0284c7 !important;
@@ -1986,8 +1966,8 @@ html.dark #tab-overview .infog-auth-col {
   border-top: 3px solid #7c3aed !important;
 }
 #tab-overview .infog-auth-head {
-  padding-bottom: 10px !important;
-  margin-bottom: 4px !important;
+  padding-bottom: 6px !important;
+  margin-bottom: 2px !important;
   border-bottom: 1px solid rgba(15, 23, 42, 0.14) !important;
 }
 html.dark #tab-overview .infog-auth-head {
@@ -2000,8 +1980,13 @@ html.dark #tab-overview .infog-node {
   border-bottom: 1px solid rgba(15, 23, 42, 0.11) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  padding: 10px 6px !important;
+  padding: 5px 6px !important;
+  min-height: 0 !important;
   transition: background 0.15s ease;
+}
+#tab-overview .infog-node-badge {
+  padding: 2px 8px !important;
+  line-height: 1.3 !important;
 }
 html.dark #tab-overview .infog-node {
   border-bottom-color: rgba(255, 255, 255, 0.10) !important;
@@ -2047,7 +2032,7 @@ html.dark #tab-overview .decree-card {
 html:not(.dark) #tab-overview .decree-card-head { color: #111827 !important; }
 html:not(.dark) #tab-overview .decree-card ul { color: #1f2937 !important; font-weight: 500 !important; }
 
-/* Khối 3: 3 Thủ tục Nhập khẩu Trọng tâm — Timeline & 3 cột không hộp trắng */
+/* Khối 3: 3 Thủ tục Nhập khẩu Trọng tâm — Timeline & 3 cột không hộp trắng (gọn chiều cao) */
 #tab-overview .infog-timeline,
 html.dark #tab-overview .infog-timeline {
   background: transparent !important;
@@ -2056,7 +2041,8 @@ html.dark #tab-overview .infog-timeline {
   border-bottom: 1px solid rgba(15, 23, 42, 0.14) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  padding: 11px 4px !important;
+  padding: 6px 4px !important;
+  margin-bottom: 10px !important;
 }
 html.dark #tab-overview .infog-timeline {
   border-top-color: rgba(255, 255, 255, 0.14) !important;
@@ -2064,7 +2050,7 @@ html.dark #tab-overview .infog-timeline {
 }
 html:not(.dark) #tab-overview .infog-tl-step { color: #111827 !important; }
 #tab-overview .infog-proc-grid {
-  gap: 20px !important;
+  gap: 16px !important;
 }
 #tab-overview .infog-proc-card,
 html.dark #tab-overview .infog-proc-card {
@@ -2076,21 +2062,38 @@ html.dark #tab-overview .infog-proc-card {
 #tab-overview .infog-proc-banner {
   border-radius: 10px !important;
   box-shadow: none !important;
+  padding: 8px 14px !important;
 }
 #tab-overview .infog-proc-body {
-  padding: 12px 4px 4px !important;
+  padding: 6px 4px 2px !important;
+  gap: 0 !important;
 }
 #tab-overview .infog-row {
   border-bottom: 1px solid rgba(15, 23, 42, 0.11) !important;
+  padding: 5px 2px !important;
+  gap: 8px !important;
+}
+#tab-overview .infog-row:last-child {
+  border-bottom: none !important;
 }
 html.dark #tab-overview .infog-row {
   border-bottom-color: rgba(255, 255, 255, 0.10) !important;
 }
 #tab-overview .infog-row-ico {
   background: rgba(15, 23, 42, 0.06) !important;
+  width: 24px !important;
+  height: 24px !important;
+  font-size: 13px !important;
 }
 html.dark #tab-overview .infog-row-ico {
   background: rgba(255, 255, 255, 0.08) !important;
+}
+#tab-overview .infog-row-lbl {
+  line-height: 1.25 !important;
+  margin-bottom: 1px !important;
+}
+#tab-overview .infog-row-val {
+  line-height: 1.35 !important;
 }
 html:not(.dark) #tab-overview .infog-row-lbl { color: #334155 !important; font-weight: 800 !important; }
 html:not(.dark) #tab-overview .infog-row-val { color: #111827 !important; font-weight: 600 !important; }
@@ -2775,12 +2778,6 @@ html:not(.dark) #tab-exemptions .ex-item-ex {
           </ul>
         </div>
       </div>
-      <details class="guide-gallery-details">
-        <summary><span>🖼️ Xem Ảnh Minh Họa Khai Báo VNSW (5 ảnh chụp màn hình từng bước)</span><span class="pill pill-primary" style="font-size: 12px;">Nhấn để mở / đóng</span></summary>
-        <div class="guide-gallery-grid">
-          <div class="guide-img-card" onclick="openImgLightbox('./images_vnsw/01_dichvucong_khai_bao_hoa_chat.png', 'Bước 1: dichvucong khai bao hoa chat')"><img src="./images_vnsw/01_dichvucong_khai_bao_hoa_chat.png" alt="Bước 1: dichvucong khai bao hoa chat" loading="lazy"><div class="guide-img-cap">Bước 1: dichvucong khai bao hoa chat</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_vnsw/02_dang_nhap_vnsw.png', 'Bước 2: dang nhap vnsw')"><img src="./images_vnsw/02_dang_nhap_vnsw.png" alt="Bước 2: dang nhap vnsw" loading="lazy"><div class="guide-img-cap">Bước 2: dang nhap vnsw</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_vnsw/02_trang_chu_vnsw.png', 'Bước 2: trang chu vnsw')"><img src="./images_vnsw/02_trang_chu_vnsw.png" alt="Bước 2: trang chu vnsw" loading="lazy"><div class="guide-img-cap">Bước 2: trang chu vnsw</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_vnsw/03_ke_khai_hoa_chat_vnsw.png', 'Bước 3: ke khai hoa chat vnsw')"><img src="./images_vnsw/03_ke_khai_hoa_chat_vnsw.png" alt="Bước 3: ke khai hoa chat vnsw" loading="lazy"><div class="guide-img-cap">Bước 3: ke khai hoa chat vnsw</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_vnsw/04_ban_xac_nhan_mau_13b.png', 'Bước 4: ban xac nhan mau 13b')"><img src="./images_vnsw/04_ban_xac_nhan_mau_13b.png" alt="Bước 4: ban xac nhan mau 13b" loading="lazy"><div class="guide-img-cap">Bước 4: ban xac nhan mau 13b</div></div>
-        </div>
-      </details>
     </div>
 
     <!-- GUIDE 2: CHEMICALDATA -->
@@ -2811,12 +2808,6 @@ html:not(.dark) #tab-exemptions .ex-item-ex {
           </p>
         </div>
       </div>
-      <details class="guide-gallery-details">
-        <summary><span>🖼️ Xem Ảnh Minh Họa CSDL ChemicalData (Mẫu 18) (17 ảnh chụp màn hình từng bước)</span><span class="pill pill-primary" style="font-size: 12px;">Nhấn để mở / đóng</span></summary>
-        <div class="guide-gallery-grid">
-          <div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/01_trang_chu.png', 'Bước 1: trang chu')"><img src="./images_chemicaldata/01_trang_chu.png" alt="Bước 1: trang chu" loading="lazy"><div class="guide-img-cap">Bước 1: trang chu</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/01_trang_chu_portal.png', 'Bước 1: trang chu portal')"><img src="./images_chemicaldata/01_trang_chu_portal.png" alt="Bước 1: trang chu portal" loading="lazy"><div class="guide-img-cap">Bước 1: trang chu portal</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/02_khai_bao_lan_dau.png', 'Bước 2: khai bao lan dau')"><img src="./images_chemicaldata/02_khai_bao_lan_dau.png" alt="Bước 2: khai bao lan dau" loading="lazy"><div class="guide-img-cap">Bước 2: khai bao lan dau</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/02_man_hinh_dang_nhap.png', 'Bước 2: man hinh dang nhap')"><img src="./images_chemicaldata/02_man_hinh_dang_nhap.png" alt="Bước 2: man hinh dang nhap" loading="lazy"><div class="guide-img-cap">Bước 2: man hinh dang nhap</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/02_menu_nguoidung.png', 'Bước 2: menu nguoidung')"><img src="./images_chemicaldata/02_menu_nguoidung.png" alt="Bước 2: menu nguoidung" loading="lazy"><div class="guide-img-cap">Bước 2: menu nguoidung</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/03_bai_viet_huong_dan.png', 'Bước 3: bai viet huong dan')"><img src="./images_chemicaldata/03_bai_viet_huong_dan.png" alt="Bước 3: bai viet huong dan" loading="lazy"><div class="guide-img-cap">Bước 3: bai viet huong dan</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/03_khai_bao_lan_dau_dang_ky.png', 'Bước 3: khai bao lan dau dang ky')"><img src="./images_chemicaldata/03_khai_bao_lan_dau_dang_ky.png" alt="Bước 3: khai bao lan dau dang ky" loading="lazy"><div class="guide-img-cap">Bước 3: khai bao lan dau dang ky</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/03_tra_cuu_hoa_chat.png', 'Bước 3: tra cuu hoa chat')"><img src="./images_chemicaldata/03_tra_cuu_hoa_chat.png" alt="Bước 3: tra cuu hoa chat" loading="lazy"><div class="guide-img-cap">Bước 3: tra cuu hoa chat</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/03b_khai_bao_lan_dau_phan2.png', 'Bước 3: khai bao lan dau phan2')"><img src="./images_chemicaldata/03b_khai_bao_lan_dau_phan2.png" alt="Bước 3: khai bao lan dau phan2" loading="lazy"><div class="guide-img-cap">Bước 3: khai bao lan dau phan2</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/04_danh_sach_cong_bo_muc_dich_su_dung_thuc_te.png', 'Bước 4: danh sach cong bo muc dich su dung thuc te')"><img src="./images_chemicaldata/04_danh_sach_cong_bo_muc_dich_su_dung_thuc_te.png" alt="Bước 4: danh sach cong bo muc dich su dung thuc te" loading="lazy"><div class="guide-img-cap">Bước 4: danh sach cong bo muc dich su dung thuc te</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/04_ke_khai_cong_bo_mau_18.png', 'Bước 4: ke khai cong bo mau 18')"><img src="./images_chemicaldata/04_ke_khai_cong_bo_mau_18.png" alt="Bước 4: ke khai cong bo mau 18" loading="lazy"><div class="guide-img-cap">Bước 4: ke khai cong bo mau 18</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/04_menu_tim_kiem.png', 'Bước 4: menu tim kiem')"><img src="./images_chemicaldata/04_menu_tim_kiem.png" alt="Bước 4: menu tim kiem" loading="lazy"><div class="guide-img-cap">Bước 4: menu tim kiem</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/04_menu_tra_cuu_danh_muc.png', 'Bước 4: menu tra cuu danh muc')"><img src="./images_chemicaldata/04_menu_tra_cuu_danh_muc.png" alt="Bước 4: menu tra cuu danh muc" loading="lazy"><div class="guide-img-cap">Bước 4: menu tra cuu danh muc</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/04_tra_cuu_giay_phep.png', 'Bước 4: tra cuu giay phep')"><img src="./images_chemicaldata/04_tra_cuu_giay_phep.png" alt="Bước 4: tra cuu giay phep" loading="lazy"><div class="guide-img-cap">Bước 4: tra cuu giay phep</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/05_giao_dien_tra_cuu_hoa_chat.png', 'Bước 5: giao dien tra cuu hoa chat')"><img src="./images_chemicaldata/05_giao_dien_tra_cuu_hoa_chat.png" alt="Bước 5: giao dien tra cuu hoa chat" loading="lazy"><div class="guide-img-cap">Bước 5: giao dien tra cuu hoa chat</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/05_thong_bao_huong_dan.png', 'Bước 5: thong bao huong dan')"><img src="./images_chemicaldata/05_thong_bao_huong_dan.png" alt="Bước 5: thong bao huong dan" loading="lazy"><div class="guide-img-cap">Bước 5: thong bao huong dan</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_chemicaldata/06_tai_lieu_gdrive_view.png', 'Bước 6: tai lieu gdrive view')"><img src="./images_chemicaldata/06_tai_lieu_gdrive_view.png" alt="Bước 6: tai lieu gdrive view" loading="lazy"><div class="guide-img-cap">Bước 6: tai lieu gdrive view</div></div>
-        </div>
-      </details>
     </div>
 
     <!-- GUIDE 3: GIẤY PHÉP CẤP TỈNH -->
@@ -2853,12 +2844,6 @@ html:not(.dark) #tab-exemptions .ex-item-ex {
           </ul>
         </div>
       </div>
-      <details class="guide-gallery-details">
-        <summary><span>🖼️ Xem Ảnh Minh Họa Nộp Hồ Sơ Giấy Phép Cấp Tỉnh (13 ảnh chụp màn hình từng bước)</span><span class="pill pill-primary" style="font-size: 12px;">Nhấn để mở / đóng</span></summary>
-        <div class="guide-gallery-grid">
-          <div class="guide-img-card" onclick="openImgLightbox('./images_giayphep/01_dvc_tra_cuu_giay_phep.png', 'Bước 1: dvc tra cuu giay phep')"><img src="./images_giayphep/01_dvc_tra_cuu_giay_phep.png" alt="Bước 1: dvc tra cuu giay phep" loading="lazy"><div class="guide-img-cap">Bước 1: dvc tra cuu giay phep</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_giayphep/01_dvc_tra_cuu_phan_cap.png', 'Bước 1: dvc tra cuu phan cap')"><img src="./images_giayphep/01_dvc_tra_cuu_phan_cap.png" alt="Bước 1: dvc tra cuu phan cap" loading="lazy"><div class="guide-img-cap">Bước 1: dvc tra cuu phan cap</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_giayphep/02_dang_nhap_dvc_moit.png', 'Bước 2: dang nhap dvc moit')"><img src="./images_giayphep/02_dang_nhap_dvc_moit.png" alt="Bước 2: dang nhap dvc moit" loading="lazy"><div class="guide-img-cap">Bước 2: dang nhap dvc moit</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_giayphep/02_dang_nhap_vneid_to_chuc.png', 'Bước 2: dang nhap vneid to chuc')"><img src="./images_giayphep/02_dang_nhap_vneid_to_chuc.png" alt="Bước 2: dang nhap vneid to chuc" loading="lazy"><div class="guide-img-cap">Bước 2: dang nhap vneid to chuc</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_giayphep/03_ke_khai_don_mau_07a.png', 'Bước 3: ke khai don mau 07a')"><img src="./images_giayphep/03_ke_khai_don_mau_07a.png" alt="Bước 3: ke khai don mau 07a" loading="lazy"><div class="guide-img-cap">Bước 3: ke khai don mau 07a</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_giayphep/03_ke_khai_don_mau_07a_tinh.png', 'Bước 3: ke khai don mau 07a tinh')"><img src="./images_giayphep/03_ke_khai_don_mau_07a_tinh.png" alt="Bước 3: ke khai don mau 07a tinh" loading="lazy"><div class="guide-img-cap">Bước 3: ke khai don mau 07a tinh</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_giayphep/04_giay_phep_mau_07c.png', 'Bước 4: giay phep mau 07c')"><img src="./images_giayphep/04_giay_phep_mau_07c.png" alt="Bước 4: giay phep mau 07c" loading="lazy"><div class="guide-img-cap">Bước 4: giay phep mau 07c</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_giayphep/04_giay_phep_mau_07c_tinh.png', 'Bước 4: giay phep mau 07c tinh')"><img src="./images_giayphep/04_giay_phep_mau_07c_tinh.png" alt="Bước 4: giay phep mau 07c tinh" loading="lazy"><div class="guide-img-cap">Bước 4: giay phep mau 07c tinh</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_giayphep/page_1.png', 'Page 1')"><img src="./images_giayphep/page_1.png" alt="Page 1" loading="lazy"><div class="guide-img-cap">Page 1</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_giayphep/page_2.png', 'Page 2')"><img src="./images_giayphep/page_2.png" alt="Page 2" loading="lazy"><div class="guide-img-cap">Page 2</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_giayphep/page_3.png', 'Page 3')"><img src="./images_giayphep/page_3.png" alt="Page 3" loading="lazy"><div class="guide-img-cap">Page 3</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_giayphep/page_4.png', 'Page 4')"><img src="./images_giayphep/page_4.png" alt="Page 4" loading="lazy"><div class="guide-img-cap">Page 4</div></div><div class="guide-img-card" onclick="openImgLightbox('./images_giayphep/page_5.png', 'Page 5')"><img src="./images_giayphep/page_5.png" alt="Page 5" loading="lazy"><div class="guide-img-cap">Page 5</div></div>
-        </div>
-      </details>
     </div>
 
     <!-- GUIDE 4: TROUBLESHOOTING -->
@@ -3200,16 +3185,14 @@ html:not(.dark) #tab-exemptions .ex-item-ex {
   <!-- TAB 7: CÁC TRƯỜNG HỢP MIỄN TRỪ NGHỊ ĐỊNH 26/2026/NĐ-CP -->
   <div id="tab-exemptions" class="tab-pane">
     <!-- Thanh tiêu đề & bộ lọc nhanh 5 nhóm miễn trừ -->
-    <div class="card" style="margin-bottom: 16px;">
-      <div class="card-header-clean" style="margin-bottom: 10px;">
+    <div class="card" style="padding: 4px 2px 10px !important; margin-bottom: 10px !important;">
+      <div class="card-header-clean" style="margin-bottom: 6px !important; padding-bottom: 4px !important;">
         <div>
           <div class="card-title">🛡️ Hệ Thống Chi Tiết Các Trường Hợp Miễn Trừ — Nghị Định 26/2026/NĐ-CP</div>
-          <div style="font-size: 13px; color: var(--gray-500); margin-top: 3px;">Trích dẫn trực tiếp theo từng Điều, Khoản, Điểm của <strong>NĐ 26/2026/NĐ-CP</strong> (kèm đối chiếu mở rộng theo <strong>NQ 19/2026/NQ-CP</strong>)</div>
+          <div style="font-size: 13px; color: var(--gray-500); margin-top: 2px;">Trích dẫn trực tiếp theo từng Điều, Khoản, Điểm của <strong>NĐ 26/2026/NĐ-CP</strong> (kèm đối chiếu mở rộng theo <strong>NQ 19/2026/NQ-CP</strong>)</div>
         </div>
         <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-          <a href="./T%C3%80I%20LI%E1%BB%86U/Nghi-%20dinh-26-2026-N%C4%90-CP.pdf" target="_blank" class="btn btn-primary" style="padding: 5px 11px; font-size: 12px;">PDF NĐ 26 📥</a>
-          <a href="./T%C3%80I%20LI%E1%BB%86U/26_2026_ND-CP_682552.doc" download class="btn btn-word-sec" style="padding: 5px 11px; font-size: 12px;">Word NĐ 26 📄</a>
-          <button class="btn btn-outline" style="padding: 5px 11px; font-size: 12px;" onclick="switchTab('tab-tools')">⚡ Tính ngưỡng nhanh</button>
+          <button class="btn btn-outline" style="padding: 4px 10px; font-size: 12px;" onclick="switchTab('tab-tools')">⚡ Tính ngưỡng nhanh</button>
         </div>
       </div>
 
@@ -5014,26 +4997,7 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 </script>
 
-<!-- Lightbox phóng to ảnh hướng dẫn Tab 3 -->
-<div id="img-lightbox" onclick="closeImgLightbox()">
-  <img id="img-lightbox-src" src="" alt="">
-  <div id="img-lightbox-caption"></div>
-</div>
 <script>
-function openImgLightbox(src, cap) {
-  const lb = document.getElementById('img-lightbox');
-  const im = document.getElementById('img-lightbox-src');
-  const cp = document.getElementById('img-lightbox-caption');
-  if (!lb || !im) return;
-  im.src = src;
-  if (cp) cp.textContent = cap + ' (Nhấn bất kỳ đâu để đóng)';
-  lb.classList.add('open');
-}
-function closeImgLightbox() {
-  const lb = document.getElementById('img-lightbox');
-  if (lb) lb.classList.remove('open');
-}
-document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeImgLightbox(); });
 function filterExemptSection(secId, btn) {
   document.querySelectorAll('#exempt-filter-bar .filter-btn').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
@@ -5095,16 +5059,16 @@ function filterExemptSection(secId, btn) {
     margin-bottom: 12px !important;
   }
 
-  /* Banner TT 26/2026 phẳng dịu mắt */
+  /* Banner TT 26/2026 True Frameless (chuẩn Skill /web v1.2.3 — gọn sát đầu trang) */
   #tab-cases .v2-tt26-banner {
-    background: rgba(241, 245, 249, 0.94);
-    border: 1px solid rgba(2, 132, 199, 0.28);
-    border-left: 4px solid #c2610f;
-    border-radius: 10px;
-    padding: 13px 16px;
-    margin-bottom: 14px;
-    font-size: 14px;
-    line-height: 1.6;
+    background: transparent !important;
+    border: none !important;
+    border-left: 3px solid #c2610f !important;
+    border-radius: 0 !important;
+    padding: 2px 0 2px 10px !important;
+    margin-bottom: 5px !important;
+    font-size: 13.5px;
+    line-height: 1.35;
     color: #1f2937;
     box-shadow: none !important;
     text-shadow: none !important;
@@ -5112,71 +5076,84 @@ function filterExemptSection(secId, btn) {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 8px;
   }
   #tab-cases .v2-tt26-banner strong { color: #111827; }
   html.dark #tab-cases .v2-tt26-banner {
-    background: rgba(22, 31, 48, 0.92);
-    border-color: rgba(148, 163, 184, 0.20);
-    border-left-color: #fb923c;
+    background: transparent !important;
+    border-left-color: #fb923c !important;
     color: #bcc8d8;
   }
   html.dark #tab-cases .v2-tt26-banner strong { color: #d6e0ec; }
 
-  /* Thẻ mốc thời gian & thẻ Q&A phẳng dịu mắt không độ bóng (v1.2.2) */
-  #tab-cases .v2-milestone-card,
-  #tab-cases .v2-qa-card {
-    background: rgba(241, 245, 249, 0.94) !important;
-    border: 1px solid rgba(15, 23, 42, 0.12) !important;
-    border-radius: 10px;
+  /* 7 Mốc thời gian & 22 Q&A True Frameless — không hộp trắng, phân tách đường kẻ mảnh */
+  #tab-cases .v2-milestone-card {
+    background: transparent !important;
+    border: none !important;
+    border-left: 2px solid rgba(194, 97, 15, 0.55) !important;
+    border-radius: 0 !important;
     box-shadow: none !important;
     text-shadow: none !important;
+    padding: 4px 10px !important;
   }
-  #tab-cases .v2-milestone-card { padding: 12px 14px; }
   #tab-cases .v2-milestone-date {
     font-size: 12.5px;
     font-weight: 800;
     color: #c2610f;
   }
   #tab-cases .v2-milestone-title {
-    font-size: 14.5px;
+    font-size: 14px;
     font-weight: 700;
     color: #111827;
-    margin: 4px 0;
-    line-height: 1.4;
+    margin: 2px 0;
+    line-height: 1.38;
   }
   #tab-cases .v2-milestone-desc {
     font-size: 13.5px;
     color: #1f2937;
-    line-height: 1.55;
+    line-height: 1.48;
   }
 
-  #tab-cases .v2-qa-card { padding: 14px 16px; }
+  #tab-cases .v2-qa-card {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.11) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    padding: 0 !important;
+  }
+  #tab-cases .v2-qa-card:last-child {
+    border-bottom: none !important;
+  }
   #tab-cases .v2-qa-id {
     font-size: 12px;
     font-weight: 800;
     color: #9a3412;
     background: rgba(194, 97, 15, 0.12);
-    padding: 2px 8px;
+    padding: 2px 7px;
     border-radius: 6px;
+    flex-shrink: 0;
   }
   #tab-cases .v2-qa-q {
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 700;
     color: #111827;
-    margin-bottom: 6px;
-    line-height: 1.45;
+    line-height: 1.4;
   }
   #tab-cases .v2-qa-a {
     font-size: 14px;
     color: #1f2937;
-    line-height: 1.62;
+    line-height: 1.58;
   }
 
-  html.dark #tab-cases .v2-milestone-card,
+  html.dark #tab-cases .v2-milestone-card {
+    background: transparent !important;
+    border-left-color: rgba(251, 146, 60, 0.55) !important;
+  }
   html.dark #tab-cases .v2-qa-card {
-    background: rgba(22, 31, 48, 0.92) !important;
-    border-color: rgba(148, 163, 184, 0.18) !important;
+    background: transparent !important;
+    border-bottom-color: rgba(255, 255, 255, 0.10) !important;
   }
   html.dark #tab-cases .v2-milestone-date { color: #fb923c; }
   html.dark #tab-cases .v2-milestone-title,
@@ -5194,7 +5171,7 @@ function filterExemptSection(secId, btn) {
     align-items: center;
     flex-wrap: wrap;
     gap: 8px 10px;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
@@ -5216,65 +5193,95 @@ function filterExemptSection(secId, btn) {
     color: #d6e0ec !important;
   }
 
-  /* Bảng 48 Mã danh mục sử dụng True Frameless đồng bộ Tab 2, Tab 4, Tab 6 */
-  #tab-cases .table-responsive,
-  html.dark #tab-cases .table-responsive {
-    background: transparent !important;
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    padding: 0 !important;
+  /* Accordion True Frameless cho 22 Case thực tế & 7 Mốc hiệu lực (Tab 8) */
+  #tab-cases details.v2-qa-card[open] {
+    border-left: 3px solid #c2610f !important;
+    background: rgba(194, 97, 15, 0.045) !important;
   }
-  #tab-cases table,
-  html.dark #tab-cases table {
-    background: transparent !important;
-    border-collapse: collapse;
+  html.dark #tab-cases details.v2-qa-card[open] {
+    border-left-color: #fb923c !important;
+    background: rgba(251, 146, 60, 0.07) !important;
   }
-  #tab-cases thead th {
-    font-size: 12.5px !important;
-    font-weight: 800 !important;
-    color: #020617 !important;
-    background: rgba(226, 232, 240, 0.72) !important;
-    border-top: none !important;
-    border-bottom: 2px solid rgba(15, 23, 42, 0.18) !important;
-    padding-top: 11px !important;
-    padding-bottom: 11px !important;
-  }
-  html.dark #tab-cases thead th {
-    color: #d6e0ec !important;
-    background: rgba(30, 41, 59, 0.72) !important;
-    border-bottom: 2px solid rgba(255, 255, 255, 0.16) !important;
-  }
-  #tab-cases tbody tr {
-    background: transparent !important;
-    border-bottom: 1px solid rgba(15, 23, 42, 0.11) !important;
+  #tab-cases .v2-qa-summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 8px;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
     transition: background 0.15s ease;
   }
-  html:not(.dark) #tab-cases tbody tr:nth-child(even) {
-    background: rgba(15, 23, 42, 0.032) !important;
-  }
-  html.dark #tab-cases tbody tr {
-    background: transparent !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
-  }
-  #tab-cases tbody tr:hover {
-    background: rgba(194, 97, 15, 0.09) !important;
-  }
-  html.dark #tab-cases tbody tr:hover {
-    background: rgba(251, 146, 60, 0.11) !important;
-  }
-  #tab-cases tbody td {
-    background: transparent !important;
-    border: none !important;
-    color: #1f2937 !important;
+  #tab-cases .v2-qa-summary::-webkit-details-marker { display: none; }
+  #tab-cases .v2-qa-summary:hover { background: rgba(194, 97, 15, 0.06); }
+  html.dark #tab-cases .v2-qa-summary:hover { background: rgba(251, 146, 60, 0.09); }
+  #tab-cases .v2-qa-summary .v2-qa-q {
+    flex: 1;
+    margin: 0 !important;
     font-size: 14.5px !important;
-    line-height: 1.55 !important;
-    padding-top: 11px !important;
-    padding-bottom: 11px !important;
-    text-shadow: none !important;
+    line-height: 1.38 !important;
   }
-  html.dark #tab-cases tbody td {
-    color: #bcc8d8 !important;
+  #tab-cases .v2-qa-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  #tab-cases .v2-qa-meta .pill {
+    padding: 2px 8px !important;
+    font-size: 12px !important;
+  }
+  #tab-cases .v2-qa-chev {
+    font-size: 13px;
+    color: #64748b;
+    transition: transform 0.18s ease;
+    margin-left: 2px;
+  }
+  #tab-cases details.v2-qa-card[open] .v2-qa-chev,
+  #tab-cases details.v2-milestones-details[open] .v2-qa-chev {
+    transform: rotate(180deg);
+    color: #c2610f;
+  }
+  #tab-cases details.v2-qa-card .v2-qa-a {
+    padding: 7px 12px 10px 48px;
+    border-top: 1px dashed rgba(15, 23, 42, 0.12);
+    line-height: 1.55;
+  }
+  html.dark #tab-cases details.v2-qa-card .v2-qa-a {
+    border-top-color: rgba(148, 163, 184, 0.20);
+  }
+  #tab-cases .v2-milestones-details {
+    border-radius: 0 !important;
+    border: none !important;
+    border-top: 1px solid rgba(15, 23, 42, 0.11) !important;
+    background: transparent !important;
+    padding: 4px 4px 0 !important;
+  }
+  html.dark #tab-cases .v2-milestones-details {
+    background: transparent !important;
+    border-top-color: rgba(255, 255, 255, 0.10) !important;
+  }
+  #tab-cases .v2-milestones-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #111827;
+    list-style: none;
+    padding: 1px 2px;
+    transition: color 0.15s ease;
+  }
+  #tab-cases .v2-milestones-summary:hover { color: #c2610f; }
+  html.dark #tab-cases .v2-milestones-summary { color: #d6e0ec; }
+  html.dark #tab-cases .v2-milestones-summary:hover { color: #fb923c; }
+  #tab-cases .v2-milestones-summary::-webkit-details-marker { display: none; }
+  @media (max-width: 720px) {
+    #tab-cases .v2-qa-summary { flex-wrap: wrap; }
+    #tab-cases details.v2-qa-card .v2-qa-a { padding: 8px 10px 10px; }
   }
 
   /* Nút chuyển 4 hoạt động trong Modal, Form item gộp, Multi-badge & HS hint (Light + Dark Mode chuẩn /web v1.2.3) */
@@ -5348,6 +5355,136 @@ function filterExemptSection(secId, btn) {
     background: #0f172a !important;
     color: #d6e0ec !important;
     border-color: #475569 !important;
+  }
+
+  /* Thu gọn chiều cao bảng Danh mục mã CAS (Tab 2) */
+  #tab-cas thead th {
+    padding: 7px 10px !important;
+  }
+  #tab-cas tbody td {
+    padding: 5px 10px !important;
+    line-height: 1.32 !important;
+    vertical-align: middle !important;
+  }
+  #tab-cas tbody .pill {
+    padding: 2px 8px !important;
+    line-height: 1.25 !important;
+  }
+  #tab-cas tbody .btn {
+    padding: 2px 8px !important;
+    line-height: 1.3 !important;
+  }
+  #tab-cas tbody .v2-multi-badge {
+    margin-top: 2px !important;
+    line-height: 1.25 !important;
+  }
+
+  /* Thu gọn chiều cao toàn bộ Tab 5 (Tiện ích) */
+  #tab-tools .card {
+    padding: 12px 16px !important;
+    margin-bottom: 10px !important;
+  }
+  #tab-tools .card-header-clean {
+    margin-bottom: 10px !important;
+    padding-bottom: 6px !important;
+  }
+  #tab-tools thead th {
+    padding: 6px 10px !important;
+  }
+  #tab-tools tbody td,
+  #tab-tools .exempt-matrix td {
+    padding: 5px 10px !important;
+    line-height: 1.32 !important;
+    vertical-align: middle !important;
+  }
+  #tab-tools tbody .pill {
+    padding: 2px 8px !important;
+    line-height: 1.25 !important;
+  }
+  #tab-tools .res-box {
+    padding: 10px 14px !important;
+  }
+  #tab-tools #accident-summary {
+    padding: 10px 12px !important;
+  }
+  #tab-tools .decree-card {
+    padding: 8px 8px 4px 4px !important;
+  }
+  #tab-tools .decree-card-head {
+    margin-bottom: 6px !important;
+  }
+  #tab-tools .decree-card ul li {
+    margin-bottom: 3px !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Đồng bộ thu gọn bảng Tab 4 (Thư viện Gốc) & Tab 6 (Biểu mẫu) */
+  #tab-library thead th,
+  #tab-forms thead th {
+    padding: 7px 10px !important;
+  }
+  #tab-library tbody td,
+  #tab-forms tbody td {
+    padding: 6px 10px !important;
+    line-height: 1.35 !important;
+    vertical-align: middle !important;
+  }
+  #tab-library tbody .pill,
+  #tab-forms tbody .pill {
+    padding: 2px 8px !important;
+    line-height: 1.25 !important;
+  }
+  #tab-library tbody .btn,
+  #tab-forms tbody .btn {
+    padding: 3px 10px !important;
+    line-height: 1.3 !important;
+  }
+
+  /* Thu gọn khung Quét MSDS ở Tab 2 để thấy ngay cả bảng mã CAS */
+  #tab-cas .msds-hero-frameless {
+    padding-bottom: 10px !important;
+    margin-bottom: 10px !important;
+  }
+  #tab-cas #msds-drop-area {
+    padding: 8px 14px !important;
+    gap: 10px !important;
+  }
+  #tab-cas .card-header-clean {
+    margin-bottom: 8px !important;
+    padding-bottom: 4px !important;
+  }
+
+  /* Thu gọn khoảng hở 37 mục Tab 7 (Miễn trừ NĐ 26) */
+  #tab-exemptions .ex-sec-card {
+    padding: 4px 2px 12px !important;
+    margin-bottom: 10px !important;
+  }
+  #tab-exemptions .ex-sec-card .card-header-clean {
+    margin-bottom: 8px !important;
+    padding-bottom: 4px !important;
+  }
+  #tab-exemptions .ex-item-grid,
+  #tab-exemptions .grid-2 {
+    gap: 8px 16px !important;
+  }
+  #tab-exemptions .ex-item-card,
+  html.dark #tab-exemptions .ex-item-card {
+    padding: 6px 6px 8px !important;
+  }
+  #tab-exemptions .ex-item-top {
+    margin-bottom: 4px !important;
+  }
+  #tab-exemptions .ex-item-title {
+    margin-bottom: 3px !important;
+    line-height: 1.32 !important;
+  }
+  #tab-exemptions .ex-item-desc {
+    line-height: 1.42 !important;
+  }
+  #tab-exemptions .ex-item-ex {
+    margin-top: 4px !important;
+    padding: 4px 8px !important;
+    line-height: 1.38 !important;
   }
 </style>
 <script src="./hoa_chat_v2.js"></script>

@@ -1067,58 +1067,6 @@
     }
   ];
 
-  // 48 Mã danh mục sử dụng chính thức theo Mẫu số 13 — TT 26/2026/TT-BCT (thay thế Phụ lục IX TT 01/2026/TT-BCT)
-  const PURPOSE_CODES = [
-    { code: '01', group: 'Hóa chất trung gian', desc: 'Các chất trung gian' },
-    { code: '02', group: 'Dung môi', desc: 'Dung môi cho sơn, véc ni, chất phủ, mực in và sản phẩm diệt khuẩn' },
-    { code: '03', group: 'Dung môi', desc: 'Dung môi cho chất kết dính, chất kết dính nhạy áp suất' },
-    { code: '04', group: 'Dung môi', desc: 'Dung môi làm sạch và tẩy nhờn kim loại' },
-    { code: '05', group: 'Dung môi', desc: 'Dung môi để làm sạch vải (công nghiệp giặt là, sấy khô)' },
-    { code: '06', group: 'Dung môi', desc: 'Dung môi làm sạch khác' },
-    { code: '07', group: 'Dung môi', desc: 'Dung môi để sản xuất và chế biến hóa chất' },
-    { code: '08', group: 'Dung môi', desc: 'Dung môi cho sol khí' },
-    { code: '09', group: 'Dung môi', desc: 'Dung môi khác' },
-    { code: '10', group: 'Quy trình & Màu', desc: 'Bộ điều chỉnh quy trình hóa học' },
-    { code: '11', group: 'Quy trình & Màu', desc: 'Chất tạo màu' },
-    { code: '12', group: 'Làm sạch & Đánh bóng', desc: 'Sản phẩm giặt và làm sạch sử dụng trong công nghiệp' },
-    { code: '13', group: 'Làm sạch & Đánh bóng', desc: 'Sản phẩm giặt và làm sạch sử dụng trong hộ gia đình, cơ quan' },
-    { code: '14', group: 'Làm sạch & Đánh bóng', desc: 'Đánh bóng và pha trộn sáp (ví dụ như sàn, xe hơi, da)' },
-    { code: '15', group: 'Sơn, Mực & Chống ăn mòn', desc: 'Sơn và lớp phủ (bao gồm sơn lót)' },
-    { code: '16', group: 'Sơn, Mực & Chống ăn mòn', desc: 'Mực in và toners (gồm mực in cho văn phòng phẩm và resist inks - in cán)' },
-    { code: '17', group: 'Sơn, Mực & Chống ăn mòn', desc: 'Chất chống ăn mòn cho sơn đáy tàu, chất chống ăn mòn cho lưới cá' },
-    { code: '18', group: 'Diệt khuẩn', desc: 'Các sản phẩm diệt khuẩn (I) (Trên/ trong sản phẩm)' },
-    { code: '19', group: 'Diệt khuẩn', desc: 'Các sản phẩm diệt khuẩn (II) [Không trên/ trong sản phẩm] sử dụng trong công nghiệp' },
-    { code: '20', group: 'Diệt khuẩn', desc: 'Các sản phẩm diệt khuẩn (III) sử dụng trong hộ gia đình, cơ quan' },
-    { code: '21', group: 'Đặc thù & Kết dính', desc: 'Các sản phẩm nổ (bao gồm pháo hoa)' },
-    { code: '22', group: 'Đặc thù & Kết dính', desc: 'Làm mát không khí, khử mùi' },
-    { code: '23', group: 'Đặc thù & Kết dính', desc: 'Chất kết dính và chất bịt kín' },
-    { code: '24', group: 'Vật liệu sản xuất', desc: 'Vật liệu cảm quang, vật liệu chụp ảnh và vật liệu tấm in' },
-    { code: '25', group: 'Vật liệu sản xuất', desc: 'Sản phẩm dệt may (bao gồm chế biến vải không dệt)' },
-    { code: '26', group: 'Vật liệu sản xuất', desc: 'Sản phẩm giấy và bảng' },
-    { code: '27', group: 'Vật liệu sản xuất', desc: 'Sản phẩm nhựa' },
-    { code: '28', group: 'Vật liệu sản xuất', desc: 'Sản phẩm cao su' },
-    { code: '29', group: 'Vật liệu sản xuất', desc: 'Sản phẩm da' },
-    { code: '30', group: 'Khoáng sản & Gốm sứ', desc: 'Sản phẩm thủy tinh, tráng men và xi măng' },
-    { code: '31', group: 'Khoáng sản & Gốm sứ', desc: 'Sản phẩm gốm sứ, gốm mỏng và chịu lửa' },
-    { code: '32', group: 'Cơ khí & Kim loại', desc: 'Sản phẩm bánh mài, hợp chất mài, vật liệu ma sát và chất bôi trơn thể rắn' },
-    { code: '33', group: 'Cơ khí & Kim loại', desc: 'Sản phẩm kim loại' },
-    { code: '34', group: 'Cơ khí & Kim loại', desc: 'Hóa chất xử lý bề mặt' },
-    { code: '35', group: 'Cơ khí & Kim loại', desc: 'Sản phẩm hàn' },
-    { code: '36', group: 'Dầu mỡ & Gia công', desc: 'Dung dịch thủy lực, dầu cách điện, dầu chế biến, dầu bôi trơn (dầu động cơ, ổ trục, máy nén, dầu mỡ)' },
-    { code: '37', group: 'Dầu mỡ & Gia công', desc: 'Chất lỏng sử dụng trong xử lý kim loại (dầu cắt, dầu cán, dầu ép, dầu làm nguội), dầu chống rỉ' },
-    { code: '38', group: 'Điện - Điện tử & Pin', desc: 'Sản phẩm điện và điện tử' },
-    { code: '39', group: 'Điện - Điện tử & Pin', desc: 'Pin điện, ắc quy' },
-    { code: '40', group: 'Xử lý nước & Truyền nhiệt', desc: 'Hóa chất xử lý nước' },
-    { code: '41', group: 'Xử lý nước & Truyền nhiệt', desc: 'Chất làm khô và chất hấp thụ' },
-    { code: '42', group: 'Xử lý nước & Truyền nhiệt', desc: 'Chất lỏng truyền nhiệt' },
-    { code: '43', group: 'Xử lý nước & Truyền nhiệt', desc: 'Sản phẩm chống đóng băng và xả băng' },
-    { code: '44', group: 'Xây dựng & Tuyển nổi', desc: 'Phụ gia cho vật liệu xây dựng và các sản phẩm xây dựng (phụ gia bê tông, chất ngâm tẩm gỗ)' },
-    { code: '45', group: 'Xây dựng & Tuyển nổi', desc: 'Chất phụ gia cho vật liệu xây dựng và sản phẩm xây dựng (chất tan chảy tuyết, điều hòa đất, bình cứu hỏa)' },
-    { code: '46', group: 'Xây dựng & Tuyển nổi', desc: 'Hóa chất tuyển nổi' },
-    { code: '47', group: 'Nhiên liệu', desc: 'Nhiên liệu và phụ gia nhiên liệu' },
-    { code: '48', group: 'Khác', desc: 'Mục đích sử dụng khác' }
-  ];
-
   const MILESTONES_2026 = [
     { date: '01/01/2026', title: 'Luật Hóa chất 69/2025/QH15 có hiệu lực', desc: 'Thay thế Luật Hóa chất 2007; áp dụng quản lý vòng đời hóa chất & công khai SDS/CAS.' },
     { date: '17/01/2026', title: 'NĐ 24, 25, 26/2026 & TT 01, 02/2026 có hiệu lực', desc: 'Áp dụng đồng bộ các Danh mục NĐ 24 (1.431 bản ghi), khai báo VNSW Chương 28/29 và quản lý hoạt động hóa chất mới.' },
@@ -1152,16 +1100,27 @@
     }
 
     box.innerHTML = filtered.map((c) => `
-      <div class="v2-qa-card">
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+      <details class="v2-qa-card">
+        <summary class="v2-qa-summary">
           <span class="font-mono v2-qa-id">${c.id}</span>
-          <span class="pill pill-primary">${c.tag}</span>
-          <span class="pill ${c.basis === 'Văn bản' ? 'pill-success' : 'pill-warning'}">${c.basis === 'Văn bản' ? '⚖️ Văn bản' : '🧭 Thực tế'}</span>
-        </div>
-        <div class="v2-qa-q">${c.q}</div>
+          <span class="v2-qa-q">${c.q}</span>
+          <span class="v2-qa-meta">
+            <span class="pill pill-primary">${c.tag}</span>
+            <span class="pill ${c.basis === 'Văn bản' ? 'pill-success' : 'pill-warning'}">${c.basis === 'Văn bản' ? '⚖️ Văn bản' : '🧭 Thực tế'}</span>
+            <span class="v2-qa-chev">▾</span>
+          </span>
+        </summary>
         <div class="v2-qa-a">${c.a}</div>
-      </div>`).join('');
+      </details>`).join('');
   }
+
+  window._v2ToggleAllQa = function (btn) {
+    const items = document.querySelectorAll('#v2-qa-list details.v2-qa-card');
+    if (!items.length) return;
+    const anyClosed = Array.from(items).some((d) => !d.open);
+    items.forEach((d) => { d.open = anyClosed; });
+    if (btn) btn.textContent = anyClosed ? '🔼 Thu gọn tất cả' : '🔽 Mở tất cả';
+  };
 
   window._v2SetQaTag = function (tag, btn) {
     qaActiveTag = tag;
@@ -1175,19 +1134,6 @@
     renderQaList();
   };
 
-  window._v2FilterPurpose = function (val) {
-    const tbody = document.getElementById('v2-purpose-tbody');
-    if (!tbody) return;
-    const q = (val || '').trim().toLowerCase();
-    const list = PURPOSE_CODES.filter((p) => !q || p.code.toLowerCase().includes(q) || p.group.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
-    tbody.innerHTML = list.map((p) => `
-      <tr>
-        <td class="font-mono" style="font-weight:800;color:#c2610f;">${p.code}</td>
-        <td><span class="pill pill-primary">${p.group}</span></td>
-        <td>${p.desc}</td>
-      </tr>`).join('');
-  };
-
   function injectTab8CasesAndUpdates() {
     // Thêm nút Tab 8 trên header
     const navTabs = document.querySelector('.nav-tabs');
@@ -1199,7 +1145,7 @@
       btn.innerHTML = `
         <div class="tab-icon-box">💡</div>
         <div class="tab-info-block">
-          <div class="tab-info-main">8. Case &amp; TT 26</div>
+          <div class="tab-info-main">8. Case thực tế</div>
           <div class="tab-info-sub">22 Q&amp;A • VNIDCheck</div>
         </div>`;
       navTabs.appendChild(btn);
@@ -1213,67 +1159,48 @@
       pane.id = 'tab-cases';
       pane.className = 'tab-pane';
       pane.innerHTML = `
-        <!-- Banner cập nhật TT 26/2026/TT-BCT & Mốc hiệu lực -->
-        <div class="card">
-          <div class="card-header-clean">
-            <div class="card-title">📌 Cập Nhật Mới: TT 26/2026/TT-BCT (VNIDCheck) &amp; Mốc Hiệu Lực 2026–2027</div>
-            <span class="pill pill-danger">Hiệu lực từ 29/05/2026</span>
-          </div>
+        <!-- Banner cập nhật TT 26/2026/TT-BCT & 7 Mốc hiệu lực (Đầu trang - True Frameless /web gọn) -->
+        <div class="card" style="padding:0 0 8px 0 !important;margin-bottom:8px !important;">
           <div class="v2-tt26-banner">
             <div style="flex:1;min-width:260px;">
-              <strong>Điểm mới trọng tâm của Thông tư 26/2026/TT-BCT (ngày 20/05/2026):</strong> Điều 23–24 sửa đổi TT 01/2026 &amp; TT 02/2026/TT-BCT; chính thức áp dụng <strong>Phiếu kiểm soát mua bán hóa chất cần kiểm soát đặc biệt (Mẫu số 13)</strong> trên cổng <a href="https://vnidcheck.vn/" target="_blank" rel="noopener" style="color:#c2610f;font-weight:700;text-decoration:underline;">vnidcheck.vn ↗</a> thay thế Phụ lục IX TT 01/2026 kể từ ngày <strong>29/05/2026</strong>.
+              <strong>📌 TT 26/2026/TT-BCT (hiệu lực 29/05/2026):</strong> Áp dụng <strong>Phiếu kiểm soát mua bán hóa chất PL III (Mẫu số 13)</strong> trên <a href="https://vnidcheck.vn/" target="_blank" rel="noopener" style="color:#c2610f;font-weight:700;text-decoration:underline;">vnidcheck.vn ↗</a> thay thế PL IX TT 01/2026.
             </div>
-            <a href="./T%C3%80I%20LI%E1%BB%86U/26_2026_TT-BCT_706724.doc" download class="btn btn-primary" style="padding:7px 14px;white-space:nowrap;text-decoration:none;">📥 Tải TT 26/2026/TT-BCT (.doc)</a>
           </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;">
-            ${MILESTONES_2026.map((m) => `
-              <div class="v2-milestone-card">
-                <div class="font-mono v2-milestone-date">📅 ${m.date}</div>
-                <div class="v2-milestone-title">${m.title}</div>
-                <div class="v2-milestone-desc">${m.desc}</div>
-              </div>`).join('')}
-          </div>
+          <details class="v2-milestones-details">
+            <summary class="v2-milestones-summary">
+              <span>📅 7 Mốc Hiệu Lực Pháp Lý Hóa Chất 2026–2027 (Luật 69 • NĐ 24/25/26 • NQ 19 • TT 26)</span>
+              <span class="v2-qa-chev" title="Mở / đóng">▾</span>
+            </summary>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 16px;margin-top:8px;padding-top:4px;">
+              ${MILESTONES_2026.map((m) => `
+                <div class="v2-milestone-card">
+                  <div class="font-mono v2-milestone-date">📅 ${m.date}</div>
+                  <div class="v2-milestone-title">${m.title}</div>
+                  <div class="v2-milestone-desc">${m.desc}</div>
+                </div>`).join('')}
+            </div>
+          </details>
         </div>
 
         <!-- Kho 22 Tình huống thực chiến (Q&A Hải quan Hóa chất 2026) -->
         <div class="card">
           <div class="card-header-clean">
             <div class="card-title">💡 22 Tình Huống Thực Chiến &amp; Hỏi-Đáp Thủ Tục Hải Quan Hóa Chất 2026</div>
-            <span id="v2-qa-count" class="pill pill-primary">${QA_CASES.length} / ${QA_CASES.length} tình huống</span>
-          </div>
-          <div class="v2-toolbar">
-            <input type="text" class="search-input" placeholder="🔎 Tìm tình huống (VD: sơn, 1%, VNIDCheck...)" oninput="window._v2FilterQa(this.value)">
-            <div id="v2-qa-tags" style="display:flex;flex-wrap:wrap;gap:6px;">
-              <button type="button" class="filter-btn active" onclick="window._v2SetQaTag('ALL', this)">Tất cả (${QA_CASES.length})</button>
-              ${uniqueTags.map((t) => `<button type="button" class="filter-btn" onclick="window._v2SetQaTag('${t}', this)">${t}</button>`).join('')}
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span id="v2-qa-count" class="pill pill-primary">${QA_CASES.length} tình huống</span>
+              <button type="button" class="filter-btn" onclick="window._v2ToggleAllQa(this)">🔽 Mở tất cả</button>
             </div>
           </div>
-          <div id="v2-qa-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:12px;"></div>
-        </div>
-
-        <!-- Bảng tra nhanh 48 Mã danh mục sử dụng chính thức (Mẫu số 13 - TT 26/2026/TT-BCT) -->
-        <div class="card">
-          <div class="card-header-clean">
-            <div class="card-title">🏷️ Bảng Tra Nhanh 48 Mã Danh Mục Sử Dụng Hóa Chất (Mẫu số 13 — TT 26/2026/TT-BCT)</div>
-            <input type="text" class="search-input" placeholder="🔎 Lọc mã 01–48 hoặc từ khóa..." oninput="window._v2FilterPurpose(this.value)">
-          </div>
-          <div class="table-responsive">
-            <table>
-              <thead>
-                <tr>
-                  <th style="width:95px;">Mã (01–48)</th>
-                  <th style="width:210px;">Nhóm lĩnh vực</th>
-                  <th>Danh mục sử dụng chính thức theo Mẫu số 13 (TT 26/2026/TT-BCT)</th>
-                </tr>
-              </thead>
-              <tbody id="v2-purpose-tbody"></tbody>
-            </table>
-          </div>
+          <div id="v2-qa-list" style="display:flex;flex-direction:column;gap:0;"></div>
         </div>
       `;
-      mainEl.appendChild(pane);
+      const footerEl = mainEl.querySelector('footer');
+      if (footerEl) {
+        mainEl.insertBefore(pane, footerEl);
+      } else {
+        mainEl.appendChild(pane);
+      }
       renderQaList();
-      window._v2FilterPurpose('');
     }
   }
 
