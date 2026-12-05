@@ -251,7 +251,7 @@
                 const n = f === 'ALL' ? APPENDIX_I.length : APPENDIX_I.filter(x => x.field === f).length;
                 const active = fieldFilter === f;
                 const cls = active
-                    ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 border-transparent font-bold'
+                    ? 'bg-white text-indigo-800 border-2 border-indigo-600 ring-2 ring-indigo-500/20 dark:bg-indigo-600 dark:text-white dark:border-indigo-300 font-bold'
                     : (FIELD_PILL[f] || 'text-slate-800 bg-slate-100/80 border-slate-300/70 dark:text-slate-200 dark:bg-slate-800/70 dark:border-slate-700') + ' font-semibold hover:brightness-95';
                 return `<button data-field="${esc(f)}" class="tt56-field-pill px-3 py-1 rounded-full border text-[13px] transition ${cls}">${f === 'ALL' ? 'Tất cả' : esc(f)} (${n})</button>`;
             }).join('');
