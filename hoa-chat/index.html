@@ -5486,6 +5486,161 @@ function filterExemptSection(secId, btn) {
     padding: 4px 8px !important;
     line-height: 1.38 !important;
   }
+
+  /* ==========================================================================
+     LỚP CHỐNG CHÓI & DỊU MẮT TOÀN DIỆN — CHUẨN SKILL /WEB v1.2.5
+     ISO 9241-303 & WCAG 2.1 AA/AAA:
+     - Light: giấy mịn #eceff3, chữ #1e293b (AAA 12.68:1) / #334155 (AAA 8.98:1) / #475569 (AA 6.57:1)
+     - Dark : nền #121a2a, chữ #cbd5e1 (AAA 11.48:1) / #aebbc9 (AAA 8.73:1) / #8492a6 (AA 5.39:1)
+     - Hạ nét chữ dày gắt (800/900 -> 600/700, nội dung đọc -> 400) chuẩn ClearType
+     ========================================================================== */
+  main, main *, footer, footer * {
+    text-shadow: none !important;
+  }
+
+  /* 1. Phông nền 2 lớp (.bg-stage + .bg-veil) chuẩn v1.2.5 */
+  html:not(.dark) .bg-stage {
+    filter: blur(1.8px) saturate(0.75) brightness(0.95) !important;
+    transform: scale(1.015) !important;
+  }
+  html:not(.dark) .bg-veil {
+    background: linear-gradient(90deg,
+      rgba(222, 228, 235, 0.68) 0%,
+      rgba(233, 237, 242, 0.94) 8%,
+      rgba(236, 239, 243, 0.95) 50%,
+      rgba(233, 237, 242, 0.94) 92%,
+      rgba(222, 228, 235, 0.68) 100%) !important;
+  }
+  html.dark .bg-stage {
+    filter: blur(1.8px) saturate(0.75) brightness(0.70) !important;
+    transform: scale(1.015) !important;
+  }
+  html.dark .bg-veil {
+    background: linear-gradient(90deg,
+      rgba(13, 19, 32, 0.86) 0%,
+      rgba(16, 23, 38, 0.94) 8%,
+      rgba(18, 26, 42, 0.95) 50%,
+      rgba(16, 23, 38, 0.94) 92%,
+      rgba(13, 19, 32, 0.86) 100%) !important;
+  }
+
+  /* 2. Ô nhập liệu phẳng dịu mắt (.float-input / .search-input) chuẩn v1.2.5 */
+  html:not(.dark) main .float-input,
+  html:not(.dark) main .search-input {
+    background: rgba(238, 242, 246, 0.92) !important;
+    box-shadow: none !important;
+  }
+  html.dark main .float-input,
+  html.dark main .search-input {
+    background: rgba(24, 33, 49, 0.90) !important;
+    box-shadow: none !important;
+  }
+
+  /* 3. Light Mode — Bảng màu chữ dịu mắt & giới hạn độ dày nét ClearType */
+  html:not(.dark) main,
+  html:not(.dark) #tab-cas tbody td,
+  html:not(.dark) #tab-library tbody td,
+  html:not(.dark) #tab-forms tbody td,
+  html:not(.dark) #tab-tools tbody td,
+  html:not(.dark) #tab-guides p,
+  html:not(.dark) #tab-guides li,
+  html:not(.dark) .ex-item-desc,
+  html:not(.dark) .decree-card ul,
+  html:not(.dark) #tab-cases .v2-qa-a,
+  html:not(.dark) #tab-cases .v2-milestone-desc,
+  html:not(.dark) .hc-footer-legal {
+    color: #334155 !important;
+    font-weight: 400 !important;
+  }
+  html:not(.dark) .card-title,
+  html:not(.dark) main strong,
+  html:not(.dark) .ex-item-title,
+  html:not(.dark) .decree-card-head,
+  html:not(.dark) .infog-node-text,
+  html:not(.dark) .infog-row-val,
+  html:not(.dark) #tab-cas thead th,
+  html:not(.dark) #tab-library thead th,
+  html:not(.dark) #tab-forms thead th,
+  html:not(.dark) #tab-tools thead th,
+  html:not(.dark) #tab-cas tbody td strong,
+  html:not(.dark) #tab-library tbody td strong,
+  html:not(.dark) #tab-forms tbody td strong,
+  html:not(.dark) #tab-cases .v2-qa-q,
+  html:not(.dark) #tab-cases .v2-milestone-title,
+  html:not(.dark) #tab-cases .v2-milestones-summary,
+  html:not(.dark) .hc-footer-legal strong {
+    color: #1e293b !important;
+    font-weight: 600 !important;
+  }
+  html:not(.dark) .card-title { font-weight: 700 !important; }
+  html:not(.dark) .infog-row-lbl,
+  html:not(.dark) .lib-sub,
+  html:not(.dark) #pagination-info {
+    color: #475569 !important;
+    font-weight: 600 !important;
+  }
+  html:not(.dark) .pill-primary { color: #155e75 !important; }
+  html:not(.dark) .pill-success { color: #166534 !important; }
+  html:not(.dark) .pill-warning { color: #92400e !important; }
+  html:not(.dark) .pill-danger  { color: #9f1239 !important; }
+  html:not(.dark) .pill-purple  { color: #6b21a8 !important; }
+  html:not(.dark) #tab-overview .infog-proc-banner {
+    filter: saturate(0.82) brightness(0.94);
+  }
+  html:not(.dark) main .btn-primary {
+    background: #155e75;
+    border-color: #155e75;
+  }
+  html:not(.dark) main .btn-primary:hover {
+    background: #164e63;
+  }
+
+  /* 4. Dark Mode — Chữ bạc mềm (#cbd5e1 / #aebbc9 / #8492a6) & màu nhấn pastel trầm */
+  html.dark main,
+  html.dark #tab-cas tbody td,
+  html.dark #tab-library tbody td,
+  html.dark #tab-forms tbody td,
+  html.dark #tab-tools tbody td,
+  html.dark #tab-guides p,
+  html.dark #tab-guides li,
+  html.dark .ex-item-desc,
+  html.dark .decree-card ul,
+  html.dark #tab-cases .v2-qa-a,
+  html.dark #tab-cases .v2-milestone-desc,
+  html.dark .hc-footer-legal {
+    color: #aebbc9 !important;
+    font-weight: 400 !important;
+  }
+  html.dark .card-title,
+  html.dark .modal-title,
+  html.dark main strong,
+  html.dark .ex-item-title,
+  html.dark .decree-card-head,
+  html.dark .infog-node-text,
+  html.dark .infog-row-val,
+  html.dark #tab-cas thead th,
+  html.dark #tab-library thead th,
+  html.dark #tab-forms thead th,
+  html.dark #tab-tools thead th,
+  html.dark #tab-cases .v2-qa-q,
+  html.dark #tab-cases .v2-milestone-title,
+  html.dark #tab-cases .v2-milestones-summary,
+  html.dark .hc-footer-legal strong {
+    color: #cbd5e1 !important;
+    font-weight: 600 !important;
+  }
+  html.dark .card-title { font-weight: 700 !important; }
+  html.dark .infog-row-lbl,
+  html.dark .lib-sub,
+  html.dark #pagination-info {
+    color: #8492a6 !important;
+    font-weight: 600 !important;
+  }
+  html.dark .pill-primary { background: rgba(124, 167, 199, 0.16); color: #7ca7c7 !important; }
+  html.dark .pill-success { background: rgba(122, 168, 148, 0.16); color: #7aa894 !important; }
+  html.dark .pill-warning { background: rgba(191, 166, 120, 0.16); color: #bfa678 !important; }
+  html.dark .pill-danger  { background: rgba(188, 136, 146, 0.16); color: #bc8892 !important; }
+  html.dark .pill-purple  { background: rgba(156, 158, 199, 0.16); color: #9c9ec7 !important; }
 </style>
 <script src="./hoa_chat_v2.js"></script>
 </body>
