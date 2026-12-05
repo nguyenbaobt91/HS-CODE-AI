@@ -689,31 +689,32 @@ const CASE_STUDY_SAMPLES = {
             renderedCount++;
             const autoOpen = filter ? 'block' : 'hidden';
             const rotateClass = filter ? 'rotate-180' : '';
+            const spanClass = filter ? 'lg:col-span-2' : '';
 
             html += `
-                <div class="float-input rounded-2xl overflow-hidden hover:border-cyan-500/60 transition-all">
-                    <div class="p-4 flex items-center justify-between cursor-pointer hover:bg-slate-900/5 dark:hover:bg-white/5 transition-colors" onclick="toggleTreeChap('${chapCode}')">
-                        <div class="flex items-center space-x-3.5 flex-1 pr-3">
-                            <span class="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-400 font-mono font-extrabold text-sm flex items-center justify-center border border-sky-200 dark:border-sky-500/30 flex-shrink-0">${chapCode}</span>
-                            <div class="flex-1">
-                                <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 leading-snug">${chap.title}</h3>
-                                <div class="flex items-center gap-3 mt-1 text-[11px] text-slate-500 dark:text-slate-400 font-mono">
-                                    <span class="text-sky-700 dark:text-sky-300 font-semibold"><i class="fa-solid fa-folder-tree mr-1"></i>${headKeys.length} Nhóm hàng</span>
-                                    <span>|</span><span>${chap.totalCount} dòng biểu thuế</span>
+                <div id="card-chap-${chapCode}" class="border-b border-slate-900/15 dark:border-white/15 transition-colors ${spanClass}">
+                    <div class="px-1.5 py-2 flex items-center justify-between gap-2.5 cursor-pointer rounded-lg hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.05] transition-colors" onclick="toggleTreeChap('${chapCode}')">
+                        <div class="flex items-center gap-2.5 flex-1 min-w-0">
+                            <span class="w-8 h-8 rounded-lg bg-cyan-900/12 dark:bg-cyan-400/15 text-cyan-950 dark:text-cyan-300 font-mono font-black text-xs flex items-center justify-center shrink-0">${chapCode}</span>
+                            <div class="flex-1 min-w-0">
+                                <h3 class="text-[13px] sm:text-sm font-bold text-slate-950 dark:text-slate-100 leading-snug line-clamp-1" title="${chap.title.replace(/"/g, '&quot;')}">${chap.title}</h3>
+                                <div class="flex items-center gap-2 mt-0.5 text-xs text-slate-800 dark:text-slate-300 font-mono font-semibold">
+                                    <span class="text-cyan-900 dark:text-cyan-300"><i class="fa-solid fa-folder-tree mr-1 text-[11px]"></i>${headKeys.length} nhóm</span>
+                                    <span class="opacity-50">·</span><span>${chap.totalCount} dòng</span>
                                 </div>
                             </div>
                         </div>
-                        <i class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-200 ${rotateClass}" id="icon-chap-${chapCode}"></i>
+                        <i class="fa-solid fa-chevron-down text-slate-600 dark:text-slate-400 text-xs transition-transform duration-200 shrink-0 ${rotateClass}" id="icon-chap-${chapCode}"></i>
                     </div>
-                    <div id="body-chap-${chapCode}" class="${autoOpen} p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 space-y-3" data-loaded="${filter ? 'true' : 'false'}">
-                        ${filter ? `<div class="space-y-2.5">${renderHeadingsList(chap, filterRaw)}</div>` : ''}
+                    <div id="body-chap-${chapCode}" class="${autoOpen} pl-3 sm:pl-4 py-2 ml-4 border-l-2 border-cyan-800/30 dark:border-cyan-400/30 space-y-1.5" data-loaded="${filter ? 'true' : 'false'}">
+                        ${filter ? `<div class="space-y-1.5">${renderHeadingsList(chap, filterRaw)}</div>` : ''}
                     </div>
                 </div>`;
         }
 
-        container.innerHTML = html || `<div class="p-12 text-center text-slate-500 dark:text-slate-400">Không tìm thấy Chương hoặc Nhóm hàng phù hợp với "<strong>${filterText}</strong>".</div>`;
+        container.innerHTML = html || `<div class="lg:col-span-2 p-8 text-center text-sm font-semibold text-slate-700 dark:text-slate-300">Không tìm thấy Chương hoặc Nhóm hàng phù hợp với "<strong>${filterText}</strong>".</div>`;
         const badge = document.getElementById('tree-count-badge');
-        if (badge) badge.innerText = `${renderedCount} Chương hiển thị`;
+        if (badge) badge.innerText = `${renderedCount} Chương`;
     }
 
     function renderHeadingsList(chap, filterRaw = '') {
@@ -756,25 +757,25 @@ const CASE_STUDY_SAMPLES = {
             const autoOpenHead = filter ? 'block' : 'hidden';
             const rotateClass = filter ? 'rotate-180' : '';
             html += `
-                <div class="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden bg-white dark:bg-slate-900/90 shadow-sm">
-                    <div class="p-3 flex items-center justify-between cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/90" onclick="toggleTreeHeading('${hCode}', '${chap.code}')">
-                        <div class="flex items-center space-x-2.5 flex-1 pr-2">
-                            <span class="px-2 py-1 rounded-md bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 font-mono font-bold text-xs border border-amber-200 dark:border-amber-500/30 flex-shrink-0">Nhóm ${hFormatted}</span>
-                            <span class="text-xs font-bold text-slate-800 dark:text-slate-200 line-clamp-1">${hTitle}</span>
-                            <span class="text-[10px] text-slate-500 font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">(${h.items.length} mã 8 số)</span>
+                <div class="border-b border-slate-900/10 dark:border-white/10 last:border-b-0">
+                    <div class="px-2 py-1.5 flex items-center justify-between gap-2 cursor-pointer rounded-lg hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.05] transition-colors" onclick="toggleTreeHeading('${hCode}', '${chap.code}')">
+                        <div class="flex items-center gap-2 flex-1 min-w-0">
+                            <span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-950 dark:text-amber-300 font-mono font-bold text-xs shrink-0">Nhóm ${hFormatted}</span>
+                            <span class="text-[13px] font-bold text-slate-950 dark:text-slate-100 line-clamp-1">${hTitle}</span>
+                            <span class="text-xs text-slate-700 dark:text-slate-300 font-mono shrink-0">(${h.items.length} mã)</span>
                         </div>
-                        <i class="fa-solid fa-chevron-down text-slate-400 text-[11px] transition-transform duration-200 ${rotateClass}" id="icon-head-${hCode}"></i>
+                        <i class="fa-solid fa-chevron-down text-slate-600 dark:text-slate-400 text-xs transition-transform duration-200 shrink-0 ${rotateClass}" id="icon-head-${hCode}"></i>
                     </div>
-                    <div id="body-head-${hCode}" class="${autoOpenHead} p-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-black/40 space-y-2" data-loaded="${filter ? 'true' : 'false'}">
+                    <div id="body-head-${hCode}" class="${autoOpenHead} pl-3 py-1.5 ml-3 border-l border-amber-600/35 dark:border-amber-400/30 space-y-1" data-loaded="${filter ? 'true' : 'false'}">
                         ${filter ? renderHeadingItems(h.items, filterRaw) : ''}
                     </div>
                 </div>`;
         }
-        return html || (filter ? `<p class="text-xs text-slate-500 italic p-3">Không có Nhóm hàng nào khớp với "${filterRaw}" trong Chương này.</p>` : '');
+        return html || (filter ? `<p class="text-xs text-slate-600 dark:text-slate-300 italic p-2">Không có Nhóm hàng nào khớp với "${filterRaw}" trong Chương này.</p>` : '');
     }
 
     function renderHeadingItems(items, filterRaw = '') {
-        if (!items || items.length === 0) return `<p class="text-xs text-slate-500 italic p-2">Không có mã HS 8 số trực tiếp dưới nhóm này.</p>`;
+        if (!items || items.length === 0) return `<p class="text-xs text-slate-600 dark:text-slate-300 italic p-2">Không có mã HS 8 số trực tiếp dưới nhóm này.</p>`;
         const filter = (filterRaw || '').toLowerCase().trim();
         const cleanDigits = filterRaw.replace(/[^0-9]/g, '');
         const isNumericSearch = cleanDigits.length >= 4;
@@ -793,33 +794,34 @@ const CASE_STUDY_SAMPLES = {
             const mfn = it.mfn ? (String(it.mfn).includes('%') ? it.mfn : it.mfn + '%') : '0%';
             const vat = it.vat ? (String(it.vat).includes('%') ? it.vat : it.vat + '%') : '8%';
             const isExactMatch = cleanDigits && cleanDigits.length >= 6 && cleanCode.startsWith(cleanDigits);
-            const borderHighlight = isExactMatch ? 'border-amber-400 ring-2 ring-amber-400/30 bg-amber-50 dark:bg-amber-500/10' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-sky-400';
+            const rowHighlight = isExactMatch ? 'bg-amber-500/15 rounded-lg' : 'border-b border-slate-900/10 dark:border-white/10 last:border-b-0 hover:bg-slate-900/[0.04] dark:hover:bg-white/[0.04] rounded-md';
             return `
-                <div class="p-3 rounded-xl border ${borderHighlight} flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-                    <div class="space-y-1 flex-1">
+                <div class="px-2 py-1.5 ${rowHighlight} flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs transition-colors">
+                    <div class="space-y-0.5 flex-1 min-w-0">
                         <div class="flex items-center gap-2">
-                            <span class="font-mono font-black ${isExactMatch ? 'text-amber-600 dark:text-amber-300' : 'text-sky-700 dark:text-amber-400'} text-sm">${formattedCode}</span>
-                            ${it.unit ? `<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] text-slate-600 dark:text-slate-300 font-mono">ĐVT: ${it.unit}</span>` : ''}
+                            <span class="font-mono font-black ${isExactMatch ? 'text-amber-800 dark:text-amber-300' : 'text-cyan-950 dark:text-amber-300'} text-sm">${formattedCode}</span>
+                            ${it.unit ? `<span class="px-1.5 py-0.5 rounded bg-slate-900/10 dark:bg-white/10 text-xs text-slate-800 dark:text-slate-200 font-mono">ĐVT: ${it.unit}</span>` : ''}
                         </div>
-                        <h5 class="text-slate-900 dark:text-slate-100 font-bold">${it.vn || it.en || ''}</h5>
-                        ${it.en ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 italic">${it.en}</p>` : ''}
-                        <div class="flex flex-wrap items-center gap-2.5 pt-1 text-[11px]">
+                        <h5 class="text-[13px] text-slate-950 dark:text-slate-100 font-bold leading-snug">${it.vn || it.en || ''}</h5>
+                        ${it.en ? `<p class="text-xs text-slate-700 dark:text-slate-400 italic leading-snug">${it.en}</p>` : ''}
+                        <div class="flex flex-wrap items-center gap-2.5 pt-0.5 text-xs text-slate-900 dark:text-slate-200 font-semibold">
                             <span>MFN: <strong class="font-mono">${mfn}</strong></span>
-                            <span>VAT: <strong class="text-sky-700 dark:text-sky-300 font-mono">${vat}</strong></span>
-                            <span>ATIGA: <strong class="text-emerald-700 dark:text-emerald-400 font-mono">${it.atiga || '0'}%</strong></span>
-                            <span>Form E: <strong class="text-amber-700 dark:text-amber-300 font-mono">${it.acfta || '0'}%</strong></span>
-                            <span>EVFTA: <strong class="text-purple-700 dark:text-purple-300 font-mono">${it.evfta || '0'}%</strong></span>
+                            <span>VAT: <strong class="text-cyan-900 dark:text-cyan-300 font-mono">${vat}</strong></span>
+                            <span>ATIGA: <strong class="text-emerald-800 dark:text-emerald-400 font-mono">${it.atiga || '0'}%</strong></span>
+                            <span>Form E: <strong class="text-amber-800 dark:text-amber-300 font-mono">${it.acfta || '0'}%</strong></span>
+                            <span>EVFTA: <strong class="text-purple-800 dark:text-purple-300 font-mono">${it.evfta || '0'}%</strong></span>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2 self-end sm:self-center flex-shrink-0">
-                        <button onclick="copyToClipboard('${cleanCode}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold border border-slate-200 dark:border-slate-700 cursor-pointer"><i class="fa-solid fa-copy mr-1"></i>Copy</button>
-                        <button onclick="sendTreeCodeToAI('${cleanCode}')" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow-sm cursor-pointer"><i class="fa-solid fa-wand-magic-sparkles mr-1 text-amber-300"></i>Phân tích AI</button>
+                    <div class="flex items-center gap-1.5 self-end sm:self-center shrink-0">
+                        <button onclick="copyToClipboard('${cleanCode}')" class="px-2.5 py-1 rounded-lg bg-slate-900/10 hover:bg-slate-900/15 dark:bg-white/10 dark:hover:bg-white/15 text-xs font-bold text-slate-950 dark:text-slate-100 cursor-pointer"><i class="fa-solid fa-copy mr-1"></i>Copy</button>
+                        <button onclick="sendTreeCodeToAI('${cleanCode}')" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-[#0a4a5e] to-[#0891b2] hover:brightness-110 text-white text-xs font-bold cursor-pointer"><i class="fa-solid fa-wand-magic-sparkles mr-1 text-amber-200"></i>Phân tích AI</button>
                     </div>
                 </div>`;
         }).join('');
     }
 
     function toggleTreeChap(chapCode) {
+        const card = document.getElementById(`card-chap-${chapCode}`);
         const body = document.getElementById(`body-chap-${chapCode}`);
         const icon = document.getElementById(`icon-chap-${chapCode}`);
         if (!body) return;
@@ -827,12 +829,14 @@ const CASE_STUDY_SAMPLES = {
         if (isHidden) {
             if (body.dataset.loaded !== 'true') {
                 const chap = buildTariffTreeData()[chapCode];
-                if (chap) { body.innerHTML = `<div class="space-y-2.5">${renderHeadingsList(chap)}</div>`; body.dataset.loaded = 'true'; }
+                if (chap) { body.innerHTML = `<div class="space-y-2">${renderHeadingsList(chap)}</div>`; body.dataset.loaded = 'true'; }
             }
             body.classList.remove('hidden'); body.style.display = 'block';
+            if (card) card.classList.add('lg:col-span-2');
             if (icon) icon.style.transform = 'rotate(180deg)';
         } else {
             body.classList.add('hidden'); body.style.display = 'none';
+            if (card) card.classList.remove('lg:col-span-2');
             if (icon) icon.style.transform = 'rotate(0deg)';
         }
     }
@@ -868,12 +872,14 @@ const CASE_STUDY_SAMPLES = {
     function expandAllTree() {
         const chapters = buildTariffTreeData();
         for (const c in chapters) {
+            const card = document.getElementById(`card-chap-${c}`);
             const body = document.getElementById(`body-chap-${c}`);
             const icon = document.getElementById(`icon-chap-${c}`);
             if (body) {
-                if (body.dataset.loaded !== 'true') { body.innerHTML = `<div class="space-y-2.5">${renderHeadingsList(chapters[c])}</div>`; body.dataset.loaded = 'true'; }
+                if (body.dataset.loaded !== 'true') { body.innerHTML = `<div class="space-y-2">${renderHeadingsList(chapters[c])}</div>`; body.dataset.loaded = 'true'; }
                 body.classList.remove('hidden'); body.style.display = 'block';
             }
+            if (card) card.classList.add('lg:col-span-2');
             if (icon) icon.style.transform = 'rotate(180deg)';
         }
     }
@@ -881,8 +887,10 @@ const CASE_STUDY_SAMPLES = {
     function collapseAllTree() {
         const chapters = buildTariffTreeData();
         for (const c in chapters) {
+            const card = document.getElementById(`card-chap-${c}`);
             const body = document.getElementById(`body-chap-${c}`);
             const icon = document.getElementById(`icon-chap-${c}`);
+            if (card) card.classList.remove('lg:col-span-2');
             if (body) { body.classList.add('hidden'); body.style.display = 'none'; }
             if (icon) icon.style.transform = 'rotate(0deg)';
         }
