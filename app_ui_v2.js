@@ -517,7 +517,7 @@
         } catch (err) {
             const msg = (err && err.message) ? err.message : 'Lỗi kết nối không xác định';
             if (container) {
-                if (/HTTP 40[03]|API Key/i.test(msg)) {
+                if (/HTTP 40[03]|API_KEY_INVALID|Chưa cấu hình.*API Key/i.test(msg) && !/quá tải|hạn mức|503|429/i.test(msg)) {
                     container.innerHTML = window.ReportRendererV2.renderApiKeyRequired(msg);
                 } else {
                     container.innerHTML = window.ReportRendererV2.renderTransientError(msg);

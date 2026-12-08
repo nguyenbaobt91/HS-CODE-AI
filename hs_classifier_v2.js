@@ -21,26 +21,29 @@
 
     const PASS1_MODELS = [
         'gemini-2.5-flash-lite',
-        'gemini-2.0-flash-lite',
+        'gemini-flash-lite-latest',
         'gemini-2.5-flash',
-        'gemini-2.0-flash',
-        'gemini-flash-latest'
+        'gemini-flash-latest',
+        'gemini-2.0-flash-lite',
+        'gemini-2.0-flash'
     ];
 
     const PASS2_MODELS = [
         'gemini-2.5-flash',
+        'gemini-flash-latest',
         'gemini-2.5-flash-lite',
+        'gemini-flash-lite-latest',
         'gemini-2.0-flash',
-        'gemini-2.0-flash-lite',
-        'gemini-flash-latest'
+        'gemini-2.0-flash-lite'
     ];
 
     const DEFAULT_MODELS = PASS2_MODELS;
 
-    // Runtime state: O(1) tariff index, per-tier sticky models (p1 vs p2), 60s cooldown map, discovered models, session LRU cache
+    // Runtime state: O(1) tariff index, per-tier sticky models (p1 vs p2), 60s cooldown map, dead 404 set, discovered models, session LRU cache
     let _indexCache = null;
     const _stickyModelByTier = { p1: '', p2: '' };
     const _cooldownUntil = Object.create(null);
+    const _dead404Models = new Set();
     let _discoveredModelsCache = { key: '', models: null, ts: 0 };
     const _resultCache = new Map();
     const MAX_CACHE_ENTRIES = 30;
@@ -765,12 +768,14 @@ CHỈ TRẢ VỀ MỘT JSON DUY NHẤT (không markdown, không văn bản ngoà
                 .filter(name => /^gemini-/i.test(name) && !/embedding|tts|image|vision|audio|robotics|computer-use|deep-research/i.test(name));
             usable.sort((a, b) => {
                 const score = (s) => (
-                    /2\.5-flash(?!-lite)/i.test(s) ? 1 :
-                    /2\.5-flash-lite/i.test(s) ? 2 :
-                    /2\.0-flash(?!-lite)/i.test(s) ? 3 :
-                    /2\.0-flash-lite/i.test(s) ? 4 :
-                    /flash/i.test(s) ? 5 :
-                    /2\.5-pro/i.test(s) ? 6 : 7
+                    /3(?:\.\d+)?-flash(?!-lite)/i.test(s) ? 1 :
+                    /2\.5-flash(?!-lite)/i.test(s) ? 2 :
+                    /^gemini-flash-latest$/i.test(s) ? 3 :
+                    /3(?:\.\d+)?-flash-lite/i.test(s) ? 4 :
+                    /2\.5-flash-lite/i.test(s) ? 5 :
+                    /^gemini-flash-lite-latest$/i.test(s) ? 6 :
+                    /flash/i.test(s) ? 7 :
+                    /3(?:\.\d+)?-pro|2\.5-pro|pro-latest/i.test(s) ? 8 : 9
                 );
                 return score(a) - score(b);
             });
@@ -788,11 +793,11 @@ CHỈ TRẢ VỀ MỘT JSON DUY NHẤT (không markdown, không văn bản ngoà
         const list = [];
         const sticky = tierKey ? (_stickyModelByTier[tierKey] || '') : '';
 
-        if (sticky && preferredList.includes(sticky)) {
+        if (sticky && !_dead404Models.has(sticky) && preferredList.includes(sticky)) {
             list.push(sticky);
         }
         for (const m of preferredList) {
-            if (!list.includes(m)) list.push(m);
+            if (!_dead404Models.has(m) && !list.includes(m)) list.push(m);
         }
         for (const m of list) {
             if (_cooldownUntil[m] && _cooldownUntil[m] > now) {
@@ -811,12 +816,19 @@ CHỈ TRẢ VỀ MỘT JSON DUY NHẤT (không markdown, không văn bản ngoà
 
         let lastErr = null;
         let sawTransientBusy = false;
+        let sawRateLimit = false;
         const attempts = [];
         const retry503Models = [];
-        const orderedBase = orderModelsWithSticky(Array.isArray(models) && models.length > 0 ? models : DEFAULT_MODELS, tierKey);
+        const baseList = Array.isArray(models) && models.length > 0 ? models : DEFAULT_MODELS;
+        const cachedDiscovered = (_discoveredModelsCache.key === apiKey && Array.isArray(_discoveredModelsCache.models)) ? _discoveredModelsCache.models : [];
+        const combinedPreferred = cachedDiscovered.length > 0
+            ? [...cachedDiscovered, ...baseList]
+            : baseList;
+        const orderedBase = orderModelsWithSticky(combinedPreferred, tierKey);
         const tried = new Set();
 
         const tryModelOnce = async (model) => {
+            if (_dead404Models.has(model)) return null;
             const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
             const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
             const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs || 24000) : null;
@@ -836,8 +848,14 @@ CHỈ TRẢ VỀ MỘT JSON DUY NHẤT (không markdown, không văn bản ngoà
                     attempts.push(`${model}: HTTP ${resp.status}`);
                     lastErr = new Error(`HTTP ${resp.status} (${model}): ${errTxt.slice(0, 120)}`);
                     if (resp.status === 400 || resp.status === 403) throw lastErr;
+                    if (resp.status === 404) {
+                        _dead404Models.add(model);
+                        if (_stickyModelByTier.p1 === model) _stickyModelByTier.p1 = '';
+                        if (_stickyModelByTier.p2 === model) _stickyModelByTier.p2 = '';
+                    }
                     if (resp.status === 503 || resp.status === 429) {
                         sawTransientBusy = true;
+                        if (resp.status === 429) sawRateLimit = true;
                         _cooldownUntil[model] = Date.now() + 60000; // 60s cooldown
                         if (resp.status === 503) retry503Models.push(model);
                     }
@@ -865,36 +883,40 @@ CHỈ TRẢ VỀ MỘT JSON DUY NHẤT (không markdown, không văn bản ngoà
             }
         };
 
-        // Pass A: Try up to 4 priority models (sticky + non-cooling first)
+        // Pass A: Try up to 4 priority models (sticky + non-cooling + non-404 first)
         for (const model of orderedBase.slice(0, 4)) {
-            if (tried.has(model)) continue;
+            if (tried.has(model) || _dead404Models.has(model)) continue;
             tried.add(model);
             const ok = await tryModelOnce(model);
             if (ok) return ok;
         }
 
-        // Pass B: Discover additional available models on this API Key (try up to 2 extra)
+        // Pass B: Discover all live models available on this API Key (try up to 6 extra)
         const discovered = await discoverAvailableModels(apiKey, doFetch);
+        const orderedDiscovered = orderModelsWithSticky(discovered, tierKey);
         let extraTried = 0;
-        for (const model of discovered) {
-            if (tried.has(model)) continue;
+        for (const model of orderedDiscovered) {
+            if (tried.has(model) || _dead404Models.has(model)) continue;
             tried.add(model);
             extraTried++;
             const ok = await tryModelOnce(model);
             if (ok) return ok;
-            if (extraTried >= 2) break;
+            if (extraTried >= 6) break;
         }
 
-        // Pass C: One quick retry after 1.5s on the first 503 model
-        if (retry503Models.length > 0) {
-            await new Promise(r => setTimeout(r, 1500));
-            const ok = await tryModelOnce(retry503Models[0]);
+        // Pass C: Quick retry after 1.8s on up to 2 models that returned 503
+        for (const retryModel of retry503Models.slice(0, 2)) {
+            await new Promise(r => setTimeout(r, 1800));
+            const ok = await tryModelOnce(retryModel);
             if (ok) return ok;
         }
 
-        const detail = attempts.length ? ` [Chi tiết: ${attempts.slice(0, 6).join(' | ')}]` : '';
+        const detail = attempts.length ? ` [Chi tiết: ${attempts.slice(0, 8).join(' | ')}]` : '';
         if (sawTransientBusy) {
-            throw new Error(`Máy chủ Google Gemini đang quá tải tạm thời (503/429 High Demand). API Key của anh vẫn hợp lệ — vui lòng bấm "Thử phân tích lại ngay" sau vài giây.${detail}`);
+            const reason = sawRateLimit && retry503Models.length === 0
+                ? 'Hạn mức miễn phí (429 Rate Limit/Quota) của API Key tạm thời đạt giới hạn — vui lòng đợi 30–60 giây rồi bấm "Thử phân tích lại ngay", hoặc đổi sang API Key dự phòng.'
+                : 'Máy chủ Google Gemini đang quá tải tạm thời (503/429 High Demand). Khóa API của anh vẫn hợp lệ — vui lòng bấm "Thử phân tích lại ngay" sau vài giây.';
+            throw new Error(`${reason}${detail}`);
         }
         throw new Error(`${(lastErr && lastErr.message) ? lastErr.message : 'Tất cả các model Gemini đều không phản hồi'}${detail}`);
     }
@@ -923,6 +945,7 @@ CHỈ TRẢ VỀ MỘT JSON DUY NHẤT (không markdown, không văn bản ngoà
         _stickyModelByTier.p1 = '';
         _stickyModelByTier.p2 = '';
         for (const k in _cooldownUntil) delete _cooldownUntil[k];
+        _dead404Models.clear();
         _discoveredModelsCache = { key: '', models: null, ts: 0 };
         _resultCache.clear();
     }
