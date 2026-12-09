@@ -392,7 +392,7 @@
 NHIỆM VỤ (BƯỚC SÀNG LỌC & KHOANH VÙNG NHÓM 4 SỐ):
 1. Đọc kỹ toàn bộ mô tả văn bản (và hình ảnh/tài liệu đính kèm nếu có).
 2. Kiểm tra xem thông tin đã đủ để khoanh vùng Nhóm 4 số (theo Quy tắc 1 - GRI 1) chưa.
-   - Nếu quá mơ hồ, không rõ bản chất vật liệu lẫn công năng cụ thể -> trả "is_insufficient": true và liệt kê rõ "missing_criteria".
+   - Đọc gộp toàn bộ hồ sơ: nếu tên vật phẩm, chất liệu, thông số hoặc công năng đã nêu sẵn ngay trong dòng "Tên hàng" (dù các ô khác ghi "Chưa cung cấp") thì vẫn tính là đã cung cấp; chỉ trả "is_insufficient": true khi tổng thể hồ sơ vẫn quá mơ hồ, không đủ định hướng Nhóm 4 số (như tên chung chung không rõ bản chất vật liệu lẫn công năng cụ thể) và liệt kê rõ "missing_criteria".
    - Tuyệt đối KHÔNG tự bịa thông số kỹ thuật không có trong hồ sơ.
 3. Nếu đủ để định hướng Nhóm 4 số -> đề xuất TỪ 2 ĐẾN 3 NHÓM 4 SỐ cạnh tranh hợp lý nhất (định dạng 4 chữ số, ví dụ ["9013", "9002", "7014"]).
    - BẮT BUỘC đưa cả Nhóm theo vật liệu (ví dụ Chương 39, 70, 73...) VÀ Nhóm theo công năng/bộ phận máy (ví dụ Chương 84, 85, 87, 90...) nếu có giao thoa để Bước 2 đối chiếu Chú giải loại trừ.
