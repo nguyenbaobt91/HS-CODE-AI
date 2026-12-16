@@ -335,7 +335,8 @@ function matchDocRef(q){
     [/(?:^|\s)(?:luật|luat)\s+(?:quản lý thuế|quan ly thue)(?=$|\s|[,.;:])/gi,'108/2025'],
     [/(?:^|\s)(?:luật|luat)\s+(?:xử lý vi phạm hành chính|xu ly vi pham hanh chinh|xlvphc)(?=$|\s|[,.;:])/gi,'15/2012'],
     [/(?:^|\s)(?:luật|luat)\s+(?:quản lý ngoại thương|quan ly ngoai thuong)(?=$|\s|[,.;:])/gi,'05/2017'],
-    [/(?:^|\s)(?:luật|luat)\s+(?:thuế giá trị gia tăng|thue gia tri gia tang|thuế gtgt|thue gtgt)(?=$|\s|[,.;:])/gi,'48/2024']
+    [/(?:^|\s)(?:luật|luat)\s+(?:thuế giá trị gia tăng|thue gia tri gia tang|thuế gtgt|thue gtgt)(?=$|\s|[,.;:])/gi,'48/2024'],
+    [/(?:^|\s)(?:luật|luat)\s+(?:chất lượng sản phẩm,?\s*hàng hóa|chat luong san pham,?\s*hang hoa|chất lượng sản phẩm|chat luong san pham|clsp|clsphh)(?=$|\s|[,.;:])/gi,'05/2007']
   ];
   for(const [lre,lnum] of NAMED_LAWS){
     qClean=qClean.replace(lre,all=>addByNum('luat',lnum)?' ':all);
